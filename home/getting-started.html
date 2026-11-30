@@ -54,10 +54,8 @@
 <li><b>변형·상태 바꾸기</b>인스턴스를 선택하면 오른쪽 패널에 변형 · 크기 · 상태를 고르는 드롭다운이 보입니다. 이름은 이 사이트 각 컴포넌트 페이지의 Props 표와 같아서, 개발자와 같은 말로 이야기할 수 있습니다.</li>
 <li><b>색·글자·그림자는 스타일만</b>직접 색을 고르지 말고 채우기의 <b>Variables</b> 탭에서 foreground · background · surface · line · effect · static 변수를 씁니다. 글자는 Text Style, 그림자는 Effect Style 을 씁니다. 이렇게 해야 제품 색과 다크 테마가 자동으로 맞춰집니다.</li>
 </ol></div><div data-docpane="react" hidden=""><ol class="guide-steps">
-<li><b>패키지 설치 + 앱 진입점 설정</b>스타일시트를 한 번 import 하고, 토스트를 쓰려면 앱을 <code>ToastProvider</code> 로 감쌉니다. <code>applyProductColor</code> 에 제품 색 팔레트 키 하나(기본 · 제품1 · 제품2 · 제품3 · 브랜드 · 중립 · AI)를 넣으면 나머지 색은 자동입니다.<div class="code-block"><button type="button" class="copy-btn" data-copy="gs-react-install" data-label="복사">복사</button><pre><code id="gs-react-install"># 처음 한 번 — 프로젝트 루트 .npmrc (주소 · 인증 설정은 사내 GitLab 디자인 시스템 프로젝트 README 에 있습니다)
-@jiran:<span class="tk-attr">registry</span>=&lt;사내 레지스트리 주소<span class="tk-punc">&gt;</span>
-
-npm i @jiran/ds-react
+<li><b>패키지 설치 + 앱 진입점 설정</b>스타일시트를 한 번 import 하고, 토스트를 쓰려면 앱을 <code>ToastProvider</code> 로 감쌉니다. <code>applyProductColor</code> 에 제품 색 팔레트 키 하나(기본 · 제품1 · 제품2 · 제품3 · 브랜드 · 중립 · AI)를 넣으면 나머지 색은 자동입니다. 패키지 파일은 <a href="../resources/react.html#install">React Package › 설치</a>에서 내려받습니다.<div class="code-block"><button type="button" class="copy-btn" data-copy="gs-react-install" data-label="복사">복사</button><pre><code id="gs-react-install"># 처음 한 번 — Resources › React Package 에서 ds-react-1.0.0.zip 을 받아 풀고, tgz 를 프로젝트(예: vendor/)에 둡니다
+npm i ./vendor/jiran-ds-react-1.0.0.tgz
 
 <span class="tk-cmt">// main.tsx — 앱 진입점에서 한 번</span>
 <span class="tk-kw">import</span> <span class="tk-str">"@jiran/ds-react/style.css"</span>;   <span class="tk-cmt">// 토큰 + 컴포넌트 CSS (사이트 크롬 제외)</span>
