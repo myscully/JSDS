@@ -58,7 +58,9 @@ applyProductColor(<span class="tk-str">"red"</span>);            <span class="tk
 
 createRoot(document.getElementById(<span class="tk-str">"root"</span>)!).render(
   <span class="tk-punc">&lt;</span><span class="tk-tag">ToastProvider</span><span class="tk-punc">&gt;</span>
-    <span class="tk-punc">&lt;</span><span class="tk-tag">App</span> <span class="tk-punc">/&gt;</span>
+    <span class="tk-punc">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">className</span>=<span class="tk-str">"ds-root"</span><span class="tk-punc">&gt;</span>          {<span class="tk-cmt">/* 서체(Pretendard) · 본문 색 · 배경 — 빼면 브라우저 기본 서체로 나옵니다 */</span>}
+      <span class="tk-punc">&lt;</span><span class="tk-tag">App</span> <span class="tk-punc">/&gt;</span>
+    <span class="tk-punc">&lt;/</span><span class="tk-tag">div</span><span class="tk-punc">&gt;</span>
   <span class="tk-punc">&lt;/</span><span class="tk-tag">ToastProvider</span><span class="tk-punc">&gt;</span>,
 );</code></pre></div>
 <dl class="kv"><dt>테마</dt><dd><code>&lt;html data-theme="dark"&gt;</code> 또는 <code>setTheme("dark")</code>. 없으면 시스템 설정을 따릅니다. 포털(Popup·Toast)도 <code>&lt;html&gt;</code> 에서 토큰을 상속합니다</dd><dt>서체·배경</dt><dd>앱 루트에 <code>.ds-root</code> 를 붙이면 Pretendard · 본문 색 · 배경 토큰이 적용됩니다. 기본 글자는 Body 2/Reading(15/24)로 사이트 본문(16px/1.6)과 다르지만 컴포넌트는 크기·줄 높이를 스스로 정해 같은 배치로 그려집니다 — Pagination 의 생략 기호 · Dropdown · 심각도 셀만 놓인 곳의 글자 크기를 따릅니다</dd><dt>브라우저</dt><dd><code>color-mix()</code> 사용 — Chrome 111+ · Safari 16.2+ · Firefox 113+</dd><dt>버전</dt><dd>패키지 major.minor 는 이 가이드 버전(v1.0)과 같이 올립니다</dd></dl>

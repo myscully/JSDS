@@ -67,7 +67,9 @@ applyProductColor(<span class="tk-str">"red"</span>);            <span class="tk
 
 createRoot(document.getElementById(<span class="tk-str">"root"</span>)!).render(
   <span class="tk-punc">&lt;</span><span class="tk-tag">ToastProvider</span><span class="tk-punc">&gt;</span>
-    <span class="tk-punc">&lt;</span><span class="tk-tag">App</span> <span class="tk-punc">/&gt;</span>
+    <span class="tk-punc">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">className</span>=<span class="tk-str">"ds-root"</span><span class="tk-punc">&gt;</span>          {<span class="tk-cmt">/* 서체(Pretendard) · 본문 색 · 배경 — 빼면 브라우저 기본 서체로 나옵니다 */</span>}
+      <span class="tk-punc">&lt;</span><span class="tk-tag">App</span> <span class="tk-punc">/&gt;</span>
+    <span class="tk-punc">&lt;/</span><span class="tk-tag">div</span><span class="tk-punc">&gt;</span>
   <span class="tk-punc">&lt;/</span><span class="tk-tag">ToastProvider</span><span class="tk-punc">&gt;</span>,
 );</code></pre></div></li>
 <li><b>컴포넌트 가져다 쓰기</b>변형은 HTML 클래스와 같은 이름의 prop 입니다. 전체 목록은 <a href="../resources/react.html#map">React Package › 컴포넌트 ↔ 클래스</a>.<div class="code-block"><button type="button" class="copy-btn" data-copy="gs-react-use" data-label="복사">복사</button><pre><code id="gs-react-use"><span class="tk-kw">import</span> { Button, TextField, Tag } <span class="tk-kw">from</span> <span class="tk-str">"@jiran/ds-react"</span>;
