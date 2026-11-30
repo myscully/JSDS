@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tag · 지란지교시큐리티 Design System</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/font-jp.css">
+<script>try{var t=localStorage.getItem("jsds-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/ds.js" defer></script>
+</head>
+<body data-section="components" data-page="tag" data-root="../">
+<a class="skip-link" href="#content">본문 바로가기</a>
+<header class="header">
+  <a class="brand" href="../index.html" aria-label="JS Design System 홈"><span class="logo" aria-hidden="true">JSDS<i></i></span></a>
+  <span class="ver">v1.0</span>
+  <nav class="topnav" aria-label="섹션"><a href="../home/getting-started.html" class="">Home</a><a href="../foundations/overview.html" class="">Foundations</a><a href="../components/overview.html" class="active">Components</a><a href="../patterns/overview.html" class="">Patterns</a><a href="../templates/overview.html" class="">Templates</a><a href="../resources/ui-dictionary.html" class="">Resources</a></nav>
+  <div class="header-right">
+    <div class="hmenu">
+      <button class="hbtn" id="accentBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="제품 색 선택" title="제품 색"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg><span class="dot"></span></button>
+      <div class="pop accent-pop" id="accentPop" role="menu" aria-label="제품 색" hidden></div>
+    </div>
+    <div class="hmenu">
+      <button class="hbtn" id="searchBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="검색 (/)" title="검색 (/)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg></button>
+      <div class="pop search-pop" id="searchPop" hidden>
+        <label class="search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg><input id="q" type="search" placeholder="컴포넌트 · 패턴 검색" aria-label="사이트 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list"></label>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="검색 결과" hidden></div>
+        <div class="sr-only" id="searchStatus" role="status"></div>
+      </div>
+    </div>
+    <div class="hmenu">
+      <button class="hbtn" id="themeBtn" type="button" aria-label="테마 전환" title="테마 전환"><span class="i-sun"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656"/><path d="M6.343 17.657l-1.414 1.414"/><path d="M6.343 6.343l-1.414 -1.414"/><path d="M17.657 6.343l1.414 -1.414"/><path d="M17.657 17.657l1.414 1.414"/><path d="M4 12h-2"/><path d="M12 4v-2"/><path d="M20 12h2"/><path d="M12 20v2"/></svg></span><span class="i-moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/></svg></span></button>
+    </div>
+    <div class="hmenu hmenu-nav">
+      <button class="hbtn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="메뉴" title="메뉴"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l16 0"/><path d="M4 12l16 0"/><path d="M4 18l16 0"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer-dim" id="menuDim" hidden></div>
+<div class="drawer" id="menuPop" role="dialog" aria-label="메뉴" hidden></div>
+<div class="shell">
+  <aside class="sidebar"><nav class="nav" aria-label="서브메뉴"><a href="../components/overview.html">Overview</a><a href="../components/accordion.html">Accordion</a><a href="../components/avatar.html">Avatar</a><a href="../components/breadcrumb.html">Breadcrumb</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/code.html">Code</a><a href="../components/command-palette.html">Command Palette</a><a href="../components/copy-field.html">Copy Field</a><a href="../components/data-visual.html">Data Visual</a><a href="../components/date-picker.html">Date Picker</a><a href="../components/divider.html">Divider</a><a href="../components/dropdown.html">Dropdown</a><a href="../components/empty-state.html">Empty State</a><a href="../components/file-upload.html">File Upload</a><a href="../components/form.html">Form</a><a href="../components/indicator.html">Indicator</a><a href="../components/item-tile.html">Item Tile</a><a href="../components/kbd.html">Kbd</a><a href="../components/link.html">Link</a><a href="../components/list.html">List</a><a href="../components/loading.html">Loading</a><a href="../components/navigation.html">Navigation</a><a href="../components/notification.html">Notification</a><a href="../components/notification-center.html">Notification Center</a><a href="../components/number-input.html">Number Input</a><a href="../components/page-header.html">Page Header</a><a href="../components/pagination.html">Pagination</a><a href="../components/popup.html">Popup</a><h5>Selection Controls</h5><a href="../components/checkbox.html">Checkbox</a><a href="../components/chip.html">Chip</a><a href="../components/combobox.html">Combobox</a><a href="../components/radio-button.html">Radio Button</a><a href="../components/select-button.html">Select Button</a><a href="../components/search.html">Search</a><a href="../components/select.html">Select</a><a href="../components/side-panel.html">Side Panel</a><a href="../components/slider.html">Slider</a><a href="../components/steps.html">Steps</a><a href="../components/switch.html">Switch</a><a href="../components/tab.html">Tab</a><h5>Table</h5><a href="../components/data-table.html">Data Table</a><a href="../components/table.html">Table</a><a href="../components/tag.html" class="active">Tag</a><a href="../components/text-field.html">Text Field</a><a href="../components/time-picker.html">Time Picker</a><a href="../components/tooltip.html">Tooltip</a><a href="../components/top-navigation.html">Top Navigation</a><a href="../components/tree.html">Tree</a></nav><div class="sidebar-foot">v1.0 · 지란지교시큐리티 기획실 디자인팀</div></aside>
+  <main class="main">
+    <div class="page"><article id="content">
+<h1>Tag</h1><p class="lead">상태 · 분류 · 심각도를 짧게 표시합니다. 색만이 아니라 라벨 글자로도 뜻을 전합니다.</p><dl class="kv"><dt>언제 쓰는가</dt><dd>상태나 분류, 심각도를 읽기만 하도록 보여 줄 때 씁니다. 사용자가 누르거나 지울 수 있어야 하면 <a href="../components/chip.html">Chip</a> 을, 건수를 보여 줄 때는 <a href="../components/indicator.html">Indicator</a> 를 씁니다.</dd><dt>Placement</dt><dd>테이블 셀, 카드 헤더, 상세 패널 제목 옆</dd></dl>
+<h2 id="default">Default</h2><p>의미 색을 지정하지 않은 중립 태그입니다.</p><section class="example" id="ex-tag-default">
+<div class="example-preview panel"><span class="tag">Tag</span></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-tag-default-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-tag-default-html" data-hl="html">&lt;span class="tag"&gt;Tag&lt;/span&gt;</code></pre><div class="code-head"><span>CSS · .tag, .tag-group, .tag-more</span><button type="button" data-copy="ex-tag-default-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-tag-default-css" data-hl="css">/* JS Design System v1.0 · .tag, .tag-group, .tag-more · 토큰(var(--*))은 assets/style.css :root 참고 */
+.notify-text .tag{margin-right:var(--space-1-5);vertical-align:1px}
+.tag{display:inline-flex;align-items:center;gap:var(--space-1-5);font-size:var(--font-size-12);font-weight:600;padding:var(--space-1) var(--space-1-5);border-radius:var(--radius-md);line-height:max(1rem,16px);background:var(--surface-neutral-tertiary);color:var(--foreground-neutral-primary);flex:none;width:max-content;max-width:10rem;word-break:keep-all;letter-spacing:0.0252em}
+.tag-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--space-1);max-width:100%;line-height:1.6}
+td .tag-group{flex-wrap:nowrap}
+.tag-more{border:0;font-family:inherit}
+.tag::before{content:"";display:none;width:0.375rem;height:0.375rem;border-radius:50%;background:var(--foreground-inactive-primary);flex:none}
+.tag.dot::before{display:block}
+.tag.critical{background:var(--surface-negative-primary);color:var(--foreground-negative-heavy)}
+.tag.critical::before{background:var(--foreground-negative-strong)}
+.tag.high{background:var(--surface-cautionary-primary);color:var(--foreground-cautionary-heavy)}
+.tag.high::before{background:var(--foreground-cautionary-primary)}
+.tag.medium{background:var(--surface-accent-light-blue);color:var(--foreground-accent-light-blue-heavy)}
+.tag.medium::before{background:var(--foreground-accent-light-blue)}
+.tag.low{background:var(--surface-accent-lime);color:var(--foreground-accent-lime-heavy)}
+.tag.low::before{background:var(--foreground-accent-lime)}
+.tag.info{background:var(--surface-neutral-secondary);color:var(--foreground-neutral-secondary)}
+.tag.pending{background:var(--surface-accent-cyan);color:var(--foreground-accent-cyan-heavy)}
+.tag.pending::before{background:var(--foreground-accent-cyan)}
+.tag.ok{background:var(--surface-positive-primary);color:var(--foreground-positive-heavy)}
+.tag.ok::before{background:var(--foreground-positive-primary)}
+.tag.accent{background:var(--surface-brand-subtle);color:var(--foreground-brand-primary)}
+.tag.accent::before{background:var(--foreground-brand-primary)}
+.tag.sm{font-size:var(--font-size-11);padding:0.125rem var(--space-1);border-radius:var(--radius-sm);line-height:max(0.875rem,14px);letter-spacing:0.0311em}
+.tag.lg{font-size:var(--font-size-13);padding:var(--space-1-5) var(--space-2);line-height:1.125rem;letter-spacing:0.0194em}
+.tag.outline{background:transparent;box-shadow:inset 0 0 0 1px var(--line-neutral-primary)}
+.tag.outline.critical{box-shadow:inset 0 0 0 1px var(--line-negative-primary)}
+.tag.outline.high{box-shadow:inset 0 0 0 1px var(--line-cautionary-primary)}
+.tag.outline.medium{box-shadow:inset 0 0 0 1px var(--line-accent-light-blue)}
+.tag.outline.low{box-shadow:inset 0 0 0 1px var(--line-accent-lime)}
+.tag.outline.pending{box-shadow:inset 0 0 0 1px var(--line-accent-cyan)}
+.tag.outline.ok{box-shadow:inset 0 0 0 1px var(--line-positive-primary)}
+.tag.outline.accent{box-shadow:inset 0 0 0 1px var(--line-brand-primary)}
+.tag.solid{box-shadow:inset 0 0 0 1px var(--line-neutral-primary)}
+.tag.solid.critical{background:var(--surface-negative-strong);box-shadow:inset 0 0 0 1px var(--line-negative-strong)}
+.tag.solid.high{box-shadow:inset 0 0 0 1px var(--line-cautionary-primary)}
+.tag.solid.medium{box-shadow:inset 0 0 0 1px var(--line-accent-light-blue)}
+.tag.solid.low{box-shadow:inset 0 0 0 1px var(--line-accent-lime)}
+.tag.solid.pending{box-shadow:inset 0 0 0 1px var(--line-accent-cyan)}
+.tag.solid.ok{box-shadow:inset 0 0 0 1px var(--line-positive-primary)}
+.tag.solid.accent{background:var(--surface-brand-primary);color:var(--brand-label);box-shadow:none}
+.tag.solid.accent::before{background:var(--brand-label)}
+.tbl tr.disabled .tag{background:var(--surface-disable-primary);color:var(--foreground-disable-primary);box-shadow:none}
+.tbl tr.disabled .tag::before{background:var(--foreground-disable-primary)}
+.tile .tag{position:absolute;top:0.75rem;right:0.75rem}
+.tile[disabled] .ico,.tile[disabled] span:not(.tag){color:var(--foreground-disable-primary)}
+.tile[disabled] .tag{background:var(--surface-disable-primary);box-shadow:none;color:var(--foreground-disable-primary)}
+.tile[disabled] .tag::before{background:var(--foreground-disable-primary)}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-tag-default-react" data-hl="tsx">import { Tag } from "@jiran/ds-react";
+
+export default function Example() {
+  return &lt;Tag&gt;Tag&lt;/Tag&gt;;
+}</code></pre></div>
+</div>
+</section><h2 id="variant">Variant</h2><h3 id="ex-severity">Severity</h3><p>위협 심각도 5단계입니다. Critical 은 빨강, High 는 주황, Medium 은 라이트 블루, Low 는 라임, Info 는 중립입니다. 글자는 틴트와 같은 색상의 진한 톤이고 점은 없습니다.</p><section class="example" id="ex-tag-severity">
+<div class="example-preview panel"><span class="tag critical">Critical</span>
+<span class="tag high">High</span>
+<span class="tag medium">Medium</span>
+<span class="tag low">Low</span>
+<span class="tag info">Info</span></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-tag-severity-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-tag-severity-html" data-hl="html">&lt;span class="tag critical"&gt;Critical&lt;/span&gt;
+&lt;span class="tag high"&gt;High&lt;/span&gt;
+&lt;span class="tag medium"&gt;Medium&lt;/span&gt;
+&lt;span class="tag low"&gt;Low&lt;/span&gt;
+&lt;span class="tag info"&gt;Info&lt;/span&gt;</code></pre><div class="code-head"><span>CSS · .tag, .tag-group, .tag-more</span><button type="button" data-copy="ex-tag-severity-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-tag-severity-css" data-hl="css">/* JS Design System v1.0 · .tag, .tag-group, .tag-more · 토큰(var(--*))은 assets/style.css :root 참고 */
+.notify-text .tag{margin-right:var(--space-1-5);vertical-align:1px}
+.tag{display:inline-flex;align-items:center;gap:var(--space-1-5);font-size:var(--font-size-12);font-weight:600;padding:var(--space-1) var(--space-1-5);border-radius:var(--radius-md);line-height:max(1rem,16px);background:var(--surface-neutral-tertiary);color:var(--foreground-neutral-primary);flex:none;width:max-content;max-width:10rem;word-break:keep-all;letter-spacing:0.0252em}
+.tag-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--space-1);max-width:100%;line-height:1.6}
+td .tag-group{flex-wrap:nowrap}
+.tag-more{border:0;font-family:inherit}
+.tag::before{content:"";display:none;width:0.375rem;height:0.375rem;border-radius:50%;background:var(--foreground-inactive-primary);flex:none}
+.tag.dot::before{display:block}
+.tag.critical{background:var(--surface-negative-primary);color:var(--foreground-negative-heavy)}
+.tag.critical::before{background:var(--foreground-negative-strong)}
+.tag.high{background:var(--surface-cautionary-primary);color:var(--foreground-cautionary-heavy)}
+.tag.high::before{background:var(--foreground-cautionary-primary)}
+.tag.medium{background:var(--surface-accent-light-blue);color:var(--foreground-accent-light-blue-heavy)}
+.tag.medium::before{background:var(--foreground-accent-light-blue)}
+.tag.low{background:var(--surface-accent-lime);color:var(--foreground-accent-lime-heavy)}
+.tag.low::before{background:var(--foreground-accent-lime)}
+.tag.info{background:var(--surface-neutral-secondary);color:var(--foreground-neutral-secondary)}
+.tag.pending{background:var(--surface-accent-cyan);color:var(--foreground-accent-cyan-heavy)}
+.tag.pending::before{background:var(--foreground-accent-cyan)}
+.tag.ok{background:var(--surface-positive-primary);color:var(--foreground-positive-heavy)}
+.tag.ok::before{background:var(--foreground-positive-primary)}
+.tag.accent{background:var(--surface-brand-subtle);color:var(--foreground-brand-primary)}
+.tag.accent::before{background:var(--foreground-brand-primary)}
+.tag.sm{font-size:var(--font-size-11);padding:0.125rem var(--space-1);border-radius:var(--radius-sm);line-height:max(0.875rem,14px);letter-spacing:0.0311em}
+.tag.lg{font-size:var(--font-size-13);padding:var(--space-1-5) var(--space-2);line-height:1.125rem;letter-spacing:0.0194em}
+.tag.outline{background:transparent;box-shadow:inset 0 0 0 1px var(--line-neutral-primary)}
+.tag.outline.critical{box-shadow:inset 0 0 0 1px var(--line-negative-primary)}
+.tag.outline.high{box-shadow:inset 0 0 0 1px var(--line-cautionary-primary)}
+.tag.outline.medium{box-shadow:inset 0 0 0 1px var(--line-accent-light-blue)}
+.tag.outline.low{box-shadow:inset 0 0 0 1px var(--line-accent-lime)}
+.tag.outline.pending{box-shadow:inset 0 0 0 1px var(--line-accent-cyan)}
+.tag.outline.ok{box-shadow:inset 0 0 0 1px var(--line-positive-primary)}
+.tag.outline.accent{box-shadow:inset 0 0 0 1px var(--line-brand-primary)}
+.tag.solid{box-shadow:inset 0 0 0 1px var(--line-neutral-primary)}
+.tag.solid.critical{background:var(--surface-negative-strong);box-shadow:inset 0 0 0 1px var(--line-negative-strong)}
+.tag.solid.high{box-shadow:inset 0 0 0 1px var(--line-cautionary-primary)}
+.tag.solid.medium{box-shadow:inset 0 0 0 1px var(--line-accent-light-blue)}
+.tag.solid.low{box-shadow:inset 0 0 0 1px var(--line-accent-lime)}
+.tag.solid.pending{box-shadow:inset 0 0 0 1px var(--line-accent-cyan)}
+.tag.solid.ok{box-shadow:inset 0 0 0 1px var(--line-positive-primary)}
+.tag.solid.accent{background:var(--surface-brand-primary);color:var(--brand-label);box-shadow:none}
+.tag.solid.accent::before{background:var(--brand-label)}
+.tbl tr.disabled .tag{background:var(--surface-disable-primary);color:var(--foreground-disable-primary);box-shadow:none}
+.tbl tr.disabled .tag::before{background:var(--foreground-disable-primary)}
+.tile .tag{position:absolute;top:0.75rem;right:0.75rem}
+.tile[disabled] .ico,.tile[disabled] span:not(.tag){color:var(--foreground-disable-primary)}
+.tile[disabled] .tag{background:var(--surface-disable-primary);box-shadow:none;color:var(--foreground-disable-primary)}
+.tile[disabled] .tag::before{background:var(--foreground-disable-primary)}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-tag-severity-react" data-hl="tsx">import { Tag } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;&gt;
+      &lt;Tag tone="critical"&gt;Critical&lt;/Tag&gt;
+      &lt;Tag tone="high"&gt;High&lt;/Tag&gt;
+      &lt;Tag tone="medium"&gt;Medium&lt;/Tag&gt;
+      &lt;Tag tone="low"&gt;Low&lt;/Tag&gt;
+      &lt;Tag tone="info"&gt;Info&lt;/Tag&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h3 id="ex-status">Status</h3><p>작업 · 시스템 상태입니다. 성공은 초록, 실패는 High 와 같은 주황, 그 밖은 중립입니다. 대기는 청록이고 심각도 Medium 과 색을 나눠 쓰지 않습니다.</p><section class="example" id="ex-tag-status">
+<div class="example-preview panel"><span class="tag ok">승인</span>
+<span class="tag pending">검토 대기</span>
+<span class="tag high">반려</span>
+<span class="tag">보관</span>
+<span class="tag accent">신규</span></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-tag-status-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-tag-status-html" data-hl="html">&lt;span class="tag ok"&gt;승인&lt;/span&gt;
+&lt;span class="tag pending"&gt;검토 대기&lt;/span&gt;
+&lt;span class="tag high"&gt;반려&lt;/span&gt;
+&lt;span class="tag"&gt;보관&lt;/span&gt;
+&lt;span class="tag accent"&gt;신규&lt;/span&gt;</code></pre><div class="code-head"><span>CSS · .tag, .tag-group, .tag-more</span><button type="button" data-copy="ex-tag-status-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-tag-status-css" data-hl="css">/* JS Design System v1.0 · .tag, .tag-group, .tag-more · 토큰(var(--*))은 assets/style.css :root 참고 */
+.notify-text .tag{margin-right:var(--space-1-5);vertical-align:1px}
+.tag{display:inline-flex;align-items:center;gap:var(--space-1-5);font-size:var(--font-size-12);font-weight:600;padding:var(--space-1) var(--space-1-5);border-radius:var(--radius-md);line-height:max(1rem,16px);background:var(--surface-neutral-tertiary);color:var(--foreground-neutral-primary);flex:none;width:max-content;max-width:10rem;word-break:keep-all;letter-spacing:0.0252em}
+.tag-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--space-1);max-width:100%;line-height:1.6}
+td .tag-group{flex-wrap:nowrap}
+.tag-more{border:0;font-family:inherit}
+.tag::before{content:"";display:none;width:0.375rem;height:0.375rem;border-radius:50%;background:var(--foreground-inactive-primary);flex:none}
+.tag.dot::before{display:block}
+.tag.critical{background:var(--surface-negative-primary);color:var(--foreground-negative-heavy)}
+.tag.critical::before{background:var(--foreground-negative-strong)}
+.tag.high{background:var(--surface-cautionary-primary);color:var(--foreground-cautionary-heavy)}
+.tag.high::before{background:var(--foreground-cautionary-primary)}
+.tag.medium{background:var(--surface-accent-light-blue);color:var(--foreground-accent-light-blue-heavy)}
+.tag.medium::before{background:var(--foreground-accent-light-blue)}
+.tag.low{background:var(--surface-accent-lime);color:var(--foreground-accent-lime-heavy)}
+.tag.low::before{background:var(--foreground-accent-lime)}
+.tag.info{background:var(--surface-neutral-secondary);color:var(--foreground-neutral-secondary)}
+.tag.pending{background:var(--surface-accent-cyan);color:var(--foreground-accent-cyan-heavy)}
+.tag.pending::before{background:var(--foreground-accent-cyan)}
+.tag.ok{background:var(--surface-positive-primary);color:var(--foreground-positive-heavy)}
+.tag.ok::before{background:var(--foreground-positive-primary)}
+.tag.accent{background:var(--surface-brand-subtle);color:var(--foreground-brand-primary)}
+.tag.accent::before{background:var(--foreground-brand-primary)}
+.tag.sm{font-size:var(--font-size-11);padding:0.125rem var(--space-1);border-radius:var(--radius-sm);line-height:max(0.875rem,14px);letter-spacing:0.0311em}
+.tag.lg{font-size:var(--font-size-13);padding:var(--space-1-5) var(--space-2);line-height:1.125rem;letter-spacing:0.0194em}
+.tag.outline{background:transparent;box-shadow:inset 0 0 0 1px var(--line-neutral-primary)}
+.tag.outline.critical{box-shadow:inset 0 0 0 1px var(--line-negative-primary)}
+.tag.outline.high{box-shadow:inset 0 0 0 1px var(--line-cautionary-primary)}
+.tag.outline.medium{box-shadow:inset 0 0 0 1px var(--line-accent-light-blue)}
+.tag.outline.low{box-shadow:inset 0 0 0 1px var(--line-accent-lime)}
+.tag.outline.pending{box-shadow:inset 0 0 0 1px var(--line-accent-cyan)}
+.tag.outline.ok{box-shadow:inset 0 0 0 1px var(--line-positive-primary)}
+.tag.outline.accent{box-shadow:inset 0 0 0 1px var(--line-brand-primary)}
+.tag.solid{box-shadow:inset 0 0 0 1px var(--line-neutral-primary)}
+.tag.solid.critical{background:var(--surface-negative-strong);box-shadow:inset 0 0 0 1px var(--line-negative-strong)}
+.tag.solid.high{box-shadow:inset 0 0 0 1px var(--line-cautionary-primary)}
+.tag.solid.medium{box-shadow:inset 0 0 0 1px var(--line-accent-light-blue)}
+.tag.solid.low{box-shadow:inset 0 0 0 1px var(--line-accent-lime)}
+.tag.solid.pending{box-shadow:inset 0 0 0 1px var(--line-accent-cyan)}
+.tag.solid.ok{box-shadow:inset 0 0 0 1px var(--line-positive-primary)}
+.tag.solid.accent{background:var(--surface-brand-primary);color:var(--brand-label);box-shadow:none}
+.tag.solid.accent::before{background:var(--brand-label)}
+.tbl tr.disabled .tag{background:var(--surface-disable-primary);color:var(--foreground-disable-primary);box-shadow:none}
+.tbl tr.disabled .tag::before{background:var(--foreground-disable-primary)}
+.tile .tag{position:absolute;top:0.75rem;right:0.75rem}
+.tile[disabled] .ico,.tile[disabled] span:not(.tag){color:var(--foreground-disable-primary)}
+.tile[disabled] .tag{background:var(--surface-disable-primary);box-shadow:none;color:var(--foreground-disable-primary)}
+.tile[disabled] .tag::before{background:var(--foreground-disable-primary)}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-tag-status-react" data-hl="tsx">import { Tag } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;&gt;
+      &lt;Tag tone="ok"&gt;승인&lt;/Tag&gt;
+      &lt;Tag tone="pending"&gt;검토 대기&lt;/Tag&gt;
+      &lt;Tag tone="high"&gt;반려&lt;/Tag&gt;
+      &lt;Tag&gt;보관&lt;/Tag&gt;
+      &lt;Tag tone="accent"&gt;신규&lt;/Tag&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h3 id="ex-style">Style</h3><p>Outline · Solid · Dot 입니다. Solid 는 강조할 때 씁니다. Dot 은 글자 앞에 점을 더하는 선택 사항입니다.</p><section class="example" id="ex-tag-style">
+<div class="example-preview panel"><span class="tag critical outline">Critical</span>
+<span class="tag medium outline">Medium</span>
+<span class="tag critical solid">Critical</span>
+<span class="tag ok solid">정상</span>
+<span class="tag critical dot">Critical</span>
+<span class="tag ok dot">정상</span></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-tag-style-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-tag-style-html" data-hl="html">&lt;span class="tag critical outline"&gt;Critical&lt;/span&gt;
+&lt;span class="tag medium outline"&gt;Medium&lt;/span&gt;
+&lt;span class="tag critical solid"&gt;Critical&lt;/span&gt;
+&lt;span class="tag ok solid"&gt;정상&lt;/span&gt;
+&lt;span class="tag critical dot"&gt;Critical&lt;/span&gt;
+&lt;span class="tag ok dot"&gt;정상&lt;/span&gt;</code></pre><div class="code-head"><span>CSS · .tag, .tag-group, .tag-more</span><button type="button" data-copy="ex-tag-style-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-tag-style-css" data-hl="css">/* JS Design System v1.0 · .tag, .tag-group, .tag-more · 토큰(var(--*))은 assets/style.css :root 참고 */
+.notify-text .tag{margin-right:var(--space-1-5);vertical-align:1px}
+.tag{display:inline-flex;align-items:center;gap:var(--space-1-5);font-size:var(--font-size-12);font-weight:600;padding:var(--space-1) var(--space-1-5);border-radius:var(--radius-md);line-height:max(1rem,16px);background:var(--surface-neutral-tertiary);color:var(--foreground-neutral-primary);flex:none;width:max-content;max-width:10rem;word-break:keep-all;letter-spacing:0.0252em}
+.tag-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--space-1);max-width:100%;line-height:1.6}
+td .tag-group{flex-wrap:nowrap}
+.tag-more{border:0;font-family:inherit}
+.tag::before{content:"";display:none;width:0.375rem;height:0.375rem;border-radius:50%;background:var(--foreground-inactive-primary);flex:none}
+.tag.dot::before{display:block}
+.tag.critical{background:var(--surface-negative-primary);color:var(--foreground-negative-heavy)}
+.tag.critical::before{background:var(--foreground-negative-strong)}
+.tag.high{background:var(--surface-cautionary-primary);color:var(--foreground-cautionary-heavy)}
+.tag.high::before{background:var(--foreground-cautionary-primary)}
+.tag.medium{background:var(--surface-accent-light-blue);color:var(--foreground-accent-light-blue-heavy)}
+.tag.medium::before{background:var(--foreground-accent-light-blue)}
+.tag.low{background:var(--surface-accent-lime);color:var(--foreground-accent-lime-heavy)}
+.tag.low::before{background:var(--foreground-accent-lime)}
+.tag.info{background:var(--surface-neutral-secondary);color:var(--foreground-neutral-secondary)}
+.tag.pending{background:var(--surface-accent-cyan);color:var(--foreground-accent-cyan-heavy)}
+.tag.pending::before{background:var(--foreground-accent-cyan)}
+.tag.ok{background:var(--surface-positive-primary);color:var(--foreground-positive-heavy)}
+.tag.ok::before{background:var(--foreground-positive-primary)}
+.tag.accent{background:var(--surface-brand-subtle);color:var(--foreground-brand-primary)}
+.tag.accent::before{background:var(--foreground-brand-primary)}
+.tag.sm{font-size:var(--font-size-11);padding:0.125rem var(--space-1);border-radius:var(--radius-sm);line-height:max(0.875rem,14px);letter-spacing:0.0311em}
+.tag.lg{font-size:var(--font-size-13);padding:var(--space-1-5) var(--space-2);line-height:1.125rem;letter-spacing:0.0194em}
+.tag.outline{background:transparent;box-shadow:inset 0 0 0 1px var(--line-neutral-primary)}
+.tag.outline.critical{box-shadow:inset 0 0 0 1px var(--line-negative-primary)}
+.tag.outline.high{box-shadow:inset 0 0 0 1px var(--line-cautionary-primary)}
+.tag.outline.medium{box-shadow:inset 0 0 0 1px var(--line-accent-light-blue)}
+.tag.outline.low{box-shadow:inset 0 0 0 1px var(--line-accent-lime)}
+.tag.outline.pending{box-shadow:inset 0 0 0 1px var(--line-accent-cyan)}
+.tag.outline.ok{box-shadow:inset 0 0 0 1px var(--line-positive-primary)}
+.tag.outline.accent{box-shadow:inset 0 0 0 1px var(--line-brand-primary)}
+.tag.solid{box-shadow:inset 0 0 0 1px var(--line-neutral-primary)}
+.tag.solid.critical{background:var(--surface-negative-strong);box-shadow:inset 0 0 0 1px var(--line-negative-strong)}
+.tag.solid.high{box-shadow:inset 0 0 0 1px var(--line-cautionary-primary)}
+.tag.solid.medium{box-shadow:inset 0 0 0 1px var(--line-accent-light-blue)}
+.tag.solid.low{box-shadow:inset 0 0 0 1px var(--line-accent-lime)}
+.tag.solid.pending{box-shadow:inset 0 0 0 1px var(--line-accent-cyan)}
+.tag.solid.ok{box-shadow:inset 0 0 0 1px var(--line-positive-primary)}
+.tag.solid.accent{background:var(--surface-brand-primary);color:var(--brand-label);box-shadow:none}
+.tag.solid.accent::before{background:var(--brand-label)}
+.tbl tr.disabled .tag{background:var(--surface-disable-primary);color:var(--foreground-disable-primary);box-shadow:none}
+.tbl tr.disabled .tag::before{background:var(--foreground-disable-primary)}
+.tile .tag{position:absolute;top:0.75rem;right:0.75rem}
+.tile[disabled] .ico,.tile[disabled] span:not(.tag){color:var(--foreground-disable-primary)}
+.tile[disabled] .tag{background:var(--surface-disable-primary);box-shadow:none;color:var(--foreground-disable-primary)}
+.tile[disabled] .tag::before{background:var(--foreground-disable-primary)}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-tag-style-react" data-hl="tsx">import { Tag } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;&gt;
+      &lt;Tag tone="critical" variant="outline"&gt;Critical&lt;/Tag&gt;
+      &lt;Tag tone="medium" variant="outline"&gt;Medium&lt;/Tag&gt;
+      &lt;Tag tone="critical" variant="solid"&gt;Critical&lt;/Tag&gt;
+      &lt;Tag tone="ok" variant="solid"&gt;정상&lt;/Tag&gt;
+      &lt;Tag tone="critical" dot&gt;Critical&lt;/Tag&gt;
+      &lt;Tag tone="ok" dot&gt;정상&lt;/Tag&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h3 id="ex-group">Group</h3><p>표 밖에서는 줄바꿈해 전부 보입니다. 사용자가 만든 라벨은 중립이나 강조색으로 씁니다.</p><section class="example" id="ex-tag-group">
+<div class="example-preview panel"><div class="tag-group" style="max-width:240px"><span class="tag">내부망</span><span class="tag">재택 근무</span><span class="tag">외부 협력사</span><span class="tag">서버실</span><span class="tag">임원</span><span class="tag accent">신규</span></div></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-tag-group-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-tag-group-html" data-hl="html">&lt;div class="tag-group" style="max-width:240px"&gt;&lt;span class="tag"&gt;내부망&lt;/span&gt;&lt;span class="tag"&gt;재택 근무&lt;/span&gt;&lt;span class="tag"&gt;외부 협력사&lt;/span&gt;&lt;span class="tag"&gt;서버실&lt;/span&gt;&lt;span class="tag"&gt;임원&lt;/span&gt;&lt;span class="tag accent"&gt;신규&lt;/span&gt;&lt;/div&gt;</code></pre><div class="code-head"><span>CSS · .tag, .tag-group, .tag-more</span><button type="button" data-copy="ex-tag-group-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-tag-group-css" data-hl="css">/* JS Design System v1.0 · .tag, .tag-group, .tag-more · 토큰(var(--*))은 assets/style.css :root 참고 */
+.notify-text .tag{margin-right:var(--space-1-5);vertical-align:1px}
+.tag{display:inline-flex;align-items:center;gap:var(--space-1-5);font-size:var(--font-size-12);font-weight:600;padding:var(--space-1) var(--space-1-5);border-radius:var(--radius-md);line-height:max(1rem,16px);background:var(--surface-neutral-tertiary);color:var(--foreground-neutral-primary);flex:none;width:max-content;max-width:10rem;word-break:keep-all;letter-spacing:0.0252em}
+.tag-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--space-1);max-width:100%;line-height:1.6}
+td .tag-group{flex-wrap:nowrap}
+.tag-more{border:0;font-family:inherit}
+.tag::before{content:"";display:none;width:0.375rem;height:0.375rem;border-radius:50%;background:var(--foreground-inactive-primary);flex:none}
+.tag.dot::before{display:block}
+.tag.critical{background:var(--surface-negative-primary);color:var(--foreground-negative-heavy)}
+.tag.critical::before{background:var(--foreground-negative-strong)}
+.tag.high{background:var(--surface-cautionary-primary);color:var(--foreground-cautionary-heavy)}
+.tag.high::before{background:var(--foreground-cautionary-primary)}
+.tag.medium{background:var(--surface-accent-light-blue);color:var(--foreground-accent-light-blue-heavy)}
+.tag.medium::before{background:var(--foreground-accent-light-blue)}
+.tag.low{background:var(--surface-accent-lime);color:var(--foreground-accent-lime-heavy)}
+.tag.low::before{background:var(--foreground-accent-lime)}
+.tag.info{background:var(--surface-neutral-secondary);color:var(--foreground-neutral-secondary)}
+.tag.pending{background:var(--surface-accent-cyan);color:var(--foreground-accent-cyan-heavy)}
+.tag.pending::before{background:var(--foreground-accent-cyan)}
+.tag.ok{background:var(--surface-positive-primary);color:var(--foreground-positive-heavy)}
+.tag.ok::before{background:var(--foreground-positive-primary)}
+.tag.accent{background:var(--surface-brand-subtle);color:var(--foreground-brand-primary)}
+.tag.accent::before{background:var(--foreground-brand-primary)}
+.tag.sm{font-size:var(--font-size-11);padding:0.125rem var(--space-1);border-radius:var(--radius-sm);line-height:max(0.875rem,14px);letter-spacing:0.0311em}
+.tag.lg{font-size:var(--font-size-13);padding:var(--space-1-5) var(--space-2);line-height:1.125rem;letter-spacing:0.0194em}
+.tag.outline{background:transparent;box-shadow:inset 0 0 0 1px var(--line-neutral-primary)}
+.tag.outline.critical{box-shadow:inset 0 0 0 1px var(--line-negative-primary)}
+.tag.outline.high{box-shadow:inset 0 0 0 1px var(--line-cautionary-primary)}
+.tag.outline.medium{box-shadow:inset 0 0 0 1px var(--line-accent-light-blue)}
+.tag.outline.low{box-shadow:inset 0 0 0 1px var(--line-accent-lime)}
+.tag.outline.pending{box-shadow:inset 0 0 0 1px var(--line-accent-cyan)}
+.tag.outline.ok{box-shadow:inset 0 0 0 1px var(--line-positive-primary)}
+.tag.outline.accent{box-shadow:inset 0 0 0 1px var(--line-brand-primary)}
+.tag.solid{box-shadow:inset 0 0 0 1px var(--line-neutral-primary)}
+.tag.solid.critical{background:var(--surface-negative-strong);box-shadow:inset 0 0 0 1px var(--line-negative-strong)}
+.tag.solid.high{box-shadow:inset 0 0 0 1px var(--line-cautionary-primary)}
+.tag.solid.medium{box-shadow:inset 0 0 0 1px var(--line-accent-light-blue)}
+.tag.solid.low{box-shadow:inset 0 0 0 1px var(--line-accent-lime)}
+.tag.solid.pending{box-shadow:inset 0 0 0 1px var(--line-accent-cyan)}
+.tag.solid.ok{box-shadow:inset 0 0 0 1px var(--line-positive-primary)}
+.tag.solid.accent{background:var(--surface-brand-primary);color:var(--brand-label);box-shadow:none}
+.tag.solid.accent::before{background:var(--brand-label)}
+.tbl tr.disabled .tag{background:var(--surface-disable-primary);color:var(--foreground-disable-primary);box-shadow:none}
+.tbl tr.disabled .tag::before{background:var(--foreground-disable-primary)}
+.tile .tag{position:absolute;top:0.75rem;right:0.75rem}
+.tile[disabled] .ico,.tile[disabled] span:not(.tag){color:var(--foreground-disable-primary)}
+.tile[disabled] .tag{background:var(--surface-disable-primary);box-shadow:none;color:var(--foreground-disable-primary)}
+.tile[disabled] .tag::before{background:var(--foreground-disable-primary)}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-tag-group-react" data-hl="tsx">import { Tag, TagGroup } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;TagGroup style={{ maxWidth: 240 }}&gt;
+      &lt;Tag&gt;내부망&lt;/Tag&gt;
+      &lt;Tag&gt;재택 근무&lt;/Tag&gt;
+      &lt;Tag&gt;외부 협력사&lt;/Tag&gt;
+      &lt;Tag&gt;서버실&lt;/Tag&gt;
+      &lt;Tag&gt;임원&lt;/Tag&gt;
+      &lt;Tag tone="accent"&gt;신규&lt;/Tag&gt;
+    &lt;/TagGroup&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h3 id="ex-table">In Table</h3><p>표 칸에서는 행 높이를 지키려고 앞 2개와 '+N' 만 보입니다. 키보드로 '+N' 에 오면 나머지가 Tooltip 으로 뜹니다.</p><section class="example" id="ex-tag-table">
+<div class="example-preview panel"><div class="tbl-wrap" style="max-width:480px"><table class="tbl compact"><thead><tr><th>정책</th><th>분류</th></tr></thead><tbody>
+  <tr><td>외부 USB 차단</td><td><div class="tag-group"><span class="tag">내부망</span><span class="tag">재택 근무</span><span class="tooltip-wrap"><button type="button" class="tag tag-more" aria-label="분류 3개 더 보기" aria-describedby="tm-1">+3</button><span class="tooltip" role="tooltip" id="tm-1">외부 협력사, 서버실, 임원</span></span></div></td></tr>
+  <tr><td>웹 필터 기본</td><td><div class="tag-group"><span class="tag">전사</span></div></td></tr>
+</tbody></table></div></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-tag-table-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-tag-table-html" data-hl="html">&lt;div class="tbl-wrap" style="max-width:480px"&gt;&lt;table class="tbl compact"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;정책&lt;/th&gt;&lt;th&gt;분류&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+  &lt;tr&gt;&lt;td&gt;외부 USB 차단&lt;/td&gt;&lt;td&gt;&lt;div class="tag-group"&gt;&lt;span class="tag"&gt;내부망&lt;/span&gt;&lt;span class="tag"&gt;재택 근무&lt;/span&gt;&lt;span class="tooltip-wrap"&gt;&lt;button type="button" class="tag tag-more" aria-label="분류 3개 더 보기" aria-describedby="tm-1"&gt;+3&lt;/button&gt;&lt;span class="tooltip" role="tooltip" id="tm-1"&gt;외부 협력사, 서버실, 임원&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;웹 필터 기본&lt;/td&gt;&lt;td&gt;&lt;div class="tag-group"&gt;&lt;span class="tag"&gt;전사&lt;/span&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;</code></pre><div class="code-head"><span>CSS · .tag, .tag-group, .tag-more, .tooltip-wrap, .tooltip, .tbl-wrap, .tbl</span><button type="button" data-copy="ex-tag-table-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-tag-table-css" data-hl="css">/* JS Design System v1.0 · .tag, .tag-group, .tag-more, .tooltip-wrap, .tooltip, .tbl-wrap, .tbl · 토큰(var(--*))은 assets/style.css :root 참고 */
+.tooltip .kbd{color:inherit;background:transparent;border-color:currentColor;height:1rem;min-width:1rem;margin-left:var(--space-1-5)}
+.list li:focus-visible,.side-panel-body:focus-visible,.tbl-wrap:focus-visible{outline-offset:-2px}
+.notify-text .tag{margin-right:var(--space-1-5);vertical-align:1px}
+.tag{display:inline-flex;align-items:center;gap:var(--space-1-5);font-size:var(--font-size-12);font-weight:600;padding:var(--space-1) var(--space-1-5);border-radius:var(--radius-md);line-height:max(1rem,16px);background:var(--surface-neutral-tertiary);color:var(--foreground-neutral-primary);flex:none;width:max-content;max-width:10rem;word-break:keep-all;letter-spacing:0.0252em}
+.tag-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--space-1);max-width:100%;line-height:1.6}
+td .tag-group{flex-wrap:nowrap}
+.tag-more{border:0;font-family:inherit}
+.tag::before{content:"";display:none;width:0.375rem;height:0.375rem;border-radius:50%;background:var(--foreground-inactive-primary);flex:none}
+.tag.dot::before{display:block}
+.tag.critical{background:var(--surface-negative-primary);color:var(--foreground-negative-heavy)}
+.tag.critical::before{background:var(--foreground-negative-strong)}
+.tag.high{background:var(--surface-cautionary-primary);color:var(--foreground-cautionary-heavy)}
+.tag.high::before{background:var(--foreground-cautionary-primary)}
+.tag.medium{background:var(--surface-accent-light-blue);color:var(--foreground-accent-light-blue-heavy)}
+.tag.medium::before{background:var(--foreground-accent-light-blue)}
+.tag.low{background:var(--surface-accent-lime);color:var(--foreground-accent-lime-heavy)}
+.tag.low::before{background:var(--foreground-accent-lime)}
+.tag.info{background:var(--surface-neutral-secondary);color:var(--foreground-neutral-secondary)}
+.tag.pending{background:var(--surface-accent-cyan);color:var(--foreground-accent-cyan-heavy)}
+.tag.pending::before{background:var(--foreground-accent-cyan)}
+.tag.ok{background:var(--surface-positive-primary);color:var(--foreground-positive-heavy)}
+.tag.ok::before{background:var(--foreground-positive-primary)}
+.tag.accent{background:var(--surface-brand-subtle);color:var(--foreground-brand-primary)}
+.tag.accent::before{background:var(--foreground-brand-primary)}
+.tag.sm{font-size:var(--font-size-11);padding:0.125rem var(--space-1);border-radius:var(--radius-sm);line-height:max(0.875rem,14px);letter-spacing:0.0311em}
+.tag.lg{font-size:var(--font-size-13);padding:var(--space-1-5) var(--space-2);line-height:1.125rem;letter-spacing:0.0194em}
+.tag.outline{background:transparent;box-shadow:inset 0 0 0 1px var(--line-neutral-primary)}
+.tag.outline.critical{box-shadow:inset 0 0 0 1px var(--line-negative-primary)}
+.tag.outline.high{box-shadow:inset 0 0 0 1px var(--line-cautionary-primary)}
+.tag.outline.medium{box-shadow:inset 0 0 0 1px var(--line-accent-light-blue)}
+.tag.outline.low{box-shadow:inset 0 0 0 1px var(--line-accent-lime)}
+.tag.outline.pending{box-shadow:inset 0 0 0 1px var(--line-accent-cyan)}
+.tag.outline.ok{box-shadow:inset 0 0 0 1px var(--line-positive-primary)}
+.tag.outline.accent{box-shadow:inset 0 0 0 1px var(--line-brand-primary)}
+.tag.solid{box-shadow:inset 0 0 0 1px var(--line-neutral-primary)}
+.tag.solid.critical{background:var(--surface-negative-strong);box-shadow:inset 0 0 0 1px var(--line-negative-strong)}
+.tag.solid.high{box-shadow:inset 0 0 0 1px var(--line-cautionary-primary)}
+.tag.solid.medium{box-shadow:inset 0 0 0 1px var(--line-accent-light-blue)}
+.tag.solid.low{box-shadow:inset 0 0 0 1px var(--line-accent-lime)}
+.tag.solid.pending{box-shadow:inset 0 0 0 1px var(--line-accent-cyan)}
+.tag.solid.ok{box-shadow:inset 0 0 0 1px var(--line-positive-primary)}
+.tag.solid.accent{background:var(--surface-brand-primary);color:var(--brand-label);box-shadow:none}
+.tag.solid.accent::before{background:var(--brand-label)}
+.breadcrumb li&gt;a:not(.icon),.breadcrumb li&gt;span:not(.tooltip-wrap),.breadcrumb .tooltip-wrap&gt;a,.breadcrumb .tooltip-wrap&gt;span:not(.tooltip){max-width:13.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidenav .tooltip-wrap &gt; a{flex:1;min-width:0}
+.sidenav:not(.collapsed) .tooltip{display:none}
+.card.flush &gt; .tbl:last-child &gt; tbody &gt; tr:is(:last-child, :has(+ tr.row-detail[hidden]:last-child)) &gt; td,.card.flush &gt; .tbl-wrap:last-child &gt; .tbl:last-child &gt; tbody &gt; tr:is(:last-child, :has(+ tr.row-detail[hidden]:last-child)) &gt; td{border-bottom:0}
+.tooltip-wrap{position:relative;display:inline-flex;line-height:inherit}
+.tooltip{position:absolute;left:50%;bottom:calc(100% + 0.5rem);transform:translateX(-50%);background:var(--surface-neutral-inverse);color:var(--foreground-neutral-inverse);font-size:var(--font-size-12);font-weight:500;line-height:max(1rem,16px);letter-spacing:0.0252em;padding:var(--space-1-5) var(--space-2-5);border-radius:var(--radius-md);white-space:nowrap;box-shadow:var(--shadow-2);z-index:var(--z-tooltip);pointer-events:none;opacity:0;transition:opacity var(--motion-fast)}
+.tooltip::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--surface-neutral-inverse)}
+.tooltip.bottom{bottom:auto;top:calc(100% + 0.5rem)}
+.tooltip.bottom::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:var(--surface-neutral-inverse)}
+.tooltip.left{left:auto;right:calc(100% + 0.5rem);bottom:50%;transform:translateY(50%)}
+.tooltip.left::after{left:100%;top:50%;transform:translateY(-50%);border-top-color:transparent;border-left-color:var(--surface-neutral-inverse)}
+.tooltip.right{left:calc(100% + 0.5rem);bottom:50%;transform:translateY(50%)}
+.tooltip.right::after{left:auto;right:100%;top:50%;transform:translateY(-50%);border-top-color:transparent;border-right-color:var(--surface-neutral-inverse)}
+.tooltip-wrap:not(.quiet):hover .tooltip,.tooltip-wrap:not(.quiet):focus-within .tooltip,.tooltip-wrap.show .tooltip{opacity:1}
+.tooltip-wrap:not(.quiet):hover .tooltip{transition-delay:300ms}
+.tooltip-wrap:not(.quiet):focus-within .tooltip{transition-delay:0ms}
+.tooltip.float{position:fixed;left:var(--float-x,0);top:var(--float-y,0);right:auto;bottom:auto;transform:none;z-index:var(--z-tooltip-float)}
+.tooltip.float:not(.left):not(.right)::after{left:var(--float-arrow,50%)}
+.tooltip.multi{white-space:normal;width:13.75rem;text-align:left;word-break:keep-all}
+.tbl[data-row-nav] tbody tr:focus-visible{outline:1px solid var(--foreground-brand-primary);outline-offset:-1px}
+.tbl-wrap{position:relative;overflow-x:auto;width:100%}
+.tbl-wrap &gt; .tbl &gt; tbody{transition:opacity var(--motion-base)}
+.tbl-wrap[aria-busy="true"] &gt; .tbl &gt; tbody{opacity:.5}
+.tbl{width:100%;border-collapse:collapse;font-size:var(--font-size-14);margin:0;line-height:1.375rem;font-variant-numeric:tabular-nums;letter-spacing:0.0145em}
+.tbl th{text-align:left;font-weight:600;color:var(--foreground-neutral-tertiary);font-size:var(--font-size-13);height:2.75rem;padding:0 var(--space-4);border-bottom:1px solid var(--line-neutral-secondary);white-space:nowrap;background:transparent;line-height:1.125rem;letter-spacing:0.0194em}
+.tbl td{height:3rem;padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--line-neutral-secondary);vertical-align:middle;background:var(--tbl-tint,transparent);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.tbl.hover tbody tr:where(:not(.row-detail,.disabled)):hover td{--tbl-tint:var(--surface-neutral-tertiary)}
+.tbl.hover tbody tr:where(:not(.row-detail)):active td{--tbl-tint:var(--surface-neutral-strong)}
+.tbl tr.on td{--tbl-tint:var(--surface-brand-subtle)}
+.tbl tr.disabled td{color:var(--foreground-disable-primary)}
+.tbl tr.disabled .tag{background:var(--surface-disable-primary);color:var(--foreground-disable-primary);box-shadow:none}
+.tbl tr.disabled .tag::before{background:var(--foreground-disable-primary)}
+.tbl tr.disabled td{cursor:not-allowed}
+.tbl tr.disabled .link{color:var(--foreground-disable-primary);cursor:not-allowed}
+.tbl tr.disabled .indicator::before{background:var(--foreground-disable-primary)}
+.tbl tr.disabled .indicator::after{display:none}
+.tbl.compact td{height:2.5rem;padding:var(--space-2) var(--space-4)}
+.tbl.compact th{height:2.5rem}
+.tbl.relaxed td{height:3.5rem;padding:var(--space-4)}
+.tbl.relaxed th{height:3rem}
+.tbl.zebra tbody tr:nth-child(even of :where(:not(.row-detail))) td{--tbl-tint:var(--background-neutral-secondary)}
+.tbl th.sortable{cursor:pointer;user-select:none}
+.tbl th.sortable::after{content:"";display:inline-block;width:0.875rem;height:0.875rem;margin-left:var(--space-1-5);vertical-align:-0.1875rem;opacity:.45;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M3 9l4 -4l4 4m-4 -4v14%22 /%3E%3Cpath d=%22M21 15l-4 4l-4 -4m4 4v-14%22 /%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M3 9l4 -4l4 4m-4 -4v14%22 /%3E%3Cpath d=%22M21 15l-4 4l-4 -4m4 4v-14%22 /%3E%3C/svg%3E") center/contain no-repeat}
+.tbl th.sortable .sort{appearance:none;border:0;background:transparent;padding:0;margin:0;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border-radius:var(--radius-xs)}
+.tbl th.sortable .sort{position:relative}
+.tbl th.sortable .sort::after{content:"";position:absolute;top:50%;left:50%;width:max(100%,1.5rem);height:max(100%,1.5rem);transform:translate(-50%,-50%)}
+.tbl th.sortable:hover{color:var(--foreground-neutral-primary)}
+.tbl th.sorted{color:var(--foreground-neutral-primary)}
+.tbl th.sorted::after{opacity:1;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M12 5l0 14%22 /%3E%3Cpath d=%22M18 11l-6 -6%22 /%3E%3Cpath d=%22M6 11l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M12 5l0 14%22 /%3E%3Cpath d=%22M18 11l-6 -6%22 /%3E%3Cpath d=%22M6 11l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat}
+.tbl th.sorted.desc::after{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M12 5l0 14%22 /%3E%3Cpath d=%22M18 13l-6 6%22 /%3E%3Cpath d=%22M6 13l6 6%22 /%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M12 5l0 14%22 /%3E%3Cpath d=%22M18 13l-6 6%22 /%3E%3Cpath d=%22M6 13l6 6%22 /%3E%3C/svg%3E") center/contain no-repeat}
+.tbl .num{text-align:right}
+.tbl td svg{vertical-align:middle}
+.tbl .check{width:2.75rem;padding-right:0}
+.tbl .check .checkbox{vertical-align:middle}
+.tbl .check .checkbox{position:relative}
+.tbl .check .checkbox input{position:relative;z-index:1}
+.tbl .check .checkbox::after{content:"";position:absolute;top:calc(50% + 1px);left:50%;width:max(100%,1.5rem);height:max(100%,1.5rem);transform:translate(-50%,-50%)}
+.tbl .actions{text-align:right;white-space:nowrap}
+.tbl td.actions:has(&gt; .btn.icon-only.sm, &gt; .dropdown &gt; .btn.icon-only.sm, &gt; .tooltip-wrap &gt; .btn.icon-only.sm, &gt; .dropdown &gt; .tooltip-wrap &gt; .btn.icon-only.sm){padding-top:0.4375rem;padding-bottom:0.4375rem}
+.tbl.compact td.actions .btn.icon-only.sm{width:1.75rem;height:1.75rem}
+.tbl.compact td.actions:has(&gt; .btn.icon-only.sm, &gt; .dropdown &gt; .btn.icon-only.sm, &gt; .tooltip-wrap &gt; .btn.icon-only.sm, &gt; .dropdown &gt; .tooltip-wrap &gt; .btn.icon-only.sm){padding-top:0.3125rem;padding-bottom:0.3125rem}
+.tbl th.expand,.tbl td.expand{width:1.5rem;padding-left:var(--space-4);padding-right:0}
+.tbl td.expand{padding-top:0;padding-bottom:0}
+.tbl th.expand + .check,.tbl td.expand + .check{padding-left:var(--space-2)}
+.tbl .expand-btn{display:grid;place-items:center;width:1.5rem;height:1.5rem;padding:0;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--foreground-neutral-secondary);cursor:pointer}
+.tbl .expand-btn:hover{background:var(--surface-neutral-strong)}
+.tbl .expand-btn svg{transition:transform var(--motion-fast)}
+.tbl .expand-btn[aria-expanded="true"] svg{transform:rotate(90deg)}
+.tbl tr.row-detail &gt; td{height:auto;padding:var(--space-4) var(--space-4) var(--space-5) 3.5rem;background:var(--background-neutral-secondary)}
+.tbl.compact tr.row-detail &gt; td{height:auto;padding:var(--space-3) var(--space-4) var(--space-4) 3.5rem}
+.tbl.relaxed tr.row-detail &gt; td{height:auto;padding:var(--space-5) var(--space-4) var(--space-6) 3.5rem}
+.tbl .row-detail-body{display:flex;flex-direction:column;gap:var(--space-3)}
+.tbl .detail-meta{display:grid;grid-template-columns:max-content 1fr;gap:var(--space-1) var(--space-6);margin:0}
+.tbl .detail-meta dt{color:var(--foreground-neutral-secondary)}
+.tbl .detail-meta dd{margin:0;overflow-wrap:anywhere}
+.tbl .row-detail .spinner-wrap{flex-direction:row;font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.tbl.kv th{width:12.5rem;height:auto;padding:var(--space-3) var(--space-4);font-size:var(--font-size-13);color:var(--foreground-neutral-secondary);font-weight:500;white-space:normal;vertical-align:top;line-height:1.125rem;letter-spacing:0.0194em}
+.tbl.kv td{height:auto}
+.tbl.kv tr:first-child &gt; *{border-top:1px solid var(--line-neutral-secondary)}
+.side-panel .tbl.kv th{width:7.5rem}
+.tbl td.empty{display:table-cell;text-align:center;color:var(--foreground-neutral-tertiary);height:auto;padding:var(--space-6) var(--space-4);border:none;border-radius:0;background:transparent}
+.tbl td.truncate{max-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl td.truncate&gt;.tooltip-wrap{display:flex;max-width:100%}
+.tbl td.truncate .cell-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl.grid :is(th,td):not(:last-child){border-right:1px solid var(--line-neutral-secondary)}
+.tbl.plain td{border-bottom:0}
+.tbl .cell-sub{display:block;font-size:var(--font-size-12);line-height:max(1rem,16px);color:var(--foreground-neutral-secondary);letter-spacing:0.0252em}
+.tbl td:has(&gt; .cell-sub){padding-top:var(--space-2);padding-bottom:var(--space-2)}
+.tbl tr.disabled .cell-sub{color:var(--foreground-disable-primary)}
+.tbl tfoot tr.total td{font-weight:600;--tbl-tint:var(--background-neutral-secondary)}
+.tbl:has(&gt; tfoot tr.total) &gt; tbody &gt; tr:last-child &gt; td{border-bottom-color:var(--line-neutral-primary)}
+.tbl-wrap.sticky-col{--tbl-surface:var(--background-neutral-primary)}
+.tbl-wrap.sticky-col .tbl{width:max-content;min-width:100%}
+.tbl-wrap.sticky-col .tbl :is(th,td){white-space:nowrap}
+.tbl.nowrap :is(th,td){white-space:nowrap}
+.tbl.nowrap td.empty{white-space:normal}
+.card .tbl-wrap:is(.sticky-col,.sticky),.side-panel .tbl-wrap:is(.sticky-col,.sticky),.popup .tbl-wrap:is(.sticky-col,.sticky){--tbl-surface:var(--surface-elevated-primary)}
+.tbl-wrap.sticky-col .tbl tr:not(.row-detail) &gt; :where(:first-child:not(.empty),.expand:first-child + *,.check:first-child + *,.expand:first-child + .check + *){position:sticky;left:0;z-index:1}
+.tbl-wrap.sticky-col .tbl tr:not(.row-detail) &gt; :is(.expand:first-child + *){left:2.5rem}
+.tbl-wrap.sticky-col .tbl tr:not(.row-detail) &gt; :is(.check:first-child + *){left:2.75rem}
+.tbl-wrap.sticky-col .tbl tr:not(.row-detail) &gt; :is(.expand:first-child + .check + *){left:5.25rem}
+.tbl-wrap.sticky-col .tbl tr:not(.row-detail) &gt; :is(td,th):is(:first-child:not(.empty),.expand:first-child + *,.check:first-child + *,.expand:first-child + .check + *){background:linear-gradient(var(--tbl-tint,transparent),var(--tbl-tint,transparent)) var(--tbl-surface)}
+.tbl-wrap.sticky-col .tbl tr:not(.row-detail) &gt; :is(:first-child:not(.check,.expand,.empty),.expand:first-child + :not(.check),.check:first-child + *,.expand:first-child + .check + *){box-shadow:inset -1px 0 0 var(--line-neutral-secondary)}
+.tbl-wrap.sticky.sticky-col .tbl th:is(:first-child,.expand:first-child + *,.check:first-child + *,.expand:first-child + .check + *){z-index:2}
+.tbl-wrap.sticky.sticky-col .tbl th:is(:first-child:not(.check,.expand),.expand:first-child + :not(.check),.check:first-child + *,.expand:first-child + .check + *){box-shadow:inset -1px 0 0 var(--line-neutral-secondary),inset 0 -1px 0 var(--line-neutral-secondary)}
+.tbl-wrap.sticky{scroll-padding-top:2.75rem}
+.tbl-wrap.sticky{--tbl-surface:var(--background-neutral-primary)}
+.tbl-wrap.sticky .tbl th{position:sticky;top:0;z-index:1;box-shadow:inset 0 -1px 0 var(--line-neutral-secondary);background:var(--tbl-surface)}
+.tbl-wrap.sticky &gt; .action-bar{position:sticky;top:0;left:0;z-index:2;background:var(--tbl-surface,var(--background-neutral-primary))}
+.tbl-wrap.sticky:has(&gt; .action-bar:not([hidden])) .tbl th{top:3.3125rem}
+.tbl-wrap.sticky:has(&gt; .action-bar:not([hidden])){scroll-padding-top:6.0625rem}
+.tbl .link{color:inherit;text-decoration:none;font-weight:500}
+.tbl tr:where(:not(.disabled)) .link:hover{text-decoration:underline}
+.tile .tag{position:absolute;top:0.75rem;right:0.75rem}
+.tile[disabled] .ico,.tile[disabled] span:not(.tag){color:var(--foreground-disable-primary)}
+.tile[disabled] .tag{background:var(--surface-disable-primary);box-shadow:none;color:var(--foreground-disable-primary)}
+.tile[disabled] .tag::before{background:var(--foreground-disable-primary)}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-tag-table-react" data-hl="tsx">import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, Tag, TagGroup } from "@jiran/ds-react";
+
+const ROWS: [string, string[]][] = [
+  ["외부 USB 차단", ["내부망", "재택 근무", "외부 협력사", "서버실", "임원"]],
+  ["웹 필터 기본", ["전사"]],
+];
+
+export default function Example() {
+  return (
+    &lt;Table density="compact" wrapStyle={{ maxWidth: 480 }}&gt;
+      &lt;TableHead&gt;
+        &lt;TableRow&gt;
+          &lt;TableHeader&gt;정책&lt;/TableHeader&gt;
+          &lt;TableHeader&gt;분류&lt;/TableHeader&gt;
+        &lt;/TableRow&gt;
+      &lt;/TableHead&gt;
+      &lt;TableBody&gt;
+        {ROWS.map(([name, tags]) =&gt; (
+          &lt;TableRow key={name}&gt;
+            &lt;TableCell&gt;{name}&lt;/TableCell&gt;
+            &lt;TableCell&gt;
+              &lt;TagGroup max={2} moreLabel={(n) =&gt; `분류 ${n}개 더 보기`}&gt;
+                {tags.map((t) =&gt; &lt;Tag key={t}&gt;{t}&lt;/Tag&gt;)}
+              &lt;/TagGroup&gt;
+            &lt;/TableCell&gt;
+          &lt;/TableRow&gt;
+        ))}
+      &lt;/TableBody&gt;
+    &lt;/Table&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h2 id="size">Size</h2><p>작은 크기는 밀도 높은 표 칸에, 큰 크기는 상세 패널 제목 옆에 씁니다.</p><section class="example" id="ex-tag-size">
+<div class="example-preview panel"><span class="tag high sm">High</span>
+<span class="tag high">High</span>
+<span class="tag high lg">High</span></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-tag-size-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-tag-size-html" data-hl="html">&lt;span class="tag high sm"&gt;High&lt;/span&gt;
+&lt;span class="tag high"&gt;High&lt;/span&gt;
+&lt;span class="tag high lg"&gt;High&lt;/span&gt;</code></pre><div class="code-head"><span>CSS · .tag, .tag-group, .tag-more</span><button type="button" data-copy="ex-tag-size-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-tag-size-css" data-hl="css">/* JS Design System v1.0 · .tag, .tag-group, .tag-more · 토큰(var(--*))은 assets/style.css :root 참고 */
+.notify-text .tag{margin-right:var(--space-1-5);vertical-align:1px}
+.tag{display:inline-flex;align-items:center;gap:var(--space-1-5);font-size:var(--font-size-12);font-weight:600;padding:var(--space-1) var(--space-1-5);border-radius:var(--radius-md);line-height:max(1rem,16px);background:var(--surface-neutral-tertiary);color:var(--foreground-neutral-primary);flex:none;width:max-content;max-width:10rem;word-break:keep-all;letter-spacing:0.0252em}
+.tag-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--space-1);max-width:100%;line-height:1.6}
+td .tag-group{flex-wrap:nowrap}
+.tag-more{border:0;font-family:inherit}
+.tag::before{content:"";display:none;width:0.375rem;height:0.375rem;border-radius:50%;background:var(--foreground-inactive-primary);flex:none}
+.tag.dot::before{display:block}
+.tag.critical{background:var(--surface-negative-primary);color:var(--foreground-negative-heavy)}
+.tag.critical::before{background:var(--foreground-negative-strong)}
+.tag.high{background:var(--surface-cautionary-primary);color:var(--foreground-cautionary-heavy)}
+.tag.high::before{background:var(--foreground-cautionary-primary)}
+.tag.medium{background:var(--surface-accent-light-blue);color:var(--foreground-accent-light-blue-heavy)}
+.tag.medium::before{background:var(--foreground-accent-light-blue)}
+.tag.low{background:var(--surface-accent-lime);color:var(--foreground-accent-lime-heavy)}
+.tag.low::before{background:var(--foreground-accent-lime)}
+.tag.info{background:var(--surface-neutral-secondary);color:var(--foreground-neutral-secondary)}
+.tag.pending{background:var(--surface-accent-cyan);color:var(--foreground-accent-cyan-heavy)}
+.tag.pending::before{background:var(--foreground-accent-cyan)}
+.tag.ok{background:var(--surface-positive-primary);color:var(--foreground-positive-heavy)}
+.tag.ok::before{background:var(--foreground-positive-primary)}
+.tag.accent{background:var(--surface-brand-subtle);color:var(--foreground-brand-primary)}
+.tag.accent::before{background:var(--foreground-brand-primary)}
+.tag.sm{font-size:var(--font-size-11);padding:0.125rem var(--space-1);border-radius:var(--radius-sm);line-height:max(0.875rem,14px);letter-spacing:0.0311em}
+.tag.lg{font-size:var(--font-size-13);padding:var(--space-1-5) var(--space-2);line-height:1.125rem;letter-spacing:0.0194em}
+.tag.outline{background:transparent;box-shadow:inset 0 0 0 1px var(--line-neutral-primary)}
+.tag.outline.critical{box-shadow:inset 0 0 0 1px var(--line-negative-primary)}
+.tag.outline.high{box-shadow:inset 0 0 0 1px var(--line-cautionary-primary)}
+.tag.outline.medium{box-shadow:inset 0 0 0 1px var(--line-accent-light-blue)}
+.tag.outline.low{box-shadow:inset 0 0 0 1px var(--line-accent-lime)}
+.tag.outline.pending{box-shadow:inset 0 0 0 1px var(--line-accent-cyan)}
+.tag.outline.ok{box-shadow:inset 0 0 0 1px var(--line-positive-primary)}
+.tag.outline.accent{box-shadow:inset 0 0 0 1px var(--line-brand-primary)}
+.tag.solid{box-shadow:inset 0 0 0 1px var(--line-neutral-primary)}
+.tag.solid.critical{background:var(--surface-negative-strong);box-shadow:inset 0 0 0 1px var(--line-negative-strong)}
+.tag.solid.high{box-shadow:inset 0 0 0 1px var(--line-cautionary-primary)}
+.tag.solid.medium{box-shadow:inset 0 0 0 1px var(--line-accent-light-blue)}
+.tag.solid.low{box-shadow:inset 0 0 0 1px var(--line-accent-lime)}
+.tag.solid.pending{box-shadow:inset 0 0 0 1px var(--line-accent-cyan)}
+.tag.solid.ok{box-shadow:inset 0 0 0 1px var(--line-positive-primary)}
+.tag.solid.accent{background:var(--surface-brand-primary);color:var(--brand-label);box-shadow:none}
+.tag.solid.accent::before{background:var(--brand-label)}
+.tbl tr.disabled .tag{background:var(--surface-disable-primary);color:var(--foreground-disable-primary);box-shadow:none}
+.tbl tr.disabled .tag::before{background:var(--foreground-disable-primary)}
+.tile .tag{position:absolute;top:0.75rem;right:0.75rem}
+.tile[disabled] .ico,.tile[disabled] span:not(.tag){color:var(--foreground-disable-primary)}
+.tile[disabled] .tag{background:var(--surface-disable-primary);box-shadow:none;color:var(--foreground-disable-primary)}
+.tile[disabled] .tag::before{background:var(--foreground-disable-primary)}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-tag-size-react" data-hl="tsx">import { Tag } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;&gt;
+      &lt;Tag tone="high" size="sm"&gt;High&lt;/Tag&gt;
+      &lt;Tag tone="high"&gt;High&lt;/Tag&gt;
+      &lt;Tag tone="high" size="lg"&gt;High&lt;/Tag&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h2 id="rules">Rules</h2><dl class="kv"><dt>톤</dt><dd>의미 색은 정해진 심각도 · 상태 어휘에만 씁니다. 사용자가 만든 라벨은 중립이나 강조색으로 씁니다.</dd><dt>색</dt><dd>색은 옅은 틴트 면과 같은 색상의 진한 글자가 나릅니다. 점은 기본으로 없고 필요할 때만 켭니다. 라벨 글자가 늘 등급 이름이라 색만으로 뜻을 전하지 않습니다.</dd><dt>라벨</dt><dd>1~2단어로 씁니다. 사용자가 짓는 라벨은 입력할 때 글자 수를 제한합니다. 폭 160px 을 넘으면 자르지 않고 줄바꿈합니다. Tag 는 포커스를 받지 않으므로 잘라 내면 읽을 길이 없습니다.</dd><dt>누를 수 없음</dt><dd>Tag 는 표시 전용입니다. 선택 · 삭제는 Chip 을 씁니다.</dd><dt>여러 개</dt><dd>표 칸에서는 앞 2개와 남은 개수 '+N' 을 보이고, 나머지는 Tooltip 으로 보여 줍니다. '+N' 은 포커스를 받는 버튼입니다. 표 밖에서는 줄바꿈해 전부 보입니다.</dd></dl><h2 id="spec">Spec</h2><div class="tablewrap"><table class=""><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Max width</td><td>160 — 넘으면 줄바꿈(잘라 내지 않음)</td></tr><tr><td>Size</td><td>높이 24 (sm 18 · lg 30) · padding 4/6 (sm 2/4 · lg 6/8)</td></tr><tr><td>Container</td><td>radius/md (sm radius/sm) · 기본형은 <code>--surface-{…}-primary</code> 틴트 8%(중립 surface/neutral/tertiary · Info surface/neutral/secondary), <code>.outline</code> 은 면 없이 그 톤의 <code>--line-{…}</code> 테두리(중립 · Info 는 line/neutral/primary), <code>.solid</code> 는 같은 틴트 + <code>--line-{…}</code> 테두리(Critical 만 <code>--surface-negative-strong</code>)</td></tr><tr><td>Label</td><td>Caption 1 12 SemiBold (sm 은 Caption 2 11 · lg 는 Label 2 13) · 같은 색상의 진한 톤 <code>--foreground-*-heavy</code>(라이트 30 · Low 20 / 다크 60) · 점은 <code>.dot</code> 일 때만 6</td></tr></tbody></table></div>
+<h2 id="props">Props</h2><p>HTML 에서는 클래스와 속성으로, React 에서는 같은 이름의 prop 으로 변형과 상태를 정합니다.</p><div class="tablewrap"><table class="props"><thead><tr><th>Prop / Class</th><th>Type · Values</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><div class="prop-tags"><span class="tag ok sm">.tag-group</span></div></td><td>container</td><td>—</td><td>여러 개를 묶음. 표 밖 줄바꿈, 표 칸 한 줄. React TagGroup max 는 앞 n개 + +N</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">.tag-more</span></div></td><td>button</td><td>—</td><td>표 칸의 +N. .tooltip-wrap 안에 두고 나머지를 Tooltip 으로</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">tone</span></div></td><td>critical | high | medium | low | info | ok | pending | accent | (neutral)</td><td><div class="prop-tags"><span class="tag sm">neutral</span></div></td><td>의미별 색. 심각도 5단계는 critical · high · medium · low · info, pending 은 상태 톤(검토 대기)입니다. 바탕은 틴트(<code>--surface-{negative|cautionary|…}-primary</code>)이고 <b>글자는 같은 색상의 진한 톤</b>(<code>--foreground-{negative|cautionary|accent-light-blue|accent-lime|accent-cyan|positive}-heavy</code> · info 는 neutral-secondary · accent 는 brand-primary)입니다. <code>.solid</code> 는 한 단계 강한 틴트 + 테두리입니다(기준 토큰에 솔리드 상태 면이 없습니다). 라벨 색을 직접 지정하지 마세요</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">style</span></div></td><td>.outline | .solid</td><td><div class="prop-tags"><span class="tag sm">subtle</span></div></td><td>아웃라인 / 채움</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">.dot</span></div></td><td>boolean</td><td><div class="prop-tags"><span class="tag sm">false</span></div></td><td>글자 앞 점(등급 색). 기본은 점 없음 — 옛 <code>.plain</code> 은 없어졌습니다</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">size</span></div></td><td>sm | (md) | lg</td><td><div class="prop-tags"><span class="tag sm">md</span></div></td><td>글자 sm 11 · md 12 · lg 13, 높이 18 / 24 / 30. 모서리는 sm radius/sm · 나머지 radius/md</td></tr></tbody></table></div>
+<h2 id="usage">Usage</h2><p><b>React</b> 제품은 디자인 시스템 패키지를 설치하고 스타일 파일을 한 번 불러오면 위 React 탭 코드를 그대로 쓸 수 있습니다. 설치 방법은 <a href="../resources/react.html">React Package</a> 에 있습니다. <b>HTML</b> 제품은 공통 스타일 파일을 연결하고, 일부만 필요하면 아래 컴포넌트 CSS 를 복사합니다. 동작이 필요하면 동작 스크립트를 함께 넣습니다. 이 페이지의 미리보기도 그 스크립트로 움직입니다. 색은 모두 <a href="../resources/design-token.html">토큰</a>을 따르므로 제품 색 하나를 고르면 나머지가 따라옵니다.</p>
+<h3>React <small style="font-weight:400;color:var(--foreground-neutral-tertiary);font-size:12px">@jiran/ds-react</small></h3><div class="code-block"><button type="button" class="copy-btn" data-copy="react-tag" data-label="복사">복사</button><pre><code id="react-tag">npm i @jiran/ds-react
+
+<span class="tk-cmt">// main.tsx — 앱 진입점에서 한 번</span>
+<span class="tk-kw">import</span> <span class="tk-str">"@jiran/ds-react/style.css"</span>;
+
+<span class="tk-cmt">// 컴포넌트</span>
+<span class="tk-kw">import</span> { Tag, TagGroup } <span class="tk-kw">from</span> <span class="tk-str">"@jiran/ds-react"</span>;</code></pre></div>
+<h3>HTML</h3><div class="code-block"><button type="button" class="copy-btn" data-copy="usage-tag" data-label="복사">복사</button><pre><code id="usage-tag"><span class="tk-cmt">&lt;!-- 1) 토큰 + 전체 컴포넌트 스타일 한 번에 연결(제품용 — 문서 레이아웃 제외). 앱 루트에 class="ds-root" --&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">link</span> <span class="tk-attr">rel</span><span class="tk-punc">=</span><span class="tk-str">"stylesheet"</span> <span class="tk-attr">href</span><span class="tk-punc">=</span><span class="tk-str">"assets/ds.css"</span><span class="tk-punc">&gt;</span>
+<span class="tk-cmt">&lt;!-- 동작(드롭다운·탭·달력·표 정렬/선택·토스트 등) — 순수 JS 한 파일. React 제품은 불필요 --&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">script</span> <span class="tk-attr">src</span><span class="tk-punc">=</span><span class="tk-str">"assets/ds.js"</span> <span class="tk-attr">defer</span><span class="tk-punc">&gt;</span><span class="tk-punc">&lt;/</span><span class="tk-tag">script</span><span class="tk-punc">&gt;</span>
+
+<span class="tk-cmt">&lt;!-- 2) 또는 아래 "Component CSS" 만 프로젝트 CSS 에 붙이고,
+        :root 토큰은 Foundations › Design Token 에서 복사 --&gt;</span></code></pre></div>
+<h3>복사본의 전제</h3><p>아래 "Component CSS" 만 붙일 때는 이 규칙들과 Pretendard(<code>assets/fonts</code>) · <code>:root</code> 토큰을 전제로 그려집니다 — <code>assets/style.css</code> 의 값 그대로입니다. 앱에 같은 규칙이 있으면 넣지 않아도 됩니다.</p><div class="code-block"><button type="button" class="copy-btn" data-copy="base-tag" data-label="복사">복사</button><pre><code id="base-tag"><span class="tk-tag">*</span><span class="tk-punc">{</span><span class="tk-attr">box-sizing</span><span class="tk-punc">:</span><span class="tk-str">border-box</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+body</span><span class="tk-punc">{</span><span class="tk-attr">margin</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--background-neutral-primary)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-primary)</span><span class="tk-punc">;</span><span class="tk-attr">font-family</span><span class="tk-punc">:</span><span class="tk-str">var(--font-sans)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-16)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.6</span><span class="tk-punc">;</span><span class="tk-attr">-webkit-font-smoothing</span><span class="tk-punc">:</span><span class="tk-str">antialiased</span><span class="tk-punc">;</span><span class="tk-attr">word-break</span><span class="tk-punc">:</span><span class="tk-str">keep-all</span><span class="tk-punc">;</span><span class="tk-attr">overflow-wrap</span><span class="tk-punc">:</span><span class="tk-str">break-word</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+code,kbd</span><span class="tk-punc">{</span><span class="tk-attr">font-family</span><span class="tk-punc">:</span><span class="tk-str">var(--font-sans)</span><span class="tk-punc">;</span><span class="tk-attr">font-variant-numeric</span><span class="tk-punc">:</span><span class="tk-str">tabular-nums</span><span class="tk-punc"></span><span class="tk-punc">}</span></code></pre></div>
+<h3>Component CSS <small style="font-weight:400;color:var(--foreground-neutral-tertiary);font-size:12px">.tag, .tag-group, .tag-more, .tooltip-wrap, .tooltip, .tbl-wrap, .tbl</small></h3><div class="code-block"><button type="button" class="copy-btn" data-copy="css-tag" data-label="CSS 복사">CSS 복사</button><pre><code id="css-tag"><span class="tk-cmt">/* JS Design System v1.0 · .tag, .tag-group, .tag-more, .tooltip-wrap, .tooltip, .tbl-wrap, .tbl · 토큰(var(--*))은 assets/style.css :root 참고 */</span><span class="tk-tag">
+.tooltip .kbd</span><span class="tk-punc">{</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">inherit</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">transparent</span><span class="tk-punc">;</span><span class="tk-attr">border-color</span><span class="tk-punc">:</span><span class="tk-str">currentColor</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">1rem</span><span class="tk-punc">;</span><span class="tk-attr">min-width</span><span class="tk-punc">:</span><span class="tk-str">1rem</span><span class="tk-punc">;</span><span class="tk-attr">margin-left</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1-5)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.list li:focus-visible,.side-panel-body:focus-visible,.tbl-wrap:focus-visible</span><span class="tk-punc">{</span><span class="tk-attr">outline-offset</span><span class="tk-punc">:</span><span class="tk-str">-2px</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.notify-text .tag</span><span class="tk-punc">{</span><span class="tk-attr">margin-right</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1-5)</span><span class="tk-punc">;</span><span class="tk-attr">vertical-align</span><span class="tk-punc">:</span><span class="tk-str">1px</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">inline-flex</span><span class="tk-punc">;</span><span class="tk-attr">align-items</span><span class="tk-punc">:</span><span class="tk-str">center</span><span class="tk-punc">;</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1-5)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-12)</span><span class="tk-punc">;</span><span class="tk-attr">font-weight</span><span class="tk-punc">:</span><span class="tk-str">600</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1) var(--space-1-5)</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-md)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">max(1rem,16px)</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-neutral-tertiary)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-primary)</span><span class="tk-punc">;</span><span class="tk-attr">flex</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">max-content</span><span class="tk-punc">;</span><span class="tk-attr">max-width</span><span class="tk-punc">:</span><span class="tk-str">10rem</span><span class="tk-punc">;</span><span class="tk-attr">word-break</span><span class="tk-punc">:</span><span class="tk-str">keep-all</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0252em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag-group</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">inline-flex</span><span class="tk-punc">;</span><span class="tk-attr">flex-wrap</span><span class="tk-punc">:</span><span class="tk-str">wrap</span><span class="tk-punc">;</span><span class="tk-attr">align-items</span><span class="tk-punc">:</span><span class="tk-str">center</span><span class="tk-punc">;</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1)</span><span class="tk-punc">;</span><span class="tk-attr">max-width</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.6</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+td .tag-group</span><span class="tk-punc">{</span><span class="tk-attr">flex-wrap</span><span class="tk-punc">:</span><span class="tk-str">nowrap</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag-more</span><span class="tk-punc">{</span><span class="tk-attr">border</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">font-family</span><span class="tk-punc">:</span><span class="tk-str">inherit</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag::before</span><span class="tk-punc">{</span><span class="tk-attr">content</span><span class="tk-punc">:</span><span class="tk-str">""</span><span class="tk-punc">;</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">0.375rem</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">0.375rem</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">50%</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-inactive-primary)</span><span class="tk-punc">;</span><span class="tk-attr">flex</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.dot::before</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">block</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.critical</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-negative-primary)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-negative-heavy)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.critical::before</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-negative-strong)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.high</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-cautionary-primary)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-cautionary-heavy)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.high::before</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-cautionary-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.medium</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-accent-light-blue)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-accent-light-blue-heavy)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.medium::before</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-accent-light-blue)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.low</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-accent-lime)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-accent-lime-heavy)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.low::before</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-accent-lime)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.info</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-secondary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.pending</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-accent-cyan)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-accent-cyan-heavy)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.pending::before</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-accent-cyan)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.ok</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-positive-primary)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-positive-heavy)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.ok::before</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-positive-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.accent</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-brand-subtle)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-brand-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.accent::before</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-brand-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.sm</span><span class="tk-punc">{</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-11)</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">0.125rem var(--space-1)</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-sm)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">max(0.875rem,14px)</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0311em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.lg</span><span class="tk-punc">{</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-13)</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1-5) var(--space-2)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.125rem</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0194em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.outline</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">transparent</span><span class="tk-punc">;</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 0 0 1px var(--line-neutral-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.outline.critical</span><span class="tk-punc">{</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 0 0 1px var(--line-negative-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.outline.high</span><span class="tk-punc">{</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 0 0 1px var(--line-cautionary-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.outline.medium</span><span class="tk-punc">{</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 0 0 1px var(--line-accent-light-blue)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.outline.low</span><span class="tk-punc">{</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 0 0 1px var(--line-accent-lime)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.outline.pending</span><span class="tk-punc">{</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 0 0 1px var(--line-accent-cyan)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.outline.ok</span><span class="tk-punc">{</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 0 0 1px var(--line-positive-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.outline.accent</span><span class="tk-punc">{</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 0 0 1px var(--line-brand-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.solid</span><span class="tk-punc">{</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 0 0 1px var(--line-neutral-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.solid.critical</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-negative-strong)</span><span class="tk-punc">;</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 0 0 1px var(--line-negative-strong)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.solid.high</span><span class="tk-punc">{</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 0 0 1px var(--line-cautionary-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.solid.medium</span><span class="tk-punc">{</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 0 0 1px var(--line-accent-light-blue)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.solid.low</span><span class="tk-punc">{</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 0 0 1px var(--line-accent-lime)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.solid.pending</span><span class="tk-punc">{</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 0 0 1px var(--line-accent-cyan)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.solid.ok</span><span class="tk-punc">{</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 0 0 1px var(--line-positive-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.solid.accent</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-brand-primary)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--brand-label)</span><span class="tk-punc">;</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tag.solid.accent::before</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--brand-label)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.breadcrumb li&gt;a:not(.icon),.breadcrumb li&gt;span:not(.tooltip-wrap),.breadcrumb .tooltip-wrap&gt;a,.breadcrumb .tooltip-wrap&gt;span:not(.tooltip)</span><span class="tk-punc">{</span><span class="tk-attr">max-width</span><span class="tk-punc">:</span><span class="tk-str">13.75rem</span><span class="tk-punc">;</span><span class="tk-attr">overflow</span><span class="tk-punc">:</span><span class="tk-str">hidden</span><span class="tk-punc">;</span><span class="tk-attr">text-overflow</span><span class="tk-punc">:</span><span class="tk-str">ellipsis</span><span class="tk-punc">;</span><span class="tk-attr">white-space</span><span class="tk-punc">:</span><span class="tk-str">nowrap</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.sidenav .tooltip-wrap &gt; a</span><span class="tk-punc">{</span><span class="tk-attr">flex</span><span class="tk-punc">:</span><span class="tk-str">1</span><span class="tk-punc">;</span><span class="tk-attr">min-width</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.sidenav:not(.collapsed) .tooltip</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.card.flush &gt; .tbl:last-child &gt; tbody &gt; tr:is(:last-child, :has(+ tr.row-detail[hidden]:last-child)) &gt; td,.card.flush &gt; .tbl-wrap:last-child &gt; .tbl:last-child &gt; tbody &gt; tr:is(:last-child, :has(+ tr.row-detail[hidden]:last-child)) &gt; td</span><span class="tk-punc">{</span><span class="tk-attr">border-bottom</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tooltip-wrap</span><span class="tk-punc">{</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">relative</span><span class="tk-punc">;</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">inline-flex</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">inherit</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tooltip</span><span class="tk-punc">{</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">absolute</span><span class="tk-punc">;</span><span class="tk-attr">left</span><span class="tk-punc">:</span><span class="tk-str">50%</span><span class="tk-punc">;</span><span class="tk-attr">bottom</span><span class="tk-punc">:</span><span class="tk-str">calc(100% + 0.5rem)</span><span class="tk-punc">;</span><span class="tk-attr">transform</span><span class="tk-punc">:</span><span class="tk-str">translateX(-50%)</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-neutral-inverse)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-inverse)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-12)</span><span class="tk-punc">;</span><span class="tk-attr">font-weight</span><span class="tk-punc">:</span><span class="tk-str">500</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">max(1rem,16px)</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0252em</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1-5) var(--space-2-5)</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-md)</span><span class="tk-punc">;</span><span class="tk-attr">white-space</span><span class="tk-punc">:</span><span class="tk-str">nowrap</span><span class="tk-punc">;</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">var(--shadow-2)</span><span class="tk-punc">;</span><span class="tk-attr">z-index</span><span class="tk-punc">:</span><span class="tk-str">var(--z-tooltip)</span><span class="tk-punc">;</span><span class="tk-attr">pointer-events</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc">;</span><span class="tk-attr">opacity</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">transition</span><span class="tk-punc">:</span><span class="tk-str">opacity var(--motion-fast)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tooltip::after</span><span class="tk-punc">{</span><span class="tk-attr">content</span><span class="tk-punc">:</span><span class="tk-str">""</span><span class="tk-punc">;</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">absolute</span><span class="tk-punc">;</span><span class="tk-attr">left</span><span class="tk-punc">:</span><span class="tk-str">50%</span><span class="tk-punc">;</span><span class="tk-attr">top</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc">;</span><span class="tk-attr">transform</span><span class="tk-punc">:</span><span class="tk-str">translateX(-50%)</span><span class="tk-punc">;</span><span class="tk-attr">border</span><span class="tk-punc">:</span><span class="tk-str">5px solid transparent</span><span class="tk-punc">;</span><span class="tk-attr">border-top-color</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-neutral-inverse)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tooltip.bottom</span><span class="tk-punc">{</span><span class="tk-attr">bottom</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc">;</span><span class="tk-attr">top</span><span class="tk-punc">:</span><span class="tk-str">calc(100% + 0.5rem)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tooltip.bottom::after</span><span class="tk-punc">{</span><span class="tk-attr">top</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc">;</span><span class="tk-attr">bottom</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc">;</span><span class="tk-attr">border-top-color</span><span class="tk-punc">:</span><span class="tk-str">transparent</span><span class="tk-punc">;</span><span class="tk-attr">border-bottom-color</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-neutral-inverse)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tooltip.left</span><span class="tk-punc">{</span><span class="tk-attr">left</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc">;</span><span class="tk-attr">right</span><span class="tk-punc">:</span><span class="tk-str">calc(100% + 0.5rem)</span><span class="tk-punc">;</span><span class="tk-attr">bottom</span><span class="tk-punc">:</span><span class="tk-str">50%</span><span class="tk-punc">;</span><span class="tk-attr">transform</span><span class="tk-punc">:</span><span class="tk-str">translateY(50%)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tooltip.left::after</span><span class="tk-punc">{</span><span class="tk-attr">left</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc">;</span><span class="tk-attr">top</span><span class="tk-punc">:</span><span class="tk-str">50%</span><span class="tk-punc">;</span><span class="tk-attr">transform</span><span class="tk-punc">:</span><span class="tk-str">translateY(-50%)</span><span class="tk-punc">;</span><span class="tk-attr">border-top-color</span><span class="tk-punc">:</span><span class="tk-str">transparent</span><span class="tk-punc">;</span><span class="tk-attr">border-left-color</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-neutral-inverse)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tooltip.right</span><span class="tk-punc">{</span><span class="tk-attr">left</span><span class="tk-punc">:</span><span class="tk-str">calc(100% + 0.5rem)</span><span class="tk-punc">;</span><span class="tk-attr">bottom</span><span class="tk-punc">:</span><span class="tk-str">50%</span><span class="tk-punc">;</span><span class="tk-attr">transform</span><span class="tk-punc">:</span><span class="tk-str">translateY(50%)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tooltip.right::after</span><span class="tk-punc">{</span><span class="tk-attr">left</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc">;</span><span class="tk-attr">right</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc">;</span><span class="tk-attr">top</span><span class="tk-punc">:</span><span class="tk-str">50%</span><span class="tk-punc">;</span><span class="tk-attr">transform</span><span class="tk-punc">:</span><span class="tk-str">translateY(-50%)</span><span class="tk-punc">;</span><span class="tk-attr">border-top-color</span><span class="tk-punc">:</span><span class="tk-str">transparent</span><span class="tk-punc">;</span><span class="tk-attr">border-right-color</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-neutral-inverse)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tooltip-wrap:not(.quiet):hover .tooltip,.tooltip-wrap:not(.quiet):focus-within .tooltip,.tooltip-wrap.show .tooltip</span><span class="tk-punc">{</span><span class="tk-attr">opacity</span><span class="tk-punc">:</span><span class="tk-str">1</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tooltip-wrap:not(.quiet):hover .tooltip</span><span class="tk-punc">{</span><span class="tk-attr">transition-delay</span><span class="tk-punc">:</span><span class="tk-str">300ms</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tooltip-wrap:not(.quiet):focus-within .tooltip</span><span class="tk-punc">{</span><span class="tk-attr">transition-delay</span><span class="tk-punc">:</span><span class="tk-str">0ms</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tooltip.float</span><span class="tk-punc">{</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">fixed</span><span class="tk-punc">;</span><span class="tk-attr">left</span><span class="tk-punc">:</span><span class="tk-str">var(--float-x,0)</span><span class="tk-punc">;</span><span class="tk-attr">top</span><span class="tk-punc">:</span><span class="tk-str">var(--float-y,0)</span><span class="tk-punc">;</span><span class="tk-attr">right</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc">;</span><span class="tk-attr">bottom</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc">;</span><span class="tk-attr">transform</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc">;</span><span class="tk-attr">z-index</span><span class="tk-punc">:</span><span class="tk-str">var(--z-tooltip-float)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tooltip.float:not(.left):not(.right)::after</span><span class="tk-punc">{</span><span class="tk-attr">left</span><span class="tk-punc">:</span><span class="tk-str">var(--float-arrow,50%)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tooltip.multi</span><span class="tk-punc">{</span><span class="tk-attr">white-space</span><span class="tk-punc">:</span><span class="tk-str">normal</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">13.75rem</span><span class="tk-punc">;</span><span class="tk-attr">text-align</span><span class="tk-punc">:</span><span class="tk-str">left</span><span class="tk-punc">;</span><span class="tk-attr">word-break</span><span class="tk-punc">:</span><span class="tk-str">keep-all</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl[data-row-nav] tbody tr:focus-visible</span><span class="tk-punc">{</span><span class="tk-attr">outline</span><span class="tk-punc">:</span><span class="tk-str">1px solid var(--foreground-brand-primary)</span><span class="tk-punc">;</span><span class="tk-attr">outline-offset</span><span class="tk-punc">:</span><span class="tk-str">-1px</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap</span><span class="tk-punc">{</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">relative</span><span class="tk-punc">;</span><span class="tk-attr">overflow-x</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap &gt; .tbl &gt; tbody</span><span class="tk-punc">{</span><span class="tk-attr">transition</span><span class="tk-punc">:</span><span class="tk-str">opacity var(--motion-base)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap[aria-busy="true"] &gt; .tbl &gt; tbody</span><span class="tk-punc">{</span><span class="tk-attr">opacity</span><span class="tk-punc">:</span><span class="tk-str">.5</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc">;</span><span class="tk-attr">border-collapse</span><span class="tk-punc">:</span><span class="tk-str">collapse</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-14)</span><span class="tk-punc">;</span><span class="tk-attr">margin</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.375rem</span><span class="tk-punc">;</span><span class="tk-attr">font-variant-numeric</span><span class="tk-punc">:</span><span class="tk-str">tabular-nums</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0145em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl th</span><span class="tk-punc">{</span><span class="tk-attr">text-align</span><span class="tk-punc">:</span><span class="tk-str">left</span><span class="tk-punc">;</span><span class="tk-attr">font-weight</span><span class="tk-punc">:</span><span class="tk-str">600</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-tertiary)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-13)</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">2.75rem</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">0 var(--space-4)</span><span class="tk-punc">;</span><span class="tk-attr">border-bottom</span><span class="tk-punc">:</span><span class="tk-str">1px solid var(--line-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">white-space</span><span class="tk-punc">:</span><span class="tk-str">nowrap</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">transparent</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.125rem</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0194em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl td</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">3rem</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">var(--space-3) var(--space-4)</span><span class="tk-punc">;</span><span class="tk-attr">border-bottom</span><span class="tk-punc">:</span><span class="tk-str">1px solid var(--line-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">vertical-align</span><span class="tk-punc">:</span><span class="tk-str">middle</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--tbl-tint,transparent)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-14)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.375rem</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0145em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.hover tbody tr:where(:not(.row-detail,.disabled)):hover td</span><span class="tk-punc">{</span><span class="tk-attr">--tbl-tint</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-neutral-tertiary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.hover tbody tr:where(:not(.row-detail)):active td</span><span class="tk-punc">{</span><span class="tk-attr">--tbl-tint</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-neutral-strong)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl tr.on td</span><span class="tk-punc">{</span><span class="tk-attr">--tbl-tint</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-brand-subtle)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl tr.disabled td</span><span class="tk-punc">{</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-disable-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl tr.disabled .tag</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-disable-primary)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-disable-primary)</span><span class="tk-punc">;</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl tr.disabled .tag::before</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-disable-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl tr.disabled td</span><span class="tk-punc">{</span><span class="tk-attr">cursor</span><span class="tk-punc">:</span><span class="tk-str">not-allowed</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl tr.disabled .link</span><span class="tk-punc">{</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-disable-primary)</span><span class="tk-punc">;</span><span class="tk-attr">cursor</span><span class="tk-punc">:</span><span class="tk-str">not-allowed</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl tr.disabled .indicator::before</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-disable-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl tr.disabled .indicator::after</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.compact td</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">2.5rem</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">var(--space-2) var(--space-4)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.compact th</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">2.5rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.relaxed td</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">3.5rem</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">var(--space-4)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.relaxed th</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">3rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.zebra tbody tr:nth-child(even of :where(:not(.row-detail))) td</span><span class="tk-punc">{</span><span class="tk-attr">--tbl-tint</span><span class="tk-punc">:</span><span class="tk-str">var(--background-neutral-secondary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl th.sortable</span><span class="tk-punc">{</span><span class="tk-attr">cursor</span><span class="tk-punc">:</span><span class="tk-str">pointer</span><span class="tk-punc">;</span><span class="tk-attr">user-select</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl th.sortable::after</span><span class="tk-punc">{</span><span class="tk-attr">content</span><span class="tk-punc">:</span><span class="tk-str">""</span><span class="tk-punc">;</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">inline-block</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">0.875rem</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">0.875rem</span><span class="tk-punc">;</span><span class="tk-attr">margin-left</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1-5)</span><span class="tk-punc">;</span><span class="tk-attr">vertical-align</span><span class="tk-punc">:</span><span class="tk-str">-0.1875rem</span><span class="tk-punc">;</span><span class="tk-attr">opacity</span><span class="tk-punc">:</span><span class="tk-str">.45</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">currentColor</span><span class="tk-punc">;</span><span class="tk-attr">-webkit-mask</span><span class="tk-punc">:</span><span class="tk-str">url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M3 9l4 -4l4 4m-4 -4v14%22 /%3E%3Cpath d=%22M21 15l-4 4l-4 -4m4 4v-14%22 /%3E%3C/svg%3E") center/contain no-repeat</span><span class="tk-punc">;</span><span class="tk-attr">mask</span><span class="tk-punc">:</span><span class="tk-str">url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M3 9l4 -4l4 4m-4 -4v14%22 /%3E%3Cpath d=%22M21 15l-4 4l-4 -4m4 4v-14%22 /%3E%3C/svg%3E") center/contain no-repeat</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl th.sortable .sort</span><span class="tk-punc">{</span><span class="tk-attr">appearance</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc">;</span><span class="tk-attr">border</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">transparent</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">margin</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">font</span><span class="tk-punc">:</span><span class="tk-str">inherit</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">inherit</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">inherit</span><span class="tk-punc">;</span><span class="tk-attr">cursor</span><span class="tk-punc">:</span><span class="tk-str">pointer</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-xs)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl th.sortable .sort</span><span class="tk-punc">{</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">relative</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl th.sortable .sort::after</span><span class="tk-punc">{</span><span class="tk-attr">content</span><span class="tk-punc">:</span><span class="tk-str">""</span><span class="tk-punc">;</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">absolute</span><span class="tk-punc">;</span><span class="tk-attr">top</span><span class="tk-punc">:</span><span class="tk-str">50%</span><span class="tk-punc">;</span><span class="tk-attr">left</span><span class="tk-punc">:</span><span class="tk-str">50%</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">max(100%,1.5rem)</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">max(100%,1.5rem)</span><span class="tk-punc">;</span><span class="tk-attr">transform</span><span class="tk-punc">:</span><span class="tk-str">translate(-50%,-50%)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl th.sortable:hover</span><span class="tk-punc">{</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl th.sorted</span><span class="tk-punc">{</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl th.sorted::after</span><span class="tk-punc">{</span><span class="tk-attr">opacity</span><span class="tk-punc">:</span><span class="tk-str">1</span><span class="tk-punc">;</span><span class="tk-attr">-webkit-mask</span><span class="tk-punc">:</span><span class="tk-str">url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M12 5l0 14%22 /%3E%3Cpath d=%22M18 11l-6 -6%22 /%3E%3Cpath d=%22M6 11l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat</span><span class="tk-punc">;</span><span class="tk-attr">mask</span><span class="tk-punc">:</span><span class="tk-str">url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M12 5l0 14%22 /%3E%3Cpath d=%22M18 11l-6 -6%22 /%3E%3Cpath d=%22M6 11l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl th.sorted.desc::after</span><span class="tk-punc">{</span><span class="tk-attr">-webkit-mask</span><span class="tk-punc">:</span><span class="tk-str">url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M12 5l0 14%22 /%3E%3Cpath d=%22M18 13l-6 6%22 /%3E%3Cpath d=%22M6 13l6 6%22 /%3E%3C/svg%3E") center/contain no-repeat</span><span class="tk-punc">;</span><span class="tk-attr">mask</span><span class="tk-punc">:</span><span class="tk-str">url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M12 5l0 14%22 /%3E%3Cpath d=%22M18 13l-6 6%22 /%3E%3Cpath d=%22M6 13l6 6%22 /%3E%3C/svg%3E") center/contain no-repeat</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .num</span><span class="tk-punc">{</span><span class="tk-attr">text-align</span><span class="tk-punc">:</span><span class="tk-str">right</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl td svg</span><span class="tk-punc">{</span><span class="tk-attr">vertical-align</span><span class="tk-punc">:</span><span class="tk-str">middle</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .check</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">2.75rem</span><span class="tk-punc">;</span><span class="tk-attr">padding-right</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .check .checkbox</span><span class="tk-punc">{</span><span class="tk-attr">vertical-align</span><span class="tk-punc">:</span><span class="tk-str">middle</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .check .checkbox</span><span class="tk-punc">{</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">relative</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .check .checkbox input</span><span class="tk-punc">{</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">relative</span><span class="tk-punc">;</span><span class="tk-attr">z-index</span><span class="tk-punc">:</span><span class="tk-str">1</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .check .checkbox::after</span><span class="tk-punc">{</span><span class="tk-attr">content</span><span class="tk-punc">:</span><span class="tk-str">""</span><span class="tk-punc">;</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">absolute</span><span class="tk-punc">;</span><span class="tk-attr">top</span><span class="tk-punc">:</span><span class="tk-str">calc(50% + 1px)</span><span class="tk-punc">;</span><span class="tk-attr">left</span><span class="tk-punc">:</span><span class="tk-str">50%</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">max(100%,1.5rem)</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">max(100%,1.5rem)</span><span class="tk-punc">;</span><span class="tk-attr">transform</span><span class="tk-punc">:</span><span class="tk-str">translate(-50%,-50%)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .actions</span><span class="tk-punc">{</span><span class="tk-attr">text-align</span><span class="tk-punc">:</span><span class="tk-str">right</span><span class="tk-punc">;</span><span class="tk-attr">white-space</span><span class="tk-punc">:</span><span class="tk-str">nowrap</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl td.actions:has(&gt; .btn.icon-only.sm, &gt; .dropdown &gt; .btn.icon-only.sm, &gt; .tooltip-wrap &gt; .btn.icon-only.sm, &gt; .dropdown &gt; .tooltip-wrap &gt; .btn.icon-only.sm)</span><span class="tk-punc">{</span><span class="tk-attr">padding-top</span><span class="tk-punc">:</span><span class="tk-str">0.4375rem</span><span class="tk-punc">;</span><span class="tk-attr">padding-bottom</span><span class="tk-punc">:</span><span class="tk-str">0.4375rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.compact td.actions .btn.icon-only.sm</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">1.75rem</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">1.75rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.compact td.actions:has(&gt; .btn.icon-only.sm, &gt; .dropdown &gt; .btn.icon-only.sm, &gt; .tooltip-wrap &gt; .btn.icon-only.sm, &gt; .dropdown &gt; .tooltip-wrap &gt; .btn.icon-only.sm)</span><span class="tk-punc">{</span><span class="tk-attr">padding-top</span><span class="tk-punc">:</span><span class="tk-str">0.3125rem</span><span class="tk-punc">;</span><span class="tk-attr">padding-bottom</span><span class="tk-punc">:</span><span class="tk-str">0.3125rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl th.expand,.tbl td.expand</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">1.5rem</span><span class="tk-punc">;</span><span class="tk-attr">padding-left</span><span class="tk-punc">:</span><span class="tk-str">var(--space-4)</span><span class="tk-punc">;</span><span class="tk-attr">padding-right</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl td.expand</span><span class="tk-punc">{</span><span class="tk-attr">padding-top</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">padding-bottom</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl th.expand + .check,.tbl td.expand + .check</span><span class="tk-punc">{</span><span class="tk-attr">padding-left</span><span class="tk-punc">:</span><span class="tk-str">var(--space-2)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .expand-btn</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">grid</span><span class="tk-punc">;</span><span class="tk-attr">place-items</span><span class="tk-punc">:</span><span class="tk-str">center</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">1.5rem</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">1.5rem</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">border</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-sm)</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">transparent</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">cursor</span><span class="tk-punc">:</span><span class="tk-str">pointer</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .expand-btn:hover</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-neutral-strong)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .expand-btn svg</span><span class="tk-punc">{</span><span class="tk-attr">transition</span><span class="tk-punc">:</span><span class="tk-str">transform var(--motion-fast)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .expand-btn[aria-expanded="true"] svg</span><span class="tk-punc">{</span><span class="tk-attr">transform</span><span class="tk-punc">:</span><span class="tk-str">rotate(90deg)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl tr.row-detail &gt; td</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">var(--space-4) var(--space-4) var(--space-5) 3.5rem</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--background-neutral-secondary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.compact tr.row-detail &gt; td</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">var(--space-3) var(--space-4) var(--space-4) 3.5rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.relaxed tr.row-detail &gt; td</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">var(--space-5) var(--space-4) var(--space-6) 3.5rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .row-detail-body</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">flex</span><span class="tk-punc">;</span><span class="tk-attr">flex-direction</span><span class="tk-punc">:</span><span class="tk-str">column</span><span class="tk-punc">;</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">var(--space-3)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .detail-meta</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">grid</span><span class="tk-punc">;</span><span class="tk-attr">grid-template-columns</span><span class="tk-punc">:</span><span class="tk-str">max-content 1fr</span><span class="tk-punc">;</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1) var(--space-6)</span><span class="tk-punc">;</span><span class="tk-attr">margin</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .detail-meta dt</span><span class="tk-punc">{</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-secondary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .detail-meta dd</span><span class="tk-punc">{</span><span class="tk-attr">margin</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">overflow-wrap</span><span class="tk-punc">:</span><span class="tk-str">anywhere</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .row-detail .spinner-wrap</span><span class="tk-punc">{</span><span class="tk-attr">flex-direction</span><span class="tk-punc">:</span><span class="tk-str">row</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-14)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.375rem</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0145em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.kv th</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">12.5rem</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">var(--space-3) var(--space-4)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-13)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">font-weight</span><span class="tk-punc">:</span><span class="tk-str">500</span><span class="tk-punc">;</span><span class="tk-attr">white-space</span><span class="tk-punc">:</span><span class="tk-str">normal</span><span class="tk-punc">;</span><span class="tk-attr">vertical-align</span><span class="tk-punc">:</span><span class="tk-str">top</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.125rem</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0194em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.kv td</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.kv tr:first-child &gt; *</span><span class="tk-punc">{</span><span class="tk-attr">border-top</span><span class="tk-punc">:</span><span class="tk-str">1px solid var(--line-neutral-secondary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.side-panel .tbl.kv th</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">7.5rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl td.empty</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">table-cell</span><span class="tk-punc">;</span><span class="tk-attr">text-align</span><span class="tk-punc">:</span><span class="tk-str">center</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-tertiary)</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">var(--space-6) var(--space-4)</span><span class="tk-punc">;</span><span class="tk-attr">border</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">transparent</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl td.truncate</span><span class="tk-punc">{</span><span class="tk-attr">max-width</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">overflow</span><span class="tk-punc">:</span><span class="tk-str">hidden</span><span class="tk-punc">;</span><span class="tk-attr">text-overflow</span><span class="tk-punc">:</span><span class="tk-str">ellipsis</span><span class="tk-punc">;</span><span class="tk-attr">white-space</span><span class="tk-punc">:</span><span class="tk-str">nowrap</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl td.truncate&gt;.tooltip-wrap</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">flex</span><span class="tk-punc">;</span><span class="tk-attr">max-width</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl td.truncate .cell-text</span><span class="tk-punc">{</span><span class="tk-attr">min-width</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">overflow</span><span class="tk-punc">:</span><span class="tk-str">hidden</span><span class="tk-punc">;</span><span class="tk-attr">text-overflow</span><span class="tk-punc">:</span><span class="tk-str">ellipsis</span><span class="tk-punc">;</span><span class="tk-attr">white-space</span><span class="tk-punc">:</span><span class="tk-str">nowrap</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.grid :is(th,td):not(:last-child)</span><span class="tk-punc">{</span><span class="tk-attr">border-right</span><span class="tk-punc">:</span><span class="tk-str">1px solid var(--line-neutral-secondary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.plain td</span><span class="tk-punc">{</span><span class="tk-attr">border-bottom</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .cell-sub</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">block</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-12)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">max(1rem,16px)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0252em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl td:has(&gt; .cell-sub)</span><span class="tk-punc">{</span><span class="tk-attr">padding-top</span><span class="tk-punc">:</span><span class="tk-str">var(--space-2)</span><span class="tk-punc">;</span><span class="tk-attr">padding-bottom</span><span class="tk-punc">:</span><span class="tk-str">var(--space-2)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl tr.disabled .cell-sub</span><span class="tk-punc">{</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-disable-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl tfoot tr.total td</span><span class="tk-punc">{</span><span class="tk-attr">font-weight</span><span class="tk-punc">:</span><span class="tk-str">600</span><span class="tk-punc">;</span><span class="tk-attr">--tbl-tint</span><span class="tk-punc">:</span><span class="tk-str">var(--background-neutral-secondary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl:has(&gt; tfoot tr.total) &gt; tbody &gt; tr:last-child &gt; td</span><span class="tk-punc">{</span><span class="tk-attr">border-bottom-color</span><span class="tk-punc">:</span><span class="tk-str">var(--line-neutral-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky-col</span><span class="tk-punc">{</span><span class="tk-attr">--tbl-surface</span><span class="tk-punc">:</span><span class="tk-str">var(--background-neutral-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky-col .tbl</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">max-content</span><span class="tk-punc">;</span><span class="tk-attr">min-width</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky-col .tbl :is(th,td)</span><span class="tk-punc">{</span><span class="tk-attr">white-space</span><span class="tk-punc">:</span><span class="tk-str">nowrap</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.nowrap :is(th,td)</span><span class="tk-punc">{</span><span class="tk-attr">white-space</span><span class="tk-punc">:</span><span class="tk-str">nowrap</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl.nowrap td.empty</span><span class="tk-punc">{</span><span class="tk-attr">white-space</span><span class="tk-punc">:</span><span class="tk-str">normal</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.card .tbl-wrap:is(.sticky-col,.sticky),.side-panel .tbl-wrap:is(.sticky-col,.sticky),.popup .tbl-wrap:is(.sticky-col,.sticky)</span><span class="tk-punc">{</span><span class="tk-attr">--tbl-surface</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-elevated-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky-col .tbl tr:not(.row-detail) &gt; :where(:first-child:not(.empty),.expand:first-child + *,.check:first-child + *,.expand:first-child + .check + *)</span><span class="tk-punc">{</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">sticky</span><span class="tk-punc">;</span><span class="tk-attr">left</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">z-index</span><span class="tk-punc">:</span><span class="tk-str">1</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky-col .tbl tr:not(.row-detail) &gt; :is(.expand:first-child + *)</span><span class="tk-punc">{</span><span class="tk-attr">left</span><span class="tk-punc">:</span><span class="tk-str">2.5rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky-col .tbl tr:not(.row-detail) &gt; :is(.check:first-child + *)</span><span class="tk-punc">{</span><span class="tk-attr">left</span><span class="tk-punc">:</span><span class="tk-str">2.75rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky-col .tbl tr:not(.row-detail) &gt; :is(.expand:first-child + .check + *)</span><span class="tk-punc">{</span><span class="tk-attr">left</span><span class="tk-punc">:</span><span class="tk-str">5.25rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky-col .tbl tr:not(.row-detail) &gt; :is(td,th):is(:first-child:not(.empty),.expand:first-child + *,.check:first-child + *,.expand:first-child + .check + *)</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">linear-gradient(var(--tbl-tint,transparent),var(--tbl-tint,transparent)) var(--tbl-surface)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky-col .tbl tr:not(.row-detail) &gt; :is(:first-child:not(.check,.expand,.empty),.expand:first-child + :not(.check),.check:first-child + *,.expand:first-child + .check + *)</span><span class="tk-punc">{</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset -1px 0 0 var(--line-neutral-secondary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky.sticky-col .tbl th:is(:first-child,.expand:first-child + *,.check:first-child + *,.expand:first-child + .check + *)</span><span class="tk-punc">{</span><span class="tk-attr">z-index</span><span class="tk-punc">:</span><span class="tk-str">2</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky.sticky-col .tbl th:is(:first-child:not(.check,.expand),.expand:first-child + :not(.check),.check:first-child + *,.expand:first-child + .check + *)</span><span class="tk-punc">{</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset -1px 0 0 var(--line-neutral-secondary),inset 0 -1px 0 var(--line-neutral-secondary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky</span><span class="tk-punc">{</span><span class="tk-attr">scroll-padding-top</span><span class="tk-punc">:</span><span class="tk-str">2.75rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky</span><span class="tk-punc">{</span><span class="tk-attr">--tbl-surface</span><span class="tk-punc">:</span><span class="tk-str">var(--background-neutral-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky .tbl th</span><span class="tk-punc">{</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">sticky</span><span class="tk-punc">;</span><span class="tk-attr">top</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">z-index</span><span class="tk-punc">:</span><span class="tk-str">1</span><span class="tk-punc">;</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">inset 0 -1px 0 var(--line-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--tbl-surface)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky &gt; .action-bar</span><span class="tk-punc">{</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">sticky</span><span class="tk-punc">;</span><span class="tk-attr">top</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">left</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">z-index</span><span class="tk-punc">:</span><span class="tk-str">2</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--tbl-surface,var(--background-neutral-primary))</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky:has(&gt; .action-bar:not([hidden])) .tbl th</span><span class="tk-punc">{</span><span class="tk-attr">top</span><span class="tk-punc">:</span><span class="tk-str">3.3125rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl-wrap.sticky:has(&gt; .action-bar:not([hidden]))</span><span class="tk-punc">{</span><span class="tk-attr">scroll-padding-top</span><span class="tk-punc">:</span><span class="tk-str">6.0625rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .link</span><span class="tk-punc">{</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">inherit</span><span class="tk-punc">;</span><span class="tk-attr">text-decoration</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc">;</span><span class="tk-attr">font-weight</span><span class="tk-punc">:</span><span class="tk-str">500</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl tr:where(:not(.disabled)) .link:hover</span><span class="tk-punc">{</span><span class="tk-attr">text-decoration</span><span class="tk-punc">:</span><span class="tk-str">underline</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tile .tag</span><span class="tk-punc">{</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">absolute</span><span class="tk-punc">;</span><span class="tk-attr">top</span><span class="tk-punc">:</span><span class="tk-str">0.75rem</span><span class="tk-punc">;</span><span class="tk-attr">right</span><span class="tk-punc">:</span><span class="tk-str">0.75rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tile[disabled] .ico,.tile[disabled] span:not(.tag)</span><span class="tk-punc">{</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-disable-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tile[disabled] .tag</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-disable-primary)</span><span class="tk-punc">;</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-disable-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tile[disabled] .tag::before</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-disable-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span></code></pre></div>
+    </article></div>
+  </main>
+  <aside class="toc" id="toc" aria-label="이 페이지 목차" hidden></aside>
+</div>
+</body>
+</html>

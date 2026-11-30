@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Getting started · 지란지교시큐리티 Design System</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/font-jp.css">
+<script>try{var t=localStorage.getItem("jsds-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/ds.js" defer></script>
+</head>
+<body data-section="home" data-page="getting-started" data-root="../">
+<a class="skip-link" href="#content">본문 바로가기</a>
+<header class="header">
+  <a class="brand" href="../index.html" aria-label="JS Design System 홈"><span class="logo" aria-hidden="true">JSDS<i></i></span></a>
+  <span class="ver">v1.0</span>
+  <nav class="topnav" aria-label="섹션"><a href="../home/getting-started.html" class="active">Home</a><a href="../foundations/overview.html" class="">Foundations</a><a href="../components/overview.html" class="">Components</a><a href="../patterns/overview.html" class="">Patterns</a><a href="../templates/overview.html" class="">Templates</a><a href="../resources/ui-dictionary.html" class="">Resources</a></nav>
+  <div class="header-right">
+    <div class="hmenu">
+      <button class="hbtn" id="accentBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="제품 색 선택" title="제품 색"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg><span class="dot"></span></button>
+      <div class="pop accent-pop" id="accentPop" role="menu" aria-label="제품 색" hidden></div>
+    </div>
+    <div class="hmenu">
+      <button class="hbtn" id="searchBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="검색 (/)" title="검색 (/)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg></button>
+      <div class="pop search-pop" id="searchPop" hidden>
+        <label class="search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg><input id="q" type="search" placeholder="컴포넌트 · 패턴 검색" aria-label="사이트 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list"></label>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="검색 결과" hidden></div>
+        <div class="sr-only" id="searchStatus" role="status"></div>
+      </div>
+    </div>
+    <div class="hmenu">
+      <button class="hbtn" id="themeBtn" type="button" aria-label="테마 전환" title="테마 전환"><span class="i-sun"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656"/><path d="M6.343 17.657l-1.414 1.414"/><path d="M6.343 6.343l-1.414 -1.414"/><path d="M17.657 6.343l1.414 -1.414"/><path d="M17.657 17.657l1.414 1.414"/><path d="M4 12h-2"/><path d="M12 4v-2"/><path d="M20 12h2"/><path d="M12 20v2"/></svg></span><span class="i-moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/></svg></span></button>
+    </div>
+    <div class="hmenu hmenu-nav">
+      <button class="hbtn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="메뉴" title="메뉴"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l16 0"/><path d="M4 12l16 0"/><path d="M4 18l16 0"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer-dim" id="menuDim" hidden></div>
+<div class="drawer" id="menuPop" role="dialog" aria-label="메뉴" hidden></div>
+<div class="shell">
+  <aside class="sidebar"><nav class="nav" aria-label="서브메뉴"><a href="../home/getting-started.html" class="active">Getting started</a><a href="../home/about.html">About</a><a href="../home/principles.html">UX Principles</a><h5>Guide</h5><a href="../home/guide.html">개요</a><a href="../home/guide-basics.html">공통</a><a href="../home/guide-designer.html">디자이너</a><a href="../home/guide-planner.html">기획자</a><a href="../home/guide-developer.html">개발자</a><a href="../home/guide-together.html">함께 만들기</a></nav><div class="sidebar-foot">v1.0 · 지란지교시큐리티 기획실 디자인팀</div></aside>
+  <main class="main">
+    <div class="page"><article id="content">
+<h1>Getting started</h1><p class="lead">이 디자인 시스템은 제품 메인 컬러를 뺀 색 · 글자 · 간격 · 컴포넌트 · 패턴을 모두 제공합니다. 이 페이지는 설치와 연결만 다룹니다. 역할에 맞는 탭을 골라 순서대로 따라 하면 됩니다.</p>
+<p class="t-label-1-reading t-regular">시스템을 고르고 쓰는 법을 처음부터 단계별로 익히려면 <a href="../home/guide.html">Guide</a> 를 보세요. 기획자는 설치할 것이 없으므로 Guide 의 기획자 트랙에서 시작합니다.</p>
+<p class="t-label-1-reading t-regular">어느 역할이든 각 <a href="../components/overview.html">컴포넌트 페이지</a>가 사용법의 단일 출처입니다. 예제로 실제 동작과 상태를, Props 표로 허용되는 변형을, 코드 보기로 HTML+CSS · React 코드를 확인합니다. 필요한 컴포넌트가 없으면 <a href="../resources/contribution.html">Contribution</a> 절차로 제안합니다.</p>
+<p class="t-label-1-reading t-regular">헤더의 제품 색 메뉴로 팔레트별 색을, 테마 버튼으로 다크 모드를 미리 볼 수 있습니다. 키보드의 / 키를 누르면 검색창이 열립니다.</p>
+<div class="doc-tabset"><div class="doc-tabs" role="tablist"><button type="button" role="tab" data-doctab="designer" class="on" aria-selected="true">디자이너</button><button type="button" role="tab" data-doctab="react" class="" aria-selected="false">React 개발자</button><button type="button" role="tab" data-doctab="html" class="" aria-selected="false">HTML+CSS 개발자</button></div><div data-docpane="designer"><ol class="guide-steps">
+<li><b>Figma 파일 열기</b><a href="https://www.figma.com/design/ngyAZOP9Icjzw9KWyl4RdV" target="_blank" rel="noopener">JS Design System Figma 파일 ↗</a> — 페이지는 Overview · Foundations · Components · Patterns 넷이고, 순서는 이 사이트 메뉴와 같습니다. 어느 페이지에 무엇이 있는지는 <a href="../resources/figma.html">Figma Library</a> 표를 참고하세요.</li>
+<li><b>내 디자인 파일에서 라이브러리 켜기</b>작업할 파일을 열고 왼쪽 <b>Assets</b> 패널 → 책 모양(Libraries) 아이콘 → <b>JS Design System</b> 을 켭니다. 한 번 켜 두면 그 파일에서 계속 쓸 수 있습니다.</li>
+<li><b>컴포넌트 넣기</b>Assets 검색창에 이름(예: Button, Tag, Data Table)을 입력하고 캔버스로 끌어다 놓습니다. 넣은 것은 인스턴스라 원본은 바뀌지 않고, 원본이 갱신되면 따라서 갱신됩니다.</li>
+<li><b>변형·상태 바꾸기</b>인스턴스를 선택하면 오른쪽 패널에 변형 · 크기 · 상태를 고르는 드롭다운이 보입니다. 이름은 이 사이트 각 컴포넌트 페이지의 Props 표와 같아서, 개발자와 같은 말로 이야기할 수 있습니다.</li>
+<li><b>색·글자·그림자는 스타일만</b>직접 색을 고르지 말고 채우기의 <b>Variables</b> 탭에서 foreground · background · surface · line · effect · static 변수를 씁니다. 글자는 Text Style, 그림자는 Effect Style 을 씁니다. 이렇게 해야 제품 색과 다크 테마가 자동으로 맞춰집니다.</li>
+</ol></div><div data-docpane="react" hidden=""><ol class="guide-steps">
+<li><b>패키지 설치 + 앱 진입점 설정</b>스타일시트를 한 번 import 하고, 토스트를 쓰려면 앱을 <code>ToastProvider</code> 로 감쌉니다. <code>applyProductColor</code> 에 제품 색 팔레트 키 하나(기본 · 제품1 · 제품2 · 제품3 · 브랜드 · 중립 · AI)를 넣으면 나머지 색은 자동입니다.<div class="code-block"><button type="button" class="copy-btn" data-copy="gs-react-install" data-label="복사">복사</button><pre><code id="gs-react-install"># 처음 한 번 — 프로젝트 루트 .npmrc (주소 · 인증 설정은 사내 GitLab 디자인 시스템 프로젝트 README 에 있습니다)
+@jiran:<span class="tk-attr">registry</span>=&lt;사내 레지스트리 주소<span class="tk-punc">&gt;</span>
+
+npm i @jiran/ds-react
+
+<span class="tk-cmt">// main.tsx — 앱 진입점에서 한 번</span>
+<span class="tk-kw">import</span> <span class="tk-str">"@jiran/ds-react/style.css"</span>;   <span class="tk-cmt">// 토큰 + 컴포넌트 CSS (사이트 크롬 제외)</span>
+<span class="tk-kw">import</span> { ToastProvider, applyProductColor } <span class="tk-kw">from</span> <span class="tk-str">"@jiran/ds-react"</span>;
+
+applyProductColor(<span class="tk-str">"red"</span>);            <span class="tk-cmt">// 제품 색 팔레트 키(blue · red · cyan · navy · orange · neutral · ai) → --prod-40~60 · data-accent</span>
+
+createRoot(document.getElementById(<span class="tk-str">"root"</span>)!).render(
+  <span class="tk-punc">&lt;</span><span class="tk-tag">ToastProvider</span><span class="tk-punc">&gt;</span>
+    <span class="tk-punc">&lt;</span><span class="tk-tag">App</span> <span class="tk-punc">/&gt;</span>
+  <span class="tk-punc">&lt;/</span><span class="tk-tag">ToastProvider</span><span class="tk-punc">&gt;</span>,
+);</code></pre></div></li>
+<li><b>컴포넌트 가져다 쓰기</b>변형은 HTML 클래스와 같은 이름의 prop 입니다. 전체 목록은 <a href="../resources/react.html#map">React Package › 컴포넌트 ↔ 클래스</a>.<div class="code-block"><button type="button" class="copy-btn" data-copy="gs-react-use" data-label="복사">복사</button><pre><code id="gs-react-use"><span class="tk-kw">import</span> { Button, TextField, Tag } <span class="tk-kw">from</span> <span class="tk-str">"@jiran/ds-react"</span>;
+
+<span class="tk-punc">&lt;</span><span class="tk-tag">TextField</span> <span class="tk-attr">label</span>=<span class="tk-str">"정책 이름"</span> required <span class="tk-punc">/&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">Tag</span> <span class="tk-attr">tone</span>=<span class="tk-str">"critical"</span><span class="tk-punc">&gt;</span>Critical<span class="tk-punc">&lt;/</span><span class="tk-tag">Tag</span><span class="tk-punc">&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">Button</span> <span class="tk-attr">size</span>=<span class="tk-str">"md"</span> <span class="tk-attr">variant</span>=<span class="tk-str">"solid"</span> <span class="tk-attr">color</span>=<span class="tk-str">"primary"</span><span class="tk-punc">&gt;</span>정책 저장<span class="tk-punc">&lt;/</span><span class="tk-tag">Button</span><span class="tk-punc">&gt;</span></code></pre></div></li>
+<li><b>테마·서체</b>다크 테마는 <code>html</code> 요소의 <code>data-theme</code> 로 정하고(또는 <code>setTheme("dark")</code>), 앱 루트에 <code>.ds-root</code> 를 붙입니다.<div class="code-block"><button type="button" class="copy-btn" data-copy="gs-react-theme" data-label="복사">복사</button><pre><code id="gs-react-theme"><span class="tk-cmt">&lt;!-- 다크 테마: html 요소에 지정. 없으면 시스템 설정을 따릅니다 --&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">html</span> <span class="tk-attr">data-theme</span><span class="tk-punc">=</span><span class="tk-str">"dark"</span><span class="tk-punc">&gt;</span>
+<span class="tk-cmt">&lt;!-- 앱 루트에 .ds-root 를 붙이면 서체·본문 색·배경 토큰이 적용됩니다 --&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">id</span><span class="tk-punc">=</span><span class="tk-str">"root"</span> <span class="tk-attr">class</span><span class="tk-punc">=</span><span class="tk-str">"ds-root"</span><span class="tk-punc">&gt;</span><span class="tk-punc">&lt;/</span><span class="tk-tag">div</span><span class="tk-punc">&gt;</span></code></pre></div></li>
+</ol></div><div data-docpane="html" hidden=""><ol class="guide-steps">
+<li><b>assets 폴더 복사</b><a href="https://github.com/myscully/JSDS" target="_blank" rel="noopener">저장소 ↗</a>의 <code>assets/ds.css</code> · <code>assets/ds.js</code> · <code>assets/fonts/</code> 세 가지를 함께 프로젝트에 넣습니다. <code>ds.css</code> 는 이 사이트의 문서 레이아웃을 뺀 제품용 스타일시트(토큰 + 컴포넌트 CSS)이고 React 패키지의 <code>style.css</code> 와 같은 내용입니다. <code>ds.css</code> 가 <code>fonts/kr/</code> · <code>fonts/jp/</code> 의 Pretendard 조각을 상대 경로로 참조하므로 폴더 구조를 유지하고, 서버에 <code>.woff2</code> MIME(<code>font/woff2</code>)이 등록돼 있어야 기본 서체로 보이지 않습니다.</li>
+<li><b>HTML 에 연결</b>스타일시트 한 줄, 동작 스크립트 한 줄입니다. <code>ds.js</code> 는 의존성 없는 순수 JS 로 드롭다운·탭·달력·표 정렬·토스트 등을 붙여 주며, <code>defer</code> 로 싣고 나중에 DOM 에 넣은 마크업에는 <code>DS.init(요소)</code> 를 한 번 호출합니다. 다크 테마는 <code>body</code> 가 아니라 <code>html</code> 요소의 <code>data-theme="dark"</code> 로 정합니다.<div class="code-block"><button type="button" class="copy-btn" data-copy="gs-html-link" data-label="복사">복사</button><pre><code id="gs-html-link"><span class="tk-cmt">&lt;!-- assets/ 폴더의 ds.css · ds.js · fonts/ 를 프로젝트에 복사한 뒤 --&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">link</span> <span class="tk-attr">rel</span><span class="tk-punc">=</span><span class="tk-str">"stylesheet"</span> <span class="tk-attr">href</span><span class="tk-punc">=</span><span class="tk-str">"assets/ds.css"</span><span class="tk-punc">&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">script</span> <span class="tk-attr">src</span><span class="tk-punc">=</span><span class="tk-str">"assets/ds.js"</span> <span class="tk-attr">defer</span><span class="tk-punc">&gt;</span><span class="tk-punc">&lt;/</span><span class="tk-tag">script</span><span class="tk-punc">&gt;</span>
+<span class="tk-cmt">&lt;!-- 앱 루트(또는 body)에 .ds-root 를 붙이면 서체·본문 색·배경 토큰이 적용됩니다 --&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">body</span> <span class="tk-attr">class</span><span class="tk-punc">=</span><span class="tk-str">"ds-root"</span><span class="tk-punc">&gt;</span></code></pre></div></li>
+<li><b>컴포넌트 페이지에서 복사</b>예제 아래 <b>코드 보기 → 복사</b>. 전체 CSS 대신 일부만 쓰려면 같은 곳의 <b>Component CSS</b> 와 <a href="../resources/design-token.html">Design Token</a> 의 <code>:root</code> 토큰만 가져갑니다. 이벤트(<code>ds:select</code> · <code>ds:tab</code> 등)와 API 는 <a href="../resources/react.html#dsjs">React Package › assets/ds.js</a>.<div class="code-block"><button type="button" class="copy-btn" data-copy="gs-html-use" data-label="복사">복사</button><pre><code id="gs-html-use"><span class="tk-cmt">&lt;!-- 컴포넌트 페이지 HTML+CSS 탭에서 복사한 마크업을 그대로 붙입니다 --&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">button</span> <span class="tk-attr">class</span><span class="tk-punc">=</span><span class="tk-str">"btn md solid primary"</span><span class="tk-punc">&gt;</span>정책 저장<span class="tk-punc">&lt;/</span><span class="tk-tag">button</span><span class="tk-punc">&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span><span class="tk-punc">=</span><span class="tk-str">"tag critical"</span><span class="tk-punc">&gt;</span>Critical<span class="tk-punc">&lt;/</span><span class="tk-tag">span</span><span class="tk-punc">&gt;</span>
+
+<span class="tk-punc">&lt;</span><span class="tk-tag">script</span><span class="tk-punc">&gt;</span>
+  DS.init(document.getElementById("dynamic-area")); // 나중에 DOM 에 넣은 마크업만 한 번
+<span class="tk-punc">&lt;/</span><span class="tk-tag">script</span><span class="tk-punc">&gt;</span></code></pre></div></li>
+<li><b>제품 색 적용</b>팔레트 일곱(기본 · 제품1 · 제품2 · 제품3 · 브랜드 · 중립 · AI) 중 하나를 고릅니다. 다섯 단계 값은 <a href="../foundations/colors.html">Colors › Product color</a> 표에 있고, 적용하는 함수는 <a href="../resources/design-token.html#accent-js">Design Token › Product color 적용</a> 에 있습니다. 나머지 토큰(무채색 · 상태색 · 간격 · 반경)은 그대로 씁니다.<div class="code-block"><button type="button" class="copy-btn" data-copy="gs-accent" data-label="CSS 복사">CSS 복사</button><pre><code id="gs-accent"><span class="tk-cmt">/* 1) html 요소에 data-accent="키" — red · cyan · navy · orange · neutral · ai. 파랑(기본)은 적지 않습니다.
+      빨강 · 주황의 중립 입력 링, AI 의 그라데이션 면, 중립 제품의 회색 단계가 이 속성으로 걸립니다 */</span>
+<span class="tk-cmt">/* 2) 빨강 · 시안 · 남색 · 주황 · AI 는 다섯 단계를 :root 에 넣습니다. 아래는 빨강(#C30D2A)의 값입니다 */</span><span class="tk-tag">
+:root</span><span class="tk-punc">{</span>
+  <span class="tk-attr">--prod-40</span><span class="tk-punc">:</span><span class="tk-str">#980A21</span><span class="tk-punc">;</span> <span class="tk-attr">--prod-45</span><span class="tk-punc">:</span><span class="tk-str">#B00C26</span><span class="tk-punc">;</span> <span class="tk-attr">--prod-50</span><span class="tk-punc">:</span><span class="tk-str">#C30D2A</span><span class="tk-punc">;</span> <span class="tk-attr">--prod-55</span><span class="tk-punc">:</span><span class="tk-str">#DB0F2F</span><span class="tk-punc">;</span> <span class="tk-attr">--prod-60</span><span class="tk-punc">:</span><span class="tk-str">#F34B65</span><span class="tk-punc">;</span>
+<span class="tk-punc">}</span>
+<span class="tk-cmt">/* 남색처럼 어두운 제품 색은 다크 주 면용 --prod-50d 도 넣습니다. Design Token › Product color 적용의 함수가 계산해 줍니다 */</span>
+<span class="tk-cmt">/* 중립은 다섯 단계를 넣지 않습니다. 넣지 않으면 기본 파랑이 쓰입니다 */</span></code></pre></div></li>
+</ol></div></div>
+<h2 id="platforms">지원 환경</h2><p>이 시스템은 <b>데스크톱 웹(관리 콘솔)</b> 만 공식 지원합니다. 아래 기준은 물리 해상도가 아니라 <b>브라우저 화면 영역의 CSS 픽셀</b> 기준이며, 새 화면은 이 표의 기준 프레임에서 시작합니다. 사이드 내비 폭·콘텐츠 최대 너비·컬럼 같은 레이아웃 값의 단일 출처는 <a href="../foundations/grid.html">Foundations › Grid</a> 입니다.</p>
+<div class="tablewrap"><table><thead><tr><th>지원 등급</th><th>viewport</th><th>Figma · QA 기준 프레임</th></tr></thead><tbody>
+<tr><td>Compact desktop <code>md</code></td><td style="white-space:nowrap">1024–1279</td><td>1024×768 · 전환점 1280×800</td></tr>
+<tr><td>Standard desktop <code>lg</code> (기준)</td><td style="white-space:nowrap">1280–1919</td><td>1440×960</td></tr>
+<tr><td>Wide desktop <code>xl</code></td><td style="white-space:nowrap">1920 이상</td><td>1920×1080</td></tr>
+</tbody></table></div>
+<p>1023 이하인 모바일과 태블릿은 <b>지원하지 않습니다</b>. 데스크톱 콘솔을 축소해 제공하지 않으며, 터치 현장 업무가 확인되면 그때 별도 규칙과 업무 범위를 정의합니다. 미지원 범위를 "반응형 완료" 로 표기하지 않습니다.</p>
+<dl class="kv"><dt>이 가이드 사이트</dt><dd>휴대폰까지 볼 수 있습니다. 1600px 이상에서는 오른쪽에 페이지 목차가, 1200px 미만에서는 상단·좌측 메뉴가 ☰ 버튼 안으로 들어갑니다. 위 표는 제품 UI 의 지원 기준이며, 가이드 사이트의 표시 폭과는 별개입니다</dd><dt>표준 스냅샷</dt><dd>1024 · 1280 · 1440 · 1920 네 폭을 매 릴리스에서 확인합니다</dd><dt>브라우저</dt><dd>Chrome 111+ · Safari 16.2+ · Firefox 113+. 100% 와 200% 확대에서 핵심 조치가 가능해야 합니다</dd><dt>입력 방식</dt><dd>마우스 · 키보드. 모든 인터랙션은 키보드로 도달·실행 가능해야 하고, 터치 전용 동작은 두지 않습니다</dd><dt>기준 갱신</dt><dd>실제 사용자 기기·브라우저 로그와 제품 책임자의 결정으로 확정·갱신하며, 변경 전까지 위 표를 공식 약속으로 봅니다</dd><dt>React 패키지</dt><dd>React 18 · 19 · TypeScript · ESM/CJS 지원. 패키지 버전의 major.minor 는 이 가이드 버전(v1.0)과 같습니다 — <a href="../resources/react.html">React Package</a></dd></dl>
+    </article></div>
+  </main>
+  <aside class="toc" id="toc" aria-label="이 페이지 목차" hidden></aside>
+</div>
+</body>
+</html>

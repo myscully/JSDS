@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accordion · 지란지교시큐리티 Design System</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/font-jp.css">
+<script>try{var t=localStorage.getItem("jsds-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/ds.js" defer></script>
+</head>
+<body data-section="components" data-page="accordion" data-root="../">
+<a class="skip-link" href="#content">본문 바로가기</a>
+<header class="header">
+  <a class="brand" href="../index.html" aria-label="JS Design System 홈"><span class="logo" aria-hidden="true">JSDS<i></i></span></a>
+  <span class="ver">v1.0</span>
+  <nav class="topnav" aria-label="섹션"><a href="../home/getting-started.html" class="">Home</a><a href="../foundations/overview.html" class="">Foundations</a><a href="../components/overview.html" class="active">Components</a><a href="../patterns/overview.html" class="">Patterns</a><a href="../templates/overview.html" class="">Templates</a><a href="../resources/ui-dictionary.html" class="">Resources</a></nav>
+  <div class="header-right">
+    <div class="hmenu">
+      <button class="hbtn" id="accentBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="제품 색 선택" title="제품 색"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg><span class="dot"></span></button>
+      <div class="pop accent-pop" id="accentPop" role="menu" aria-label="제품 색" hidden></div>
+    </div>
+    <div class="hmenu">
+      <button class="hbtn" id="searchBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="검색 (/)" title="검색 (/)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg></button>
+      <div class="pop search-pop" id="searchPop" hidden>
+        <label class="search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg><input id="q" type="search" placeholder="컴포넌트 · 패턴 검색" aria-label="사이트 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list"></label>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="검색 결과" hidden></div>
+        <div class="sr-only" id="searchStatus" role="status"></div>
+      </div>
+    </div>
+    <div class="hmenu">
+      <button class="hbtn" id="themeBtn" type="button" aria-label="테마 전환" title="테마 전환"><span class="i-sun"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656"/><path d="M6.343 17.657l-1.414 1.414"/><path d="M6.343 6.343l-1.414 -1.414"/><path d="M17.657 6.343l1.414 -1.414"/><path d="M17.657 17.657l1.414 1.414"/><path d="M4 12h-2"/><path d="M12 4v-2"/><path d="M20 12h2"/><path d="M12 20v2"/></svg></span><span class="i-moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/></svg></span></button>
+    </div>
+    <div class="hmenu hmenu-nav">
+      <button class="hbtn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="메뉴" title="메뉴"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l16 0"/><path d="M4 12l16 0"/><path d="M4 18l16 0"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer-dim" id="menuDim" hidden></div>
+<div class="drawer" id="menuPop" role="dialog" aria-label="메뉴" hidden></div>
+<div class="shell">
+  <aside class="sidebar"><nav class="nav" aria-label="서브메뉴"><a href="../components/overview.html">Overview</a><a href="../components/accordion.html" class="active">Accordion</a><a href="../components/avatar.html">Avatar</a><a href="../components/breadcrumb.html">Breadcrumb</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/code.html">Code</a><a href="../components/command-palette.html">Command Palette</a><a href="../components/copy-field.html">Copy Field</a><a href="../components/data-visual.html">Data Visual</a><a href="../components/date-picker.html">Date Picker</a><a href="../components/divider.html">Divider</a><a href="../components/dropdown.html">Dropdown</a><a href="../components/empty-state.html">Empty State</a><a href="../components/file-upload.html">File Upload</a><a href="../components/form.html">Form</a><a href="../components/indicator.html">Indicator</a><a href="../components/item-tile.html">Item Tile</a><a href="../components/kbd.html">Kbd</a><a href="../components/link.html">Link</a><a href="../components/list.html">List</a><a href="../components/loading.html">Loading</a><a href="../components/navigation.html">Navigation</a><a href="../components/notification.html">Notification</a><a href="../components/notification-center.html">Notification Center</a><a href="../components/number-input.html">Number Input</a><a href="../components/page-header.html">Page Header</a><a href="../components/pagination.html">Pagination</a><a href="../components/popup.html">Popup</a><h5>Selection Controls</h5><a href="../components/checkbox.html">Checkbox</a><a href="../components/chip.html">Chip</a><a href="../components/combobox.html">Combobox</a><a href="../components/radio-button.html">Radio Button</a><a href="../components/select-button.html">Select Button</a><a href="../components/search.html">Search</a><a href="../components/select.html">Select</a><a href="../components/side-panel.html">Side Panel</a><a href="../components/slider.html">Slider</a><a href="../components/steps.html">Steps</a><a href="../components/switch.html">Switch</a><a href="../components/tab.html">Tab</a><h5>Table</h5><a href="../components/data-table.html">Data Table</a><a href="../components/table.html">Table</a><a href="../components/tag.html">Tag</a><a href="../components/text-field.html">Text Field</a><a href="../components/time-picker.html">Time Picker</a><a href="../components/tooltip.html">Tooltip</a><a href="../components/top-navigation.html">Top Navigation</a><a href="../components/tree.html">Tree</a></nav><div class="sidebar-foot">v1.0 · 지란지교시큐리티 기획실 디자인팀</div></aside>
+  <main class="main">
+    <div class="page"><article id="content">
+<h1>Accordion</h1><p class="lead">정보를 접어 두었다가 필요할 때 펼칩니다. 핵심 정보와 필수 입력은 펼쳐 둡니다.</p><dl class="kv"><dt>언제 쓰는가</dt><dd>긴 설명, 고급 설정, 자주 묻는 질문처럼 당장 보지 않아도 되는 정보를 접어 둘 때 씁니다. 같은 층위의 내용을 바꿔 보여 주려면 <a href="../components/tab.html">Tab</a> 을, 순서대로 진행해야 하면 <a href="../components/steps.html">Steps</a> 를 씁니다.</dd><dt>Placement</dt><dd>설정 폼의 고급 옵션, FAQ · 헤더 안 조작 요소 금지(약관 동의만 예외)</dd></dl>
+<h2 id="default">Default</h2><p>Outline 형태와 Medium 크기가 기본이고, 처음에는 <b>닫힌 상태</b>로 둡니다. 사용자가 반드시 봐야 하는 첫 항목만 예외로 펼쳐 둡니다.</p><section class="example" id="ex-accordion-default">
+<div class="example-preview panel top"><details class="accordion md outline" style="max-width:560px">
+  <summary>고급 탐지 옵션</summary>
+  <div class="body">휴리스틱 분석, 메모리 스캔, 스크립트 차단을 개별로 켜고 끕니다. 기본값은 모두 켬입니다.</div>
+</details></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-accordion-default-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-accordion-default-html" data-hl="html">&lt;details class="accordion md outline" style="max-width:560px"&gt;
+  &lt;summary&gt;고급 탐지 옵션&lt;/summary&gt;
+  &lt;div class="body"&gt;휴리스틱 분석, 메모리 스캔, 스크립트 차단을 개별로 켜고 끕니다. 기본값은 모두 켬입니다.&lt;/div&gt;
+&lt;/details&gt;</code></pre><div class="code-head"><span>CSS · .accordion, .accordion-group</span><button type="button" data-copy="ex-accordion-default-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-accordion-default-css" data-hl="css">/* JS Design System v1.0 · .accordion, .accordion-group · 토큰(var(--*))은 assets/style.css :root 참고 */
+.accordion{border:1px solid var(--line-neutral-secondary);border-radius:var(--radius-lg);background:var(--surface-elevated-primary);width:100%;interpolate-size:allow-keywords;line-height:1.6}
+.accordion summary{list-style:none;display:flex;align-items:center;gap:var(--space-2);padding:var(--space-3-5) var(--space-5);font-weight:600;font-size:var(--font-size-16);line-height:1.5rem;cursor:pointer;border-radius:calc(var(--radius-lg) - 1px);transition:background var(--motion-fast);letter-spacing:0.0057em}
+.accordion[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.accordion:where(:not(.disabled)) summary:hover{background:var(--surface-neutral-secondary)}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary::after{content:"";width:1rem;height:1rem;flex:none;background:var(--foreground-neutral-secondary);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;transition:transform var(--motion-fast);margin-left:auto}
+.accordion summary:has(&gt;small)::after{margin-left:0}
+.accordion[open] summary::after{transform:rotate(180deg)}
+.accordion summary small{font-weight:500;color:var(--foreground-neutral-tertiary);margin-left:auto;font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion summary&gt;svg{flex:none;width:1.125rem;height:1.125rem}
+.accordion .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);color:var(--foreground-neutral-secondary);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.outline{border-color:var(--line-neutral-secondary)}
+.accordion.md summary{padding:var(--space-3-5) var(--space-5);font-size:var(--font-size-16);line-height:1.5rem;letter-spacing:0.0057em}
+.accordion.md .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary{padding:0.5625rem var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary&gt;svg{width:1rem;height:1rem}
+.accordion.sm .body{padding:0 var(--space-4) var(--space-3);font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion.lg summary{padding:1.0625rem var(--space-6);font-size:var(--font-size-18);line-height:1.625rem;letter-spacing:-0.002em}
+.accordion.lg summary::after,.accordion.lg summary&gt;svg{width:1.25rem;height:1.25rem}
+.accordion.lg .body{padding:0 var(--space-6) var(--space-5)}
+.accordion.disabled&gt;summary{cursor:not-allowed}
+.accordion.disabled summary,.accordion.disabled summary small,.accordion.disabled .body{color:var(--foreground-disable-primary)}
+.accordion.disabled summary::after{background:var(--foreground-disable-primary)}
+.accordion.flat{border:0;border-radius:0;border-bottom:1px solid var(--line-neutral-secondary)}
+.accordion.flat summary,.accordion.flat[open] summary{padding-left:var(--space-1);padding-right:var(--space-1);border-radius:var(--radius-md)}
+.accordion.flat .body{padding-left:var(--space-1);padding-right:var(--space-1)}
+.accordion.flat:last-child{border-bottom:0}
+.accordion-group{display:flex;flex-direction:column;gap:var(--space-2);width:100%;line-height:1.6}
+.accordion-group.flat{gap:0;background:var(--surface-elevated-primary);border:1px solid var(--line-neutral-secondary);padding:0 var(--space-5);border-radius:var(--radius-lg)}
+.accordion::details-content{height:0;overflow:hidden;transition:height var(--motion-base),content-visibility var(--motion-base);transition-behavior:allow-discrete}
+.accordion[open]::details-content{height:auto}
+.terms .accordion summary .checkbox{font-weight:600}
+.terms .accordion .body{max-height:7.5rem;overflow:auto}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-accordion-default-react" data-hl="tsx">import { Accordion } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;Accordion title="고급 탐지 옵션" style={{ maxWidth: 560 }}&gt;
+      휴리스틱 분석, 메모리 스캔, 스크립트 차단을 개별로 켜고 끕니다. 기본값은 모두 켬입니다.
+    &lt;/Accordion&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h2 id="variant">Variant</h2><h3 id="ex-variant">Variant</h3><p><b>Outline</b> 이 기본입니다. 항목마다 테두리가 있는 카드로, 페이지 바탕 위에 씁니다. <b>Flat</b> 은 테두리 없이 구분선만 있어 카드 · 패널 안에 씁니다. Flat 의 바탕 · 테두리 · 좌우 여백은 항목을 감싼 묶음이 그립니다.</p><section class="example" id="ex-accordion-variant">
+<div class="example-preview panel top"><details class="accordion md outline" style="max-width:560px"><summary>Outline</summary><div class="body">항목마다 테두리가 있는 카드입니다.</div></details>
+<div class="accordion-group flat" style="max-width:560px">
+  <details class="accordion md flat"><summary>Flat</summary><div class="body">구분선으로 나뉩니다.</div></details>
+  <details class="accordion md flat"><summary>Flat</summary><div class="body">구분선으로 나뉩니다.</div></details>
+</div></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-accordion-variant-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-accordion-variant-html" data-hl="html">&lt;details class="accordion md outline" style="max-width:560px"&gt;&lt;summary&gt;Outline&lt;/summary&gt;&lt;div class="body"&gt;항목마다 테두리가 있는 카드입니다.&lt;/div&gt;&lt;/details&gt;
+&lt;div class="accordion-group flat" style="max-width:560px"&gt;
+  &lt;details class="accordion md flat"&gt;&lt;summary&gt;Flat&lt;/summary&gt;&lt;div class="body"&gt;구분선으로 나뉩니다.&lt;/div&gt;&lt;/details&gt;
+  &lt;details class="accordion md flat"&gt;&lt;summary&gt;Flat&lt;/summary&gt;&lt;div class="body"&gt;구분선으로 나뉩니다.&lt;/div&gt;&lt;/details&gt;
+&lt;/div&gt;</code></pre><div class="code-head"><span>CSS · .accordion, .accordion-group</span><button type="button" data-copy="ex-accordion-variant-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-accordion-variant-css" data-hl="css">/* JS Design System v1.0 · .accordion, .accordion-group · 토큰(var(--*))은 assets/style.css :root 참고 */
+.accordion{border:1px solid var(--line-neutral-secondary);border-radius:var(--radius-lg);background:var(--surface-elevated-primary);width:100%;interpolate-size:allow-keywords;line-height:1.6}
+.accordion summary{list-style:none;display:flex;align-items:center;gap:var(--space-2);padding:var(--space-3-5) var(--space-5);font-weight:600;font-size:var(--font-size-16);line-height:1.5rem;cursor:pointer;border-radius:calc(var(--radius-lg) - 1px);transition:background var(--motion-fast);letter-spacing:0.0057em}
+.accordion[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.accordion:where(:not(.disabled)) summary:hover{background:var(--surface-neutral-secondary)}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary::after{content:"";width:1rem;height:1rem;flex:none;background:var(--foreground-neutral-secondary);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;transition:transform var(--motion-fast);margin-left:auto}
+.accordion summary:has(&gt;small)::after{margin-left:0}
+.accordion[open] summary::after{transform:rotate(180deg)}
+.accordion summary small{font-weight:500;color:var(--foreground-neutral-tertiary);margin-left:auto;font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion summary&gt;svg{flex:none;width:1.125rem;height:1.125rem}
+.accordion .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);color:var(--foreground-neutral-secondary);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.outline{border-color:var(--line-neutral-secondary)}
+.accordion.md summary{padding:var(--space-3-5) var(--space-5);font-size:var(--font-size-16);line-height:1.5rem;letter-spacing:0.0057em}
+.accordion.md .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary{padding:0.5625rem var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary&gt;svg{width:1rem;height:1rem}
+.accordion.sm .body{padding:0 var(--space-4) var(--space-3);font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion.lg summary{padding:1.0625rem var(--space-6);font-size:var(--font-size-18);line-height:1.625rem;letter-spacing:-0.002em}
+.accordion.lg summary::after,.accordion.lg summary&gt;svg{width:1.25rem;height:1.25rem}
+.accordion.lg .body{padding:0 var(--space-6) var(--space-5)}
+.accordion.disabled&gt;summary{cursor:not-allowed}
+.accordion.disabled summary,.accordion.disabled summary small,.accordion.disabled .body{color:var(--foreground-disable-primary)}
+.accordion.disabled summary::after{background:var(--foreground-disable-primary)}
+.accordion.flat{border:0;border-radius:0;border-bottom:1px solid var(--line-neutral-secondary)}
+.accordion.flat summary,.accordion.flat[open] summary{padding-left:var(--space-1);padding-right:var(--space-1);border-radius:var(--radius-md)}
+.accordion.flat .body{padding-left:var(--space-1);padding-right:var(--space-1)}
+.accordion.flat:last-child{border-bottom:0}
+.accordion-group{display:flex;flex-direction:column;gap:var(--space-2);width:100%;line-height:1.6}
+.accordion-group.flat{gap:0;background:var(--surface-elevated-primary);border:1px solid var(--line-neutral-secondary);padding:0 var(--space-5);border-radius:var(--radius-lg)}
+.accordion::details-content{height:0;overflow:hidden;transition:height var(--motion-base),content-visibility var(--motion-base);transition-behavior:allow-discrete}
+.accordion[open]::details-content{height:auto}
+.terms .accordion summary .checkbox{font-weight:600}
+.terms .accordion .body{max-height:7.5rem;overflow:auto}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-accordion-variant-react" data-hl="tsx">import { Accordion, AccordionGroup } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;&gt;
+      &lt;Accordion title="Outline" style={{ maxWidth: 560 }}&gt;항목마다 테두리가 있는 카드입니다.&lt;/Accordion&gt;
+      &lt;AccordionGroup variant="flat" style={{ maxWidth: 560 }}&gt;
+        &lt;Accordion variant="flat" title="Flat"&gt;구분선으로 나뉩니다.&lt;/Accordion&gt;
+        &lt;Accordion variant="flat" title="Flat"&gt;구분선으로 나뉩니다.&lt;/Accordion&gt;
+      &lt;/AccordionGroup&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h3 id="ex-header">Header</h3><p>제목은 필수이고 내용을 예측할 수 있는 명사형 · 질문형 한 줄로 씁니다. 개수 · 상태 같은 <b>보조 정보는 오른쪽</b>에 두고, 앞 아이콘은 의미를 보완할 때만 둡니다. 펼침 화살표는 오른쪽에 고정되고 헤더 전체를 누를 수 있습니다. <b>헤더 안에는 버튼 · 체크박스 같은 조작 요소를 두지 않습니다</b>. 예외는 <a href="../patterns/terms-agreement.html">Terms Agreement</a> 의 항목 체크박스 하나입니다.</p><section class="example" id="ex-accordion-header">
+<div class="example-preview panel top"><details class="accordion md outline" style="max-width:560px"><summary>탐지 예외 목록 <small>12개</small></summary><div class="body">예외로 등록된 해시 · 경로입니다.</div></details>
+<details class="accordion md outline" style="max-width:560px"><summary><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"></path><path d="M12 9h.01"></path><path d="M11 12h1v4h1"></path></svg>유의사항</summary><div class="body">배포 후 최대 5분 안에 적용됩니다.</div></details></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-accordion-header-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-accordion-header-html" data-hl="html">&lt;details class="accordion md outline" style="max-width:560px"&gt;&lt;summary&gt;탐지 예외 목록 &lt;small&gt;12개&lt;/small&gt;&lt;/summary&gt;&lt;div class="body"&gt;예외로 등록된 해시 · 경로입니다.&lt;/div&gt;&lt;/details&gt;
+&lt;details class="accordion md outline" style="max-width:560px"&gt;&lt;summary&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/&gt;&lt;path d="M12 9h.01"/&gt;&lt;path d="M11 12h1v4h1"/&gt;&lt;/svg&gt;유의사항&lt;/summary&gt;&lt;div class="body"&gt;배포 후 최대 5분 안에 적용됩니다.&lt;/div&gt;&lt;/details&gt;</code></pre><div class="code-head"><span>CSS · .accordion, .accordion-group</span><button type="button" data-copy="ex-accordion-header-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-accordion-header-css" data-hl="css">/* JS Design System v1.0 · .accordion, .accordion-group · 토큰(var(--*))은 assets/style.css :root 참고 */
+.accordion{border:1px solid var(--line-neutral-secondary);border-radius:var(--radius-lg);background:var(--surface-elevated-primary);width:100%;interpolate-size:allow-keywords;line-height:1.6}
+.accordion summary{list-style:none;display:flex;align-items:center;gap:var(--space-2);padding:var(--space-3-5) var(--space-5);font-weight:600;font-size:var(--font-size-16);line-height:1.5rem;cursor:pointer;border-radius:calc(var(--radius-lg) - 1px);transition:background var(--motion-fast);letter-spacing:0.0057em}
+.accordion[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.accordion:where(:not(.disabled)) summary:hover{background:var(--surface-neutral-secondary)}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary::after{content:"";width:1rem;height:1rem;flex:none;background:var(--foreground-neutral-secondary);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;transition:transform var(--motion-fast);margin-left:auto}
+.accordion summary:has(&gt;small)::after{margin-left:0}
+.accordion[open] summary::after{transform:rotate(180deg)}
+.accordion summary small{font-weight:500;color:var(--foreground-neutral-tertiary);margin-left:auto;font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion summary&gt;svg{flex:none;width:1.125rem;height:1.125rem}
+.accordion .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);color:var(--foreground-neutral-secondary);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.outline{border-color:var(--line-neutral-secondary)}
+.accordion.md summary{padding:var(--space-3-5) var(--space-5);font-size:var(--font-size-16);line-height:1.5rem;letter-spacing:0.0057em}
+.accordion.md .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary{padding:0.5625rem var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary&gt;svg{width:1rem;height:1rem}
+.accordion.sm .body{padding:0 var(--space-4) var(--space-3);font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion.lg summary{padding:1.0625rem var(--space-6);font-size:var(--font-size-18);line-height:1.625rem;letter-spacing:-0.002em}
+.accordion.lg summary::after,.accordion.lg summary&gt;svg{width:1.25rem;height:1.25rem}
+.accordion.lg .body{padding:0 var(--space-6) var(--space-5)}
+.accordion.disabled&gt;summary{cursor:not-allowed}
+.accordion.disabled summary,.accordion.disabled summary small,.accordion.disabled .body{color:var(--foreground-disable-primary)}
+.accordion.disabled summary::after{background:var(--foreground-disable-primary)}
+.accordion.flat{border:0;border-radius:0;border-bottom:1px solid var(--line-neutral-secondary)}
+.accordion.flat summary,.accordion.flat[open] summary{padding-left:var(--space-1);padding-right:var(--space-1);border-radius:var(--radius-md)}
+.accordion.flat .body{padding-left:var(--space-1);padding-right:var(--space-1)}
+.accordion.flat:last-child{border-bottom:0}
+.accordion-group{display:flex;flex-direction:column;gap:var(--space-2);width:100%;line-height:1.6}
+.accordion-group.flat{gap:0;background:var(--surface-elevated-primary);border:1px solid var(--line-neutral-secondary);padding:0 var(--space-5);border-radius:var(--radius-lg)}
+.accordion::details-content{height:0;overflow:hidden;transition:height var(--motion-base),content-visibility var(--motion-base);transition-behavior:allow-discrete}
+.accordion[open]::details-content{height:auto}
+.terms .accordion summary .checkbox{font-weight:600}
+.terms .accordion .body{max-height:7.5rem;overflow:auto}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-accordion-header-react" data-hl="tsx">import { Accordion, Icon } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;&gt;
+      &lt;Accordion title="탐지 예외 목록" extra="12개" style={{ maxWidth: 560 }}&gt;예외로 등록된 해시 · 경로입니다.&lt;/Accordion&gt;
+      &lt;Accordion title={&lt;&gt;&lt;Icon name="info-circle" /&gt;유의사항&lt;/&gt;} style={{ maxWidth: 560 }}&gt;배포 후 최대 5분 안에 적용됩니다.&lt;/Accordion&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h3 id="ex-group">Group</h3><p>여러 항목은 8px 간격으로 묶고, <b>여러 개를 동시에 펼칠 수 있는 것</b>이 기본입니다. 한 묶음에는 3~7개를 권장하고, 더 많으면 검색 · 필터나 별도 페이지를 씁니다.</p><section class="example" id="ex-accordion-group">
+<div class="example-preview panel top"><div class="accordion-group" style="max-width:560px">
+  <details class="accordion md outline" open=""><summary>일반</summary><div class="body">정책 이름, 설명, 적용 그룹</div></details>
+  <details class="accordion md outline"><summary>스케줄</summary><div class="body">적용 요일과 시간대</div></details>
+  <details class="accordion md outline"><summary>알림</summary><div class="body">차단 시 알림 받을 채널</div></details>
+</div></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-accordion-group-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-accordion-group-html" data-hl="html">&lt;div class="accordion-group" style="max-width:560px"&gt;
+  &lt;details class="accordion md outline" open&gt;&lt;summary&gt;일반&lt;/summary&gt;&lt;div class="body"&gt;정책 이름, 설명, 적용 그룹&lt;/div&gt;&lt;/details&gt;
+  &lt;details class="accordion md outline"&gt;&lt;summary&gt;스케줄&lt;/summary&gt;&lt;div class="body"&gt;적용 요일과 시간대&lt;/div&gt;&lt;/details&gt;
+  &lt;details class="accordion md outline"&gt;&lt;summary&gt;알림&lt;/summary&gt;&lt;div class="body"&gt;차단 시 알림 받을 채널&lt;/div&gt;&lt;/details&gt;
+&lt;/div&gt;</code></pre><div class="code-head"><span>CSS · .accordion, .accordion-group</span><button type="button" data-copy="ex-accordion-group-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-accordion-group-css" data-hl="css">/* JS Design System v1.0 · .accordion, .accordion-group · 토큰(var(--*))은 assets/style.css :root 참고 */
+.accordion{border:1px solid var(--line-neutral-secondary);border-radius:var(--radius-lg);background:var(--surface-elevated-primary);width:100%;interpolate-size:allow-keywords;line-height:1.6}
+.accordion summary{list-style:none;display:flex;align-items:center;gap:var(--space-2);padding:var(--space-3-5) var(--space-5);font-weight:600;font-size:var(--font-size-16);line-height:1.5rem;cursor:pointer;border-radius:calc(var(--radius-lg) - 1px);transition:background var(--motion-fast);letter-spacing:0.0057em}
+.accordion[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.accordion:where(:not(.disabled)) summary:hover{background:var(--surface-neutral-secondary)}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary::after{content:"";width:1rem;height:1rem;flex:none;background:var(--foreground-neutral-secondary);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;transition:transform var(--motion-fast);margin-left:auto}
+.accordion summary:has(&gt;small)::after{margin-left:0}
+.accordion[open] summary::after{transform:rotate(180deg)}
+.accordion summary small{font-weight:500;color:var(--foreground-neutral-tertiary);margin-left:auto;font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion summary&gt;svg{flex:none;width:1.125rem;height:1.125rem}
+.accordion .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);color:var(--foreground-neutral-secondary);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.outline{border-color:var(--line-neutral-secondary)}
+.accordion.md summary{padding:var(--space-3-5) var(--space-5);font-size:var(--font-size-16);line-height:1.5rem;letter-spacing:0.0057em}
+.accordion.md .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary{padding:0.5625rem var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary&gt;svg{width:1rem;height:1rem}
+.accordion.sm .body{padding:0 var(--space-4) var(--space-3);font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion.lg summary{padding:1.0625rem var(--space-6);font-size:var(--font-size-18);line-height:1.625rem;letter-spacing:-0.002em}
+.accordion.lg summary::after,.accordion.lg summary&gt;svg{width:1.25rem;height:1.25rem}
+.accordion.lg .body{padding:0 var(--space-6) var(--space-5)}
+.accordion.disabled&gt;summary{cursor:not-allowed}
+.accordion.disabled summary,.accordion.disabled summary small,.accordion.disabled .body{color:var(--foreground-disable-primary)}
+.accordion.disabled summary::after{background:var(--foreground-disable-primary)}
+.accordion.flat{border:0;border-radius:0;border-bottom:1px solid var(--line-neutral-secondary)}
+.accordion.flat summary,.accordion.flat[open] summary{padding-left:var(--space-1);padding-right:var(--space-1);border-radius:var(--radius-md)}
+.accordion.flat .body{padding-left:var(--space-1);padding-right:var(--space-1)}
+.accordion.flat:last-child{border-bottom:0}
+.accordion-group{display:flex;flex-direction:column;gap:var(--space-2);width:100%;line-height:1.6}
+.accordion-group.flat{gap:0;background:var(--surface-elevated-primary);border:1px solid var(--line-neutral-secondary);padding:0 var(--space-5);border-radius:var(--radius-lg)}
+.accordion::details-content{height:0;overflow:hidden;transition:height var(--motion-base),content-visibility var(--motion-base);transition-behavior:allow-discrete}
+.accordion[open]::details-content{height:auto}
+.terms .accordion summary .checkbox{font-weight:600}
+.terms .accordion .body{max-height:7.5rem;overflow:auto}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-accordion-group-react" data-hl="tsx">import { Accordion, AccordionGroup } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;AccordionGroup style={{ maxWidth: 560 }}&gt;
+      &lt;Accordion title="일반" defaultOpen&gt;정책 이름, 설명, 적용 그룹&lt;/Accordion&gt;
+      &lt;Accordion title="스케줄"&gt;적용 요일과 시간대&lt;/Accordion&gt;
+      &lt;Accordion title="알림"&gt;차단 시 알림 받을 채널&lt;/Accordion&gt;
+    &lt;/AccordionGroup&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h3 id="ex-single">Single open</h3><p>항목들에 같은 묶음 이름을 주면 하나를 펼칠 때 나머지가 닫힙니다. 브라우저가 지원할 때만 동작합니다. FAQ 처럼 <b>한 번에 하나만 읽는 목록</b>에만 씁니다.</p><section class="example" id="ex-accordion-single">
+<div class="example-preview panel top"><div class="accordion-group" style="max-width:560px">
+  <details class="accordion md outline" name="faq" open=""><summary>정책은 언제 적용되나요?</summary><div class="body">배포 버튼을 누른 뒤 에이전트가 다음 체크인(최대 5분)에서 받아 적용합니다.</div></details>
+  <details class="accordion md outline" name="faq"><summary>차단된 파일은 어디에 보관되나요?</summary><div class="body">격리 저장소에 30일 보관 후 자동 삭제됩니다.</div></details>
+  <details class="accordion md outline" name="faq"><summary>예외 처리는 어떻게 하나요?</summary><div class="body">정책 › 예외 목록에서 해시 또는 경로를 등록합니다.</div></details>
+</div></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-accordion-single-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-accordion-single-html" data-hl="html">&lt;div class="accordion-group" style="max-width:560px"&gt;
+  &lt;details class="accordion md outline" name="faq" open&gt;&lt;summary&gt;정책은 언제 적용되나요?&lt;/summary&gt;&lt;div class="body"&gt;배포 버튼을 누른 뒤 에이전트가 다음 체크인(최대 5분)에서 받아 적용합니다.&lt;/div&gt;&lt;/details&gt;
+  &lt;details class="accordion md outline" name="faq"&gt;&lt;summary&gt;차단된 파일은 어디에 보관되나요?&lt;/summary&gt;&lt;div class="body"&gt;격리 저장소에 30일 보관 후 자동 삭제됩니다.&lt;/div&gt;&lt;/details&gt;
+  &lt;details class="accordion md outline" name="faq"&gt;&lt;summary&gt;예외 처리는 어떻게 하나요?&lt;/summary&gt;&lt;div class="body"&gt;정책 › 예외 목록에서 해시 또는 경로를 등록합니다.&lt;/div&gt;&lt;/details&gt;
+&lt;/div&gt;</code></pre><div class="code-head"><span>CSS · .accordion, .accordion-group</span><button type="button" data-copy="ex-accordion-single-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-accordion-single-css" data-hl="css">/* JS Design System v1.0 · .accordion, .accordion-group · 토큰(var(--*))은 assets/style.css :root 참고 */
+.accordion{border:1px solid var(--line-neutral-secondary);border-radius:var(--radius-lg);background:var(--surface-elevated-primary);width:100%;interpolate-size:allow-keywords;line-height:1.6}
+.accordion summary{list-style:none;display:flex;align-items:center;gap:var(--space-2);padding:var(--space-3-5) var(--space-5);font-weight:600;font-size:var(--font-size-16);line-height:1.5rem;cursor:pointer;border-radius:calc(var(--radius-lg) - 1px);transition:background var(--motion-fast);letter-spacing:0.0057em}
+.accordion[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.accordion:where(:not(.disabled)) summary:hover{background:var(--surface-neutral-secondary)}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary::after{content:"";width:1rem;height:1rem;flex:none;background:var(--foreground-neutral-secondary);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;transition:transform var(--motion-fast);margin-left:auto}
+.accordion summary:has(&gt;small)::after{margin-left:0}
+.accordion[open] summary::after{transform:rotate(180deg)}
+.accordion summary small{font-weight:500;color:var(--foreground-neutral-tertiary);margin-left:auto;font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion summary&gt;svg{flex:none;width:1.125rem;height:1.125rem}
+.accordion .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);color:var(--foreground-neutral-secondary);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.outline{border-color:var(--line-neutral-secondary)}
+.accordion.md summary{padding:var(--space-3-5) var(--space-5);font-size:var(--font-size-16);line-height:1.5rem;letter-spacing:0.0057em}
+.accordion.md .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary{padding:0.5625rem var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary&gt;svg{width:1rem;height:1rem}
+.accordion.sm .body{padding:0 var(--space-4) var(--space-3);font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion.lg summary{padding:1.0625rem var(--space-6);font-size:var(--font-size-18);line-height:1.625rem;letter-spacing:-0.002em}
+.accordion.lg summary::after,.accordion.lg summary&gt;svg{width:1.25rem;height:1.25rem}
+.accordion.lg .body{padding:0 var(--space-6) var(--space-5)}
+.accordion.disabled&gt;summary{cursor:not-allowed}
+.accordion.disabled summary,.accordion.disabled summary small,.accordion.disabled .body{color:var(--foreground-disable-primary)}
+.accordion.disabled summary::after{background:var(--foreground-disable-primary)}
+.accordion.flat{border:0;border-radius:0;border-bottom:1px solid var(--line-neutral-secondary)}
+.accordion.flat summary,.accordion.flat[open] summary{padding-left:var(--space-1);padding-right:var(--space-1);border-radius:var(--radius-md)}
+.accordion.flat .body{padding-left:var(--space-1);padding-right:var(--space-1)}
+.accordion.flat:last-child{border-bottom:0}
+.accordion-group{display:flex;flex-direction:column;gap:var(--space-2);width:100%;line-height:1.6}
+.accordion-group.flat{gap:0;background:var(--surface-elevated-primary);border:1px solid var(--line-neutral-secondary);padding:0 var(--space-5);border-radius:var(--radius-lg)}
+.accordion::details-content{height:0;overflow:hidden;transition:height var(--motion-base),content-visibility var(--motion-base);transition-behavior:allow-discrete}
+.accordion[open]::details-content{height:auto}
+.terms .accordion summary .checkbox{font-weight:600}
+.terms .accordion .body{max-height:7.5rem;overflow:auto}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-accordion-single-react" data-hl="tsx">import { Accordion, AccordionGroup } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;AccordionGroup style={{ maxWidth: 560 }}&gt;
+      &lt;Accordion name="faq" title="정책은 언제 적용되나요?" defaultOpen&gt;배포 버튼을 누른 뒤 에이전트가 다음 체크인(최대 5분)에서 받아 적용합니다.&lt;/Accordion&gt;
+      &lt;Accordion name="faq" title="차단된 파일은 어디에 보관되나요?"&gt;격리 저장소에 30일 보관 후 자동 삭제됩니다.&lt;/Accordion&gt;
+      &lt;Accordion name="faq" title="예외 처리는 어떻게 하나요?"&gt;정책 › 예외 목록에서 해시 또는 경로를 등록합니다.&lt;/Accordion&gt;
+    &lt;/AccordionGroup&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h3 id="ex-body">Body</h3><p>본문에는 텍스트와 폼 요소를 둘 수 있습니다. <b>아코디언 안에 아코디언을 넣지 않습니다</b>. 내용이 길면 높이를 제한하고 스크롤합니다.</p><section class="example" id="ex-accordion-body">
+<div class="example-preview panel top"><details class="accordion md outline" open="" style="max-width:560px">
+  <summary>변경 이력 <small>최근 30일</small></summary>
+  <div class="body" style="max-height:120px;overflow:auto">2026. 10. 28 실시간 보호 켬<br>2026. 10. 21 USB 검사 예외 추가<br>2026. 10. 14 스케줄 변경(평일 09–18)<br>2026. 10. 07 알림 채널 추가<br>2026. 09. 30 정책 생성</div>
+</details></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-accordion-body-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-accordion-body-html" data-hl="html">&lt;details class="accordion md outline" open style="max-width:560px"&gt;
+  &lt;summary&gt;변경 이력 &lt;small&gt;최근 30일&lt;/small&gt;&lt;/summary&gt;
+  &lt;div class="body" style="max-height:120px;overflow:auto"&gt;2026. 10. 28 실시간 보호 켬&lt;br&gt;2026. 10. 21 USB 검사 예외 추가&lt;br&gt;2026. 10. 14 스케줄 변경(평일 09–18)&lt;br&gt;2026. 10. 07 알림 채널 추가&lt;br&gt;2026. 09. 30 정책 생성&lt;/div&gt;
+&lt;/details&gt;</code></pre><div class="code-head"><span>CSS · .accordion, .accordion-group</span><button type="button" data-copy="ex-accordion-body-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-accordion-body-css" data-hl="css">/* JS Design System v1.0 · .accordion, .accordion-group · 토큰(var(--*))은 assets/style.css :root 참고 */
+.accordion{border:1px solid var(--line-neutral-secondary);border-radius:var(--radius-lg);background:var(--surface-elevated-primary);width:100%;interpolate-size:allow-keywords;line-height:1.6}
+.accordion summary{list-style:none;display:flex;align-items:center;gap:var(--space-2);padding:var(--space-3-5) var(--space-5);font-weight:600;font-size:var(--font-size-16);line-height:1.5rem;cursor:pointer;border-radius:calc(var(--radius-lg) - 1px);transition:background var(--motion-fast);letter-spacing:0.0057em}
+.accordion[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.accordion:where(:not(.disabled)) summary:hover{background:var(--surface-neutral-secondary)}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary::after{content:"";width:1rem;height:1rem;flex:none;background:var(--foreground-neutral-secondary);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;transition:transform var(--motion-fast);margin-left:auto}
+.accordion summary:has(&gt;small)::after{margin-left:0}
+.accordion[open] summary::after{transform:rotate(180deg)}
+.accordion summary small{font-weight:500;color:var(--foreground-neutral-tertiary);margin-left:auto;font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion summary&gt;svg{flex:none;width:1.125rem;height:1.125rem}
+.accordion .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);color:var(--foreground-neutral-secondary);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.outline{border-color:var(--line-neutral-secondary)}
+.accordion.md summary{padding:var(--space-3-5) var(--space-5);font-size:var(--font-size-16);line-height:1.5rem;letter-spacing:0.0057em}
+.accordion.md .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary{padding:0.5625rem var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary&gt;svg{width:1rem;height:1rem}
+.accordion.sm .body{padding:0 var(--space-4) var(--space-3);font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion.lg summary{padding:1.0625rem var(--space-6);font-size:var(--font-size-18);line-height:1.625rem;letter-spacing:-0.002em}
+.accordion.lg summary::after,.accordion.lg summary&gt;svg{width:1.25rem;height:1.25rem}
+.accordion.lg .body{padding:0 var(--space-6) var(--space-5)}
+.accordion.disabled&gt;summary{cursor:not-allowed}
+.accordion.disabled summary,.accordion.disabled summary small,.accordion.disabled .body{color:var(--foreground-disable-primary)}
+.accordion.disabled summary::after{background:var(--foreground-disable-primary)}
+.accordion.flat{border:0;border-radius:0;border-bottom:1px solid var(--line-neutral-secondary)}
+.accordion.flat summary,.accordion.flat[open] summary{padding-left:var(--space-1);padding-right:var(--space-1);border-radius:var(--radius-md)}
+.accordion.flat .body{padding-left:var(--space-1);padding-right:var(--space-1)}
+.accordion.flat:last-child{border-bottom:0}
+.accordion-group{display:flex;flex-direction:column;gap:var(--space-2);width:100%;line-height:1.6}
+.accordion-group.flat{gap:0;background:var(--surface-elevated-primary);border:1px solid var(--line-neutral-secondary);padding:0 var(--space-5);border-radius:var(--radius-lg)}
+.accordion::details-content{height:0;overflow:hidden;transition:height var(--motion-base),content-visibility var(--motion-base);transition-behavior:allow-discrete}
+.accordion[open]::details-content{height:auto}
+.terms .accordion summary .checkbox{font-weight:600}
+.terms .accordion .body{max-height:7.5rem;overflow:auto}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-accordion-body-react" data-hl="tsx">import { Accordion } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;Accordion title="변경 이력" extra="최근 30일" defaultOpen style={{ maxWidth: 560 }} bodyStyle={{ maxHeight: 120, overflow: "auto" }}&gt;
+      2026. 10. 28 실시간 보호 켬&lt;br /&gt;2026. 10. 21 USB 검사 예외 추가&lt;br /&gt;2026. 10. 14 스케줄 변경(평일 09–18)&lt;br /&gt;2026. 10. 07 알림 채널 추가&lt;br /&gt;2026. 09. 30 정책 생성
+    &lt;/Accordion&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h2 id="size">Size</h2><p>헤더 높이는 Small 40px · Medium 52px · Large 60px 로 고정하고, 너비는 컨테이너를 채웁니다. 패널 · 사이드 영역에는 Small, 일반 화면에는 Medium, 넓은 안내 화면에는 Large 를 씁니다.</p><section class="example" id="ex-accordion-size">
+<div class="example-preview panel top"><details class="accordion sm outline" style="max-width:560px"><summary>Small</summary><div class="body">헤더 40 · 제목 14</div></details>
+<details class="accordion md outline" style="max-width:560px"><summary>Medium</summary><div class="body">헤더 52 · 제목 16</div></details>
+<details class="accordion lg outline" style="max-width:560px"><summary>Large</summary><div class="body">헤더 60 · 제목 18</div></details></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-accordion-size-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-accordion-size-html" data-hl="html">&lt;details class="accordion sm outline" style="max-width:560px"&gt;&lt;summary&gt;Small&lt;/summary&gt;&lt;div class="body"&gt;헤더 40 · 제목 14&lt;/div&gt;&lt;/details&gt;
+&lt;details class="accordion md outline" style="max-width:560px"&gt;&lt;summary&gt;Medium&lt;/summary&gt;&lt;div class="body"&gt;헤더 52 · 제목 16&lt;/div&gt;&lt;/details&gt;
+&lt;details class="accordion lg outline" style="max-width:560px"&gt;&lt;summary&gt;Large&lt;/summary&gt;&lt;div class="body"&gt;헤더 60 · 제목 18&lt;/div&gt;&lt;/details&gt;</code></pre><div class="code-head"><span>CSS · .accordion, .accordion-group</span><button type="button" data-copy="ex-accordion-size-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-accordion-size-css" data-hl="css">/* JS Design System v1.0 · .accordion, .accordion-group · 토큰(var(--*))은 assets/style.css :root 참고 */
+.accordion{border:1px solid var(--line-neutral-secondary);border-radius:var(--radius-lg);background:var(--surface-elevated-primary);width:100%;interpolate-size:allow-keywords;line-height:1.6}
+.accordion summary{list-style:none;display:flex;align-items:center;gap:var(--space-2);padding:var(--space-3-5) var(--space-5);font-weight:600;font-size:var(--font-size-16);line-height:1.5rem;cursor:pointer;border-radius:calc(var(--radius-lg) - 1px);transition:background var(--motion-fast);letter-spacing:0.0057em}
+.accordion[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.accordion:where(:not(.disabled)) summary:hover{background:var(--surface-neutral-secondary)}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary::after{content:"";width:1rem;height:1rem;flex:none;background:var(--foreground-neutral-secondary);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;transition:transform var(--motion-fast);margin-left:auto}
+.accordion summary:has(&gt;small)::after{margin-left:0}
+.accordion[open] summary::after{transform:rotate(180deg)}
+.accordion summary small{font-weight:500;color:var(--foreground-neutral-tertiary);margin-left:auto;font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion summary&gt;svg{flex:none;width:1.125rem;height:1.125rem}
+.accordion .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);color:var(--foreground-neutral-secondary);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.outline{border-color:var(--line-neutral-secondary)}
+.accordion.md summary{padding:var(--space-3-5) var(--space-5);font-size:var(--font-size-16);line-height:1.5rem;letter-spacing:0.0057em}
+.accordion.md .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary{padding:0.5625rem var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary&gt;svg{width:1rem;height:1rem}
+.accordion.sm .body{padding:0 var(--space-4) var(--space-3);font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion.lg summary{padding:1.0625rem var(--space-6);font-size:var(--font-size-18);line-height:1.625rem;letter-spacing:-0.002em}
+.accordion.lg summary::after,.accordion.lg summary&gt;svg{width:1.25rem;height:1.25rem}
+.accordion.lg .body{padding:0 var(--space-6) var(--space-5)}
+.accordion.disabled&gt;summary{cursor:not-allowed}
+.accordion.disabled summary,.accordion.disabled summary small,.accordion.disabled .body{color:var(--foreground-disable-primary)}
+.accordion.disabled summary::after{background:var(--foreground-disable-primary)}
+.accordion.flat{border:0;border-radius:0;border-bottom:1px solid var(--line-neutral-secondary)}
+.accordion.flat summary,.accordion.flat[open] summary{padding-left:var(--space-1);padding-right:var(--space-1);border-radius:var(--radius-md)}
+.accordion.flat .body{padding-left:var(--space-1);padding-right:var(--space-1)}
+.accordion.flat:last-child{border-bottom:0}
+.accordion-group{display:flex;flex-direction:column;gap:var(--space-2);width:100%;line-height:1.6}
+.accordion-group.flat{gap:0;background:var(--surface-elevated-primary);border:1px solid var(--line-neutral-secondary);padding:0 var(--space-5);border-radius:var(--radius-lg)}
+.accordion::details-content{height:0;overflow:hidden;transition:height var(--motion-base),content-visibility var(--motion-base);transition-behavior:allow-discrete}
+.accordion[open]::details-content{height:auto}
+.terms .accordion summary .checkbox{font-weight:600}
+.terms .accordion .body{max-height:7.5rem;overflow:auto}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-accordion-size-react" data-hl="tsx">import { Accordion } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;&gt;
+      &lt;Accordion size="sm" title="Small" style={{ maxWidth: 560 }}&gt;헤더 40 · 제목 14&lt;/Accordion&gt;
+      &lt;Accordion size="md" title="Medium" style={{ maxWidth: 560 }}&gt;헤더 52 · 제목 16&lt;/Accordion&gt;
+      &lt;Accordion size="lg" title="Large" style={{ maxWidth: 560 }}&gt;헤더 60 · 제목 18&lt;/Accordion&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h2 id="state">State</h2><p>상태는 <b>Collapsed · Expanded · Hover · Disabled</b> 네 가지입니다. Hover 는 헤더 면을 옅게 칠해 누를 수 있는 영역임을 알립니다. Disabled 는 권한처럼 열 수 없는 이유가 있을 때만 쓰고, 그 이유를 보조 정보로 함께 보입니다.</p><section class="example" id="ex-accordion-state">
+<div class="example-preview panel top"><details class="accordion md outline" style="max-width:560px"><summary>Collapsed</summary><div class="body">펼친 내용</div></details>
+<details class="accordion md outline" open="" style="max-width:560px"><summary>Expanded</summary><div class="body">펼친 내용입니다.</div></details>
+<details class="accordion md outline" style="max-width:560px"><summary data-state="hover">Hover</summary><div class="body">펼친 내용</div></details>
+<details class="accordion md outline disabled" style="max-width:560px"><summary tabindex="-1" aria-disabled="true">Disabled <small>권한 필요</small></summary><div class="body">관리자 권한이 있어야 열람할 수 있습니다.</div></details></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-accordion-state-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-accordion-state-html" data-hl="html">&lt;details class="accordion md outline" style="max-width:560px"&gt;&lt;summary&gt;Collapsed&lt;/summary&gt;&lt;div class="body"&gt;펼친 내용&lt;/div&gt;&lt;/details&gt;
+&lt;details class="accordion md outline" open style="max-width:560px"&gt;&lt;summary&gt;Expanded&lt;/summary&gt;&lt;div class="body"&gt;펼친 내용입니다.&lt;/div&gt;&lt;/details&gt;
+&lt;details class="accordion md outline" style="max-width:560px"&gt;&lt;summary data-state="hover"&gt;Hover&lt;/summary&gt;&lt;div class="body"&gt;펼친 내용&lt;/div&gt;&lt;/details&gt;
+&lt;details class="accordion md outline disabled" style="max-width:560px"&gt;&lt;summary tabindex="-1" aria-disabled="true"&gt;Disabled &lt;small&gt;권한 필요&lt;/small&gt;&lt;/summary&gt;&lt;div class="body"&gt;관리자 권한이 있어야 열람할 수 있습니다.&lt;/div&gt;&lt;/details&gt;</code></pre><div class="code-head"><span>CSS · .accordion, .accordion-group</span><button type="button" data-copy="ex-accordion-state-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-accordion-state-css" data-hl="css">/* JS Design System v1.0 · .accordion, .accordion-group · 토큰(var(--*))은 assets/style.css :root 참고 */
+.accordion{border:1px solid var(--line-neutral-secondary);border-radius:var(--radius-lg);background:var(--surface-elevated-primary);width:100%;interpolate-size:allow-keywords;line-height:1.6}
+.accordion summary{list-style:none;display:flex;align-items:center;gap:var(--space-2);padding:var(--space-3-5) var(--space-5);font-weight:600;font-size:var(--font-size-16);line-height:1.5rem;cursor:pointer;border-radius:calc(var(--radius-lg) - 1px);transition:background var(--motion-fast);letter-spacing:0.0057em}
+.accordion[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.accordion:where(:not(.disabled)) summary:hover{background:var(--surface-neutral-secondary)}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary::after{content:"";width:1rem;height:1rem;flex:none;background:var(--foreground-neutral-secondary);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat;transition:transform var(--motion-fast);margin-left:auto}
+.accordion summary:has(&gt;small)::after{margin-left:0}
+.accordion[open] summary::after{transform:rotate(180deg)}
+.accordion summary small{font-weight:500;color:var(--foreground-neutral-tertiary);margin-left:auto;font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion summary&gt;svg{flex:none;width:1.125rem;height:1.125rem}
+.accordion .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);color:var(--foreground-neutral-secondary);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.outline{border-color:var(--line-neutral-secondary)}
+.accordion.md summary{padding:var(--space-3-5) var(--space-5);font-size:var(--font-size-16);line-height:1.5rem;letter-spacing:0.0057em}
+.accordion.md .body{padding:0 var(--space-5) var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary{padding:0.5625rem var(--space-4);font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.accordion.sm summary&gt;svg{width:1rem;height:1rem}
+.accordion.sm .body{padding:0 var(--space-4) var(--space-3);font-size:var(--font-size-12);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.accordion.lg summary{padding:1.0625rem var(--space-6);font-size:var(--font-size-18);line-height:1.625rem;letter-spacing:-0.002em}
+.accordion.lg summary::after,.accordion.lg summary&gt;svg{width:1.25rem;height:1.25rem}
+.accordion.lg .body{padding:0 var(--space-6) var(--space-5)}
+.accordion.disabled&gt;summary{cursor:not-allowed}
+.accordion.disabled summary,.accordion.disabled summary small,.accordion.disabled .body{color:var(--foreground-disable-primary)}
+.accordion.disabled summary::after{background:var(--foreground-disable-primary)}
+.accordion.flat{border:0;border-radius:0;border-bottom:1px solid var(--line-neutral-secondary)}
+.accordion.flat summary,.accordion.flat[open] summary{padding-left:var(--space-1);padding-right:var(--space-1);border-radius:var(--radius-md)}
+.accordion.flat .body{padding-left:var(--space-1);padding-right:var(--space-1)}
+.accordion.flat:last-child{border-bottom:0}
+.accordion-group{display:flex;flex-direction:column;gap:var(--space-2);width:100%;line-height:1.6}
+.accordion-group.flat{gap:0;background:var(--surface-elevated-primary);border:1px solid var(--line-neutral-secondary);padding:0 var(--space-5);border-radius:var(--radius-lg)}
+.accordion::details-content{height:0;overflow:hidden;transition:height var(--motion-base),content-visibility var(--motion-base);transition-behavior:allow-discrete}
+.accordion[open]::details-content{height:auto}
+.terms .accordion summary .checkbox{font-weight:600}
+.terms .accordion .body{max-height:7.5rem;overflow:auto}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-accordion-state-react" data-hl="tsx">import { Accordion } from "@jiran/ds-react";
+
+/* Hover 는 마우스를 올리면 CSS 가 그린다 — 사이트 예제의 고정 Hover(data-state)는 문서 전용이라 여기에는 없다 */
+export default function Example() {
+  return (
+    &lt;&gt;
+      &lt;Accordion title="Collapsed" style={{ maxWidth: 560 }}&gt;펼친 내용&lt;/Accordion&gt;
+      &lt;Accordion title="Expanded" defaultOpen style={{ maxWidth: 560 }}&gt;펼친 내용입니다.&lt;/Accordion&gt;
+      &lt;Accordion title="Hover" style={{ maxWidth: 560 }}&gt;펼친 내용&lt;/Accordion&gt;
+      &lt;Accordion title="Disabled" extra="권한 필요" disabled style={{ maxWidth: 560 }}&gt;관리자 권한이 있어야 열람할 수 있습니다.&lt;/Accordion&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h2 id="spec">Spec</h2><div class="tablewrap"><table class=""><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Size</td><td>헤더 sm 40 · md 52 · lg 60 · 본문 padding sm 0 16 12 · md 0 20 16 · lg 0 24 20 (Flat 은 좌우 4)</td></tr><tr><td>Container</td><td>radius/lg 8 · Outline 은 line/neutral/secondary 1px · Hover 는 헤더 면 surface/neutral/secondary</td></tr><tr><td>Label</td><td>제목 14 · 16 · 18 SemiBold · 보조 정보 12 tertiary · 본문 Label 1/Reading 14 secondary(sm 12)</td></tr><tr><td>Motion</td><td>본문 높이는 --motion-base 로 보간(::details-content 미지원 브라우저는 즉시 열림) · 셰브론은 --motion-fast 로 회전 · Hover 면은 --motion-fast</td></tr></tbody></table></div>
+<h2 id="props">Props</h2><p>HTML 에서는 클래스와 속성으로, React 에서는 같은 이름의 prop 으로 변형과 상태를 정합니다.</p><div class="tablewrap"><table class="props"><thead><tr><th>Prop / Class</th><th>Type · Values</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><div class="prop-tags"><span class="tag ok sm">variant</span><span class="tag ok sm">.outline</span><span class="tag ok sm">.flat</span></div></td><td>outline | flat</td><td><div class="prop-tags"><span class="tag sm">outline</span></div></td><td>형태. Outline 은 항목마다 테두리가 있는 카드(페이지 바탕 위), Flat 은 구분선형(카드 · 패널 안 — <code>.accordion-group.flat</code> 과 함께)</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">size</span></div></td><td>sm | md | lg</td><td><div class="prop-tags"><span class="tag sm">md</span></div></td><td>헤더 높이 40 · 52 · 60 고정, 제목 14 · 16 · 18</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">title</span><span class="tag ok sm">summary</span></div></td><td>ReactNode</td><td>—</td><td>제목(필수). 명사형 · 질문형 한 줄 권장. 앞 아이콘은 <code>summary &gt; svg</code></td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">extra</span><span class="tag ok sm">summary small</span></div></td><td>ReactNode</td><td>—</td><td>오른쪽 보조 정보(개수 · 상태 · 비활성 이유)</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">open</span><span class="tag ok sm">defaultOpen</span></div></td><td>boolean</td><td><div class="prop-tags"><span class="tag sm">false</span></div></td><td>펼침 상태. 기본은 닫힘 — 반드시 봐야 하는 첫 항목만 펼쳐 둡니다. React 는 <code>open</code>(제어) 또는 <code>defaultOpen</code> + <code>onOpenChange</code></td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">name</span></div></td><td>string</td><td>—</td><td>같은 name 은 하나만 펼침(브라우저 지원 시). FAQ 처럼 한 번에 하나만 읽는 목록에만</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">disabled</span><span class="tag ok sm">.disabled</span></div></td><td>boolean</td><td><div class="prop-tags"><span class="tag sm">false</span></div></td><td>열 수 없음. 이유를 보조 정보로 함께 보입니다. HTML 은 summary 에 <code>tabindex="-1"</code> 과 <code>aria-disabled="true"</code> 를 함께(React 가 둘 다 넣습니다)</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">bodyStyle</span><span class="tag ok sm">.body</span></div></td><td>CSSProperties</td><td>—</td><td>본문. 길면 <code>max-height</code> + <code>overflow</code> 로 높이를 제한합니다. 아코디언 중첩 금지</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">AccordionGroup</span><span class="tag ok sm">.accordion-group</span></div></td><td>container</td><td>—</td><td>묶음. Outline 은 간격 8, <code>variant="flat"</code>(<code>.flat</code>)은 간격 0 · 카드 바탕 · 테두리 · 좌우 20. 3~7개 권장</td></tr></tbody></table></div>
+<h2 id="usage">Usage</h2><p><b>React</b> 제품은 디자인 시스템 패키지를 설치하고 스타일 파일을 한 번 불러오면 위 React 탭 코드를 그대로 쓸 수 있습니다. 설치 방법은 <a href="../resources/react.html">React Package</a> 에 있습니다. <b>HTML</b> 제품은 공통 스타일 파일을 연결하고, 일부만 필요하면 아래 컴포넌트 CSS 를 복사합니다. 동작이 필요하면 동작 스크립트를 함께 넣습니다. 이 페이지의 미리보기도 그 스크립트로 움직입니다. 색은 모두 <a href="../resources/design-token.html">토큰</a>을 따르므로 제품 색 하나를 고르면 나머지가 따라옵니다.</p>
+<h3>React <small style="font-weight:400;color:var(--foreground-neutral-tertiary);font-size:12px">@jiran/ds-react</small></h3><div class="code-block"><button type="button" class="copy-btn" data-copy="react-accordion" data-label="복사">복사</button><pre><code id="react-accordion">npm i @jiran/ds-react
+
+<span class="tk-cmt">// main.tsx — 앱 진입점에서 한 번</span>
+<span class="tk-kw">import</span> <span class="tk-str">"@jiran/ds-react/style.css"</span>;
+
+<span class="tk-cmt">// 컴포넌트</span>
+<span class="tk-kw">import</span> { Accordion, AccordionGroup } <span class="tk-kw">from</span> <span class="tk-str">"@jiran/ds-react"</span>;</code></pre></div>
+<h3>HTML</h3><div class="code-block"><button type="button" class="copy-btn" data-copy="usage-accordion" data-label="복사">복사</button><pre><code id="usage-accordion"><span class="tk-cmt">&lt;!-- 1) 토큰 + 전체 컴포넌트 스타일 한 번에 연결(제품용 — 문서 레이아웃 제외). 앱 루트에 class="ds-root" --&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">link</span> <span class="tk-attr">rel</span><span class="tk-punc">=</span><span class="tk-str">"stylesheet"</span> <span class="tk-attr">href</span><span class="tk-punc">=</span><span class="tk-str">"assets/ds.css"</span><span class="tk-punc">&gt;</span>
+<span class="tk-cmt">&lt;!-- 동작(드롭다운·탭·달력·표 정렬/선택·토스트 등) — 순수 JS 한 파일. React 제품은 불필요 --&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">script</span> <span class="tk-attr">src</span><span class="tk-punc">=</span><span class="tk-str">"assets/ds.js"</span> <span class="tk-attr">defer</span><span class="tk-punc">&gt;</span><span class="tk-punc">&lt;/</span><span class="tk-tag">script</span><span class="tk-punc">&gt;</span>
+
+<span class="tk-cmt">&lt;!-- 2) 또는 아래 "Component CSS" 만 프로젝트 CSS 에 붙이고,
+        :root 토큰은 Foundations › Design Token 에서 복사 --&gt;</span></code></pre></div>
+<h3>복사본의 전제</h3><p>아래 "Component CSS" 만 붙일 때는 이 규칙들과 Pretendard(<code>assets/fonts</code>) · <code>:root</code> 토큰을 전제로 그려집니다 — <code>assets/style.css</code> 의 값 그대로입니다. 앱에 같은 규칙이 있으면 넣지 않아도 됩니다.</p><div class="code-block"><button type="button" class="copy-btn" data-copy="base-accordion" data-label="복사">복사</button><pre><code id="base-accordion"><span class="tk-tag">*</span><span class="tk-punc">{</span><span class="tk-attr">box-sizing</span><span class="tk-punc">:</span><span class="tk-str">border-box</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+body</span><span class="tk-punc">{</span><span class="tk-attr">margin</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--background-neutral-primary)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-primary)</span><span class="tk-punc">;</span><span class="tk-attr">font-family</span><span class="tk-punc">:</span><span class="tk-str">var(--font-sans)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-16)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.6</span><span class="tk-punc">;</span><span class="tk-attr">-webkit-font-smoothing</span><span class="tk-punc">:</span><span class="tk-str">antialiased</span><span class="tk-punc">;</span><span class="tk-attr">word-break</span><span class="tk-punc">:</span><span class="tk-str">keep-all</span><span class="tk-punc">;</span><span class="tk-attr">overflow-wrap</span><span class="tk-punc">:</span><span class="tk-str">break-word</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+code,kbd</span><span class="tk-punc">{</span><span class="tk-attr">font-family</span><span class="tk-punc">:</span><span class="tk-str">var(--font-sans)</span><span class="tk-punc">;</span><span class="tk-attr">font-variant-numeric</span><span class="tk-punc">:</span><span class="tk-str">tabular-nums</span><span class="tk-punc"></span><span class="tk-punc">}</span></code></pre></div>
+<h3>Component CSS <small style="font-weight:400;color:var(--foreground-neutral-tertiary);font-size:12px">.accordion, .accordion-group</small></h3><div class="code-block"><button type="button" class="copy-btn" data-copy="css-accordion" data-label="CSS 복사">CSS 복사</button><pre><code id="css-accordion"><span class="tk-cmt">/* JS Design System v1.0 · .accordion, .accordion-group · 토큰(var(--*))은 assets/style.css :root 참고 */</span><span class="tk-tag">
+.accordion</span><span class="tk-punc">{</span><span class="tk-attr">border</span><span class="tk-punc">:</span><span class="tk-str">1px solid var(--line-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-lg)</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-elevated-primary)</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc">;</span><span class="tk-attr">interpolate-size</span><span class="tk-punc">:</span><span class="tk-str">allow-keywords</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.6</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion summary</span><span class="tk-punc">{</span><span class="tk-attr">list-style</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc">;</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">flex</span><span class="tk-punc">;</span><span class="tk-attr">align-items</span><span class="tk-punc">:</span><span class="tk-str">center</span><span class="tk-punc">;</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">var(--space-2)</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">var(--space-3-5) var(--space-5)</span><span class="tk-punc">;</span><span class="tk-attr">font-weight</span><span class="tk-punc">:</span><span class="tk-str">600</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-16)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.5rem</span><span class="tk-punc">;</span><span class="tk-attr">cursor</span><span class="tk-punc">:</span><span class="tk-str">pointer</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">calc(var(--radius-lg) - 1px)</span><span class="tk-punc">;</span><span class="tk-attr">transition</span><span class="tk-punc">:</span><span class="tk-str">background var(--motion-fast)</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0057em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion[open] summary</span><span class="tk-punc">{</span><span class="tk-attr">border-bottom-left-radius</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">border-bottom-right-radius</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion:where(:not(.disabled)) summary:hover</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-neutral-secondary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion summary::-webkit-details-marker</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion summary::after</span><span class="tk-punc">{</span><span class="tk-attr">content</span><span class="tk-punc">:</span><span class="tk-str">""</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">1rem</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">1rem</span><span class="tk-punc">;</span><span class="tk-attr">flex</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">-webkit-mask</span><span class="tk-punc">:</span><span class="tk-str">url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat</span><span class="tk-punc">;</span><span class="tk-attr">mask</span><span class="tk-punc">:</span><span class="tk-str">url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 %3E%3Cpath d=%22M6 9l6 6l6 -6%22 /%3E%3C/svg%3E") center/contain no-repeat</span><span class="tk-punc">;</span><span class="tk-attr">transition</span><span class="tk-punc">:</span><span class="tk-str">transform var(--motion-fast)</span><span class="tk-punc">;</span><span class="tk-attr">margin-left</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion summary:has(&gt;small)::after</span><span class="tk-punc">{</span><span class="tk-attr">margin-left</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion[open] summary::after</span><span class="tk-punc">{</span><span class="tk-attr">transform</span><span class="tk-punc">:</span><span class="tk-str">rotate(180deg)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion summary small</span><span class="tk-punc">{</span><span class="tk-attr">font-weight</span><span class="tk-punc">:</span><span class="tk-str">500</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-tertiary)</span><span class="tk-punc">;</span><span class="tk-attr">margin-left</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-12)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">max(1rem,16px)</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0252em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion summary&gt;svg</span><span class="tk-punc">{</span><span class="tk-attr">flex</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">1.125rem</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">1.125rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion .body</span><span class="tk-punc">{</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">0 var(--space-5) var(--space-4)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-14)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.375rem</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0145em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.outline</span><span class="tk-punc">{</span><span class="tk-attr">border-color</span><span class="tk-punc">:</span><span class="tk-str">var(--line-neutral-secondary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.md summary</span><span class="tk-punc">{</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">var(--space-3-5) var(--space-5)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-16)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.5rem</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0057em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.md .body</span><span class="tk-punc">{</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">0 var(--space-5) var(--space-4)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-14)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.375rem</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0145em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.sm summary</span><span class="tk-punc">{</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">0.5625rem var(--space-4)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-14)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.375rem</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0145em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.sm summary&gt;svg</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">1rem</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">1rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.sm .body</span><span class="tk-punc">{</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">0 var(--space-4) var(--space-3)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-12)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">max(1rem,16px)</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0252em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.lg summary</span><span class="tk-punc">{</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">1.0625rem var(--space-6)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-18)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.625rem</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">-0.002em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.lg summary::after,.accordion.lg summary&gt;svg</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">1.25rem</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">1.25rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.lg .body</span><span class="tk-punc">{</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">0 var(--space-6) var(--space-5)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.disabled&gt;summary</span><span class="tk-punc">{</span><span class="tk-attr">cursor</span><span class="tk-punc">:</span><span class="tk-str">not-allowed</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.disabled summary,.accordion.disabled summary small,.accordion.disabled .body</span><span class="tk-punc">{</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-disable-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.disabled summary::after</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-disable-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.flat</span><span class="tk-punc">{</span><span class="tk-attr">border</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">border-bottom</span><span class="tk-punc">:</span><span class="tk-str">1px solid var(--line-neutral-secondary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.flat summary,.accordion.flat[open] summary</span><span class="tk-punc">{</span><span class="tk-attr">padding-left</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1)</span><span class="tk-punc">;</span><span class="tk-attr">padding-right</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1)</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-md)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.flat .body</span><span class="tk-punc">{</span><span class="tk-attr">padding-left</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1)</span><span class="tk-punc">;</span><span class="tk-attr">padding-right</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion.flat:last-child</span><span class="tk-punc">{</span><span class="tk-attr">border-bottom</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion-group</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">flex</span><span class="tk-punc">;</span><span class="tk-attr">flex-direction</span><span class="tk-punc">:</span><span class="tk-str">column</span><span class="tk-punc">;</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">var(--space-2)</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.6</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion-group.flat</span><span class="tk-punc">{</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-elevated-primary)</span><span class="tk-punc">;</span><span class="tk-attr">border</span><span class="tk-punc">:</span><span class="tk-str">1px solid var(--line-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">0 var(--space-5)</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-lg)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion::details-content</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">overflow</span><span class="tk-punc">:</span><span class="tk-str">hidden</span><span class="tk-punc">;</span><span class="tk-attr">transition</span><span class="tk-punc">:</span><span class="tk-str">height var(--motion-base),content-visibility var(--motion-base)</span><span class="tk-punc">;</span><span class="tk-attr">transition-behavior</span><span class="tk-punc">:</span><span class="tk-str">allow-discrete</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.accordion[open]::details-content</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.terms .accordion summary .checkbox</span><span class="tk-punc">{</span><span class="tk-attr">font-weight</span><span class="tk-punc">:</span><span class="tk-str">600</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.terms .accordion .body</span><span class="tk-punc">{</span><span class="tk-attr">max-height</span><span class="tk-punc">:</span><span class="tk-str">7.5rem</span><span class="tk-punc">;</span><span class="tk-attr">overflow</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc"></span><span class="tk-punc">}</span></code></pre></div>
+    </article></div>
+  </main>
+  <aside class="toc" id="toc" aria-label="이 페이지 목차" hidden></aside>
+</div>
+</body>
+</html>

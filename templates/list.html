@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>리스트 · 지란지교시큐리티 Design System</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/font-jp.css">
+<script>try{var t=localStorage.getItem("jsds-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/ds.js" defer></script>
+<script src="../assets/vendor/dayjs.min.js" defer></script>
+<script src="../assets/vendor/dayjs.utc.js" defer></script>
+<script src="../assets/vendor/dayjs.timezone.js" defer></script>
+</head>
+<body data-section="templates" data-page="list" data-root="../">
+<a class="skip-link" href="#content">본문 바로가기</a>
+<header class="header">
+  <a class="brand" href="../index.html" aria-label="JS Design System 홈"><span class="logo" aria-hidden="true">JSDS<i></i></span></a>
+  <span class="ver">v1.0</span>
+  <nav class="topnav" aria-label="섹션"><a href="../home/getting-started.html" class="">Home</a><a href="../foundations/overview.html" class="">Foundations</a><a href="../components/overview.html" class="">Components</a><a href="../patterns/overview.html" class="">Patterns</a><a href="../templates/overview.html" class="active">Templates</a><a href="../resources/ui-dictionary.html" class="">Resources</a></nav>
+  <div class="header-right">
+    <div class="hmenu">
+      <button class="hbtn" id="accentBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="제품 색 선택" title="제품 색"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg><span class="dot"></span></button>
+      <div class="pop accent-pop" id="accentPop" role="menu" aria-label="제품 색" hidden></div>
+    </div>
+    <div class="hmenu">
+      <button class="hbtn" id="searchBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="검색 (/)" title="검색 (/)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg></button>
+      <div class="pop search-pop" id="searchPop" hidden>
+        <label class="search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg><input id="q" type="search" placeholder="컴포넌트 · 패턴 검색" aria-label="사이트 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list"></label>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="검색 결과" hidden></div>
+        <div class="sr-only" id="searchStatus" role="status"></div>
+      </div>
+    </div>
+    <div class="hmenu">
+      <button class="hbtn" id="themeBtn" type="button" aria-label="테마 전환" title="테마 전환"><span class="i-sun"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656"/><path d="M6.343 17.657l-1.414 1.414"/><path d="M6.343 6.343l-1.414 -1.414"/><path d="M17.657 6.343l1.414 -1.414"/><path d="M17.657 17.657l1.414 1.414"/><path d="M4 12h-2"/><path d="M12 4v-2"/><path d="M20 12h2"/><path d="M12 20v2"/></svg></span><span class="i-moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/></svg></span></button>
+    </div>
+    <div class="hmenu hmenu-nav">
+      <button class="hbtn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="메뉴" title="메뉴"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l16 0"/><path d="M4 12l16 0"/><path d="M4 18l16 0"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer-dim" id="menuDim" hidden></div>
+<div class="drawer" id="menuPop" role="dialog" aria-label="메뉴" hidden></div>
+<div class="shell">
+  <aside class="sidebar"><nav class="nav" aria-label="서브메뉴"><a href="../templates/overview.html">Overview</a><a href="../templates/login.html">로그인</a><a href="../templates/dashboard.html">대시보드</a><a href="../templates/analytics.html">분석</a><a href="../templates/list.html" class="active">리스트</a><a href="../templates/policy.html">정책 설정</a><a href="../templates/wizard.html">위저드</a><a href="../templates/tabs-list.html">탭이 있는 리스트</a><a href="../templates/org.html">조직도</a><a href="../templates/settings.html">설정</a></nav><div class="sidebar-foot">v1.0 · 지란지교시큐리티 기획실 디자인팀</div></aside>
+  <main class="main">
+    <div class="page"><article id="content">
+<h1>리스트</h1><p class="lead">한 종류의 기록을 찾고 골라서 처리하는 화면입니다. 보안 이벤트 목록을 예로, 검색과 필터 줄, 선택 표와 액션 바, 페이지 이동을 둡니다.</p><dl class="kv"><dt>언제 쓰는가</dt><dd>많은 행을 조건으로 좁히고, 여러 행을 골라 한꺼번에 처리할 때 씁니다.</dd><dt>비슷한 템플릿</dt><dd>같은 목록을 상태별로 나눠 보면 탭이 있는 리스트입니다.</dd></dl>
+<h2 id="preview">Preview</h2><p>실제 화면을 줄여 보여 줍니다. 안의 버튼과 메뉴도 동작합니다. 코드 보기를 누르면 화면 전체의 HTML 과 React, 앱 틀 배치 CSS 를 볼 수 있습니다. React 는 상단 바와 사이드 내비까지 패키지 컴포넌트로 쓴 한 파일입니다. 컴포넌트 모양은 사이트 스타일시트가 맡습니다.</p>
+<div class="tpl-frame-head"><a href="screen/list.html" class="link standalone" target="_blank" rel="noopener noreferrer">새 창에서 열기<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"></path><path d="M11 13l9 -9"></path><path d="M15 4h5v5"></path></svg><span class="sr-only"> (새 창)</span></a></div>
+<section class="example tpl-code" id="tpl-list"><div class="tpl-frame"><iframe src="screen/list.html" title="리스트 화면 미리보기" width="1440" height="900" loading="lazy" tabindex="-1"></iframe></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button><button type="button" data-tab="css" role="tab" aria-selected="false">CSS</button></div><div class="example-actions"><button type="button" data-copy="tpl-list-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML · templates/screen/list.html</span></div><pre><code id="tpl-list-html" data-hl="html">&lt;!doctype html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+&lt;title&gt;보안 이벤트 · Templates · 지란지교시큐리티 Design System&lt;/title&gt;
+&lt;script&gt;try{var t=localStorage.getItem("jsds-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}&lt;/script&gt;
+&lt;link rel="stylesheet" href="../../assets/style.css"&gt;
+&lt;link rel="stylesheet" href="../../assets/font-jp.css"&gt;
+&lt;link rel="stylesheet" href="../../assets/templates.css"&gt;
+&lt;script src="../../assets/app.js" defer&gt;&lt;/script&gt;
+&lt;script src="../../assets/ds.js" defer&gt;&lt;/script&gt;
+&lt;script src="../../assets/vendor/dayjs.min.js" defer&gt;&lt;/script&gt;
+&lt;script src="../../assets/vendor/dayjs.utc.js" defer&gt;&lt;/script&gt;
+&lt;script src="../../assets/vendor/dayjs.timezone.js" defer&gt;&lt;/script&gt;
+&lt;script src="../../assets/templates.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body class="tpl" data-tpl="list" data-root="../../"&gt;
+&lt;div class="tpl-app"&gt;
+  &lt;a class="skip-link" href="#main"&gt;본문 바로가기&lt;/a&gt;
+  &lt;header class="topbar tpl-top"&gt;
+    &lt;div class="topbar-start"&gt;&lt;a href="dashboard.html" class="logo"&gt;&lt;i&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"&gt;&lt;path d="M11.998 2l.118 .007l.059 .008l.061 .013l.111 .034a.993 .993 0 0 1 .217 .112l.104 .082l.255 .218a11 11 0 0 0 7.189 2.537l.342 -.01a1 1 0 0 1 1.005 .717a13 13 0 0 1 -9.208 16.25a1 1 0 0 1 -.502 0a13 13 0 0 1 -9.209 -16.25a1 1 0 0 1 1.005 -.717a11 11 0 0 0 7.531 -2.527l.263 -.225l.096 -.075a.993 .993 0 0 1 .217 -.112l.112 -.034a.97 .97 0 0 1 .119 -.021l.115 -.007zm3.71 7.293a1 1 0 0 0 -1.415 0l-3.293 3.292l-1.293 -1.292l-.094 -.083a1 1 0 0 0 -1.32 1.497l2 2l.094 .083a1 1 0 0 0 1.32 -.083l4 -4l.083 -.094a1 1 0 0 0 -.083 -1.32z"/&gt;&lt;/svg&gt;&lt;/i&gt;Security Console&lt;/a&gt;&lt;span class="tooltip-wrap"&gt;&lt;button type="button" class="btn md assistive icon-only" data-sidenav-toggle aria-controls="tpl-nav" aria-expanded="true" aria-label="메뉴 접기"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/&gt;&lt;path d="M9 4l0 16"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;span class="tooltip bottom" role="tooltip"&gt;메뉴 접기&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="searchbar" role="search" data-hotkey&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/&gt;&lt;path d="M21 21l-6 -6"/&gt;&lt;/svg&gt;&lt;input type="search" placeholder="이벤트, 대상, IP 검색" aria-label="전역 검색"&gt;&lt;kbd class="kbd"&gt;/&lt;/kbd&gt;&lt;/div&gt;
+    &lt;div class="right"&gt;
+      &lt;div class="btn-group"&gt;&lt;div class="notify"&gt;
+            &lt;span class="with-count"&gt;&lt;span class="tooltip-wrap"&gt;&lt;button type="button" class="btn md assistive icon-only" aria-label="알림 4건" aria-haspopup="dialog" aria-expanded="false" aria-controls="tpl-nc"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/&gt;&lt;path d="M9 17v1a3 3 0 0 0 6 0v-1"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;span class="tooltip bottom" role="tooltip"&gt;알림 4건&lt;/span&gt;&lt;/span&gt;&lt;span class="count dot" aria-hidden="true"&gt;&lt;/span&gt;&lt;/span&gt;
+            &lt;section class="notify-panel" id="tpl-nc" role="dialog" aria-labelledby="tpl-nc-t" hidden tabindex="-1"&gt;
+              &lt;div class="notify-head"&gt;&lt;h2 class="notify-title" id="tpl-nc-t"&gt;알림&lt;/h2&gt;&lt;button type="button" class="btn sm text assistive notify-read-all"&gt;모두 읽음&lt;/button&gt;&lt;/div&gt;
+              &lt;div class="tabs sm" role="tablist" aria-label="알림 보기"&gt;&lt;button type="button" class="tab on" role="tab" aria-selected="true" data-filter="all"&gt;전체&lt;/button&gt;&lt;button type="button" class="tab" role="tab" aria-selected="false" tabindex="-1" data-filter="unread"&gt;안 읽음 &lt;span class="count"&gt;4&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+              &lt;div class="tab-panel notify-body" role="tabpanel" data-static&gt;&lt;section class="notify-group" aria-label="오늘"&gt;&lt;h3 class="notify-day"&gt;오늘&lt;/h3&gt;&lt;ul class="notify-list"&gt;&lt;li class="notify-item unread" data-id="n1"&gt;&lt;a class="notify-link" href="#ev-2041"&gt;&lt;span class="notify-dot" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="notify-main"&gt;&lt;span class="notify-text"&gt;&lt;span class="tag sm critical"&gt;Critical&lt;/span&gt;랜섬웨어 의심 행위를 차단했습니다&lt;/span&gt;&lt;span class="notify-sub"&gt;PC-2041 · 김보안&lt;/span&gt;&lt;/span&gt;&lt;time class="notify-time" datetime="2026-11-14T09:40"&gt;10분 전&lt;/time&gt;&lt;span class="sr-only"&gt;, 안 읽음&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li class="notify-item unread" data-id="n2"&gt;&lt;a class="notify-link" href="#ev-2040"&gt;&lt;span class="notify-dot" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="notify-main"&gt;&lt;span class="notify-text"&gt;&lt;span class="tag sm high"&gt;High&lt;/span&gt;승인되지 않은 원격 접속을 막았습니다&lt;/span&gt;&lt;span class="notify-sub"&gt;SRV-DB-01 · 198.51.100.7&lt;/span&gt;&lt;/span&gt;&lt;time class="notify-time" datetime="2026-11-14T09:18"&gt;32분 전&lt;/time&gt;&lt;span class="sr-only"&gt;, 안 읽음&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li class="notify-item unread" data-id="n3"&gt;&lt;a class="notify-link" href="#policy-12"&gt;&lt;span class="notify-dot" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="notify-main"&gt;&lt;span class="notify-text"&gt;보안 정책 '외부 저장장치 차단'이 배포되었습니다&lt;/span&gt;&lt;span class="notify-sub"&gt;영업팀 외 3개 그룹&lt;/span&gt;&lt;/span&gt;&lt;time class="notify-time" datetime="2026-11-14T08:50"&gt;1시간 전&lt;/time&gt;&lt;span class="sr-only"&gt;, 안 읽음&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/section&gt;&lt;section class="notify-group" aria-label="어제"&gt;&lt;h3 class="notify-day"&gt;어제&lt;/h3&gt;&lt;ul class="notify-list"&gt;&lt;li class="notify-item" data-id="n4"&gt;&lt;a class="notify-link" href="#agents-offline"&gt;&lt;span class="notify-dot" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="notify-main"&gt;&lt;span class="notify-text"&gt;&lt;span class="tag sm medium"&gt;Medium&lt;/span&gt;에이전트 12대가 24시간 동안 응답하지 않습니다&lt;/span&gt;&lt;span class="notify-sub"&gt;부산 지사&lt;/span&gt;&lt;/span&gt;&lt;time class="notify-time" datetime="2026-11-13T18:20"&gt;어제 18:20&lt;/time&gt;&lt;span class="sr-only"&gt;&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;&lt;li class="notify-item unread" data-id="n5"&gt;&lt;button type="button" class="notify-link"&gt;&lt;span class="notify-dot" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="notify-main"&gt;&lt;span class="notify-text"&gt;라이선스가 30일 뒤 만료됩니다&lt;/span&gt;&lt;/span&gt;&lt;time class="notify-time" datetime="2026-11-13T09:00"&gt;어제 09:00&lt;/time&gt;&lt;span class="sr-only"&gt;, 안 읽음&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/section&gt;&lt;p class="notify-empty" hidden&gt;알림이 없습니다.&lt;/p&gt;&lt;div class="notify-more"&gt;&lt;button type="button" class="btn sm outline assistive"&gt;이전 알림 보기&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;/section&gt;
+          &lt;/div&gt;
+      &lt;span class="tooltip-wrap"&gt;&lt;button type="button" class="btn md assistive icon-only" aria-label="설정"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065"/&gt;&lt;path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;span class="tooltip bottom" role="tooltip"&gt;설정&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="tooltip-wrap"&gt;&lt;button type="button" class="btn md assistive icon-only" data-theme-toggle aria-pressed="false" aria-label="다크 모드"&gt;&lt;span class="i-light"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656"/&gt;&lt;path d="M6.343 17.657l-1.414 1.414"/&gt;&lt;path d="M6.343 6.343l-1.414 -1.414"/&gt;&lt;path d="M17.657 6.343l1.414 -1.414"/&gt;&lt;path d="M17.657 17.657l1.414 1.414"/&gt;&lt;path d="M4 12h-2"/&gt;&lt;path d="M12 4v-2"/&gt;&lt;path d="M20 12h2"/&gt;&lt;path d="M12 20v2"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span class="i-dark"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;&lt;span class="tooltip bottom" role="tooltip"&gt;다크 모드&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;span class="divider vertical" role="separator" aria-orientation="vertical"&gt;&lt;/span&gt;
+      &lt;div class="dropdown"&gt;&lt;button type="button" class="topbar-user" aria-label="사용자 메뉴" aria-haspopup="menu" aria-expanded="false"&gt;&lt;span class="avatar"&gt;김&lt;/span&gt;&lt;/button&gt;&lt;ul class="menu" role="menu"&gt;&lt;li role="none"&gt;&lt;a class="menu-item" role="menuitem" href="settings.html"&gt;내 정보&lt;/a&gt;&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;비밀번호 변경&lt;/li&gt;&lt;li class="menu-sep" role="separator"&gt;&lt;/li&gt;&lt;li role="none"&gt;&lt;a class="menu-item" role="menuitem" href="login.html"&gt;로그아웃&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+  &lt;div class="tpl-body"&gt;
+    &lt;nav class="sidenav tpl-nav" id="tpl-nav" aria-label="주 메뉴"&gt;
+      &lt;span class="tooltip-wrap"&gt;&lt;a href="dashboard.html" aria-label="대시보드"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/&gt;&lt;path d="M4 9h8"/&gt;&lt;path d="M12 15h8"/&gt;&lt;path d="M12 4v16"/&gt;&lt;/svg&gt;&lt;span&gt;대시보드&lt;/span&gt;&lt;/a&gt;&lt;span class="tooltip right" role="tooltip"&gt;대시보드&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="tooltip-wrap"&gt;&lt;a href="analytics.html" aria-label="탐지 분석"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6"/&gt;&lt;path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10"/&gt;&lt;path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14"/&gt;&lt;path d="M4 20h14"/&gt;&lt;/svg&gt;&lt;span&gt;탐지 분석&lt;/span&gt;&lt;/a&gt;&lt;span class="tooltip right" role="tooltip"&gt;탐지 분석&lt;/span&gt;&lt;/span&gt;
+      &lt;div class="group"&gt;탐지&lt;/div&gt;
+      &lt;span class="tooltip-wrap"&gt;&lt;a href="list.html" class="on" aria-current="page" aria-label="보안 이벤트"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M12 9v4"/&gt;&lt;path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/&gt;&lt;path d="M12 16h.01"/&gt;&lt;/svg&gt;&lt;span&gt;보안 이벤트&lt;/span&gt;&lt;span class="count"&gt;12&lt;/span&gt;&lt;/a&gt;&lt;span class="tooltip right" role="tooltip"&gt;보안 이벤트&lt;/span&gt;&lt;/span&gt;
+      &lt;div class="group"&gt;정책&lt;/div&gt;
+      &lt;span class="tooltip-wrap"&gt;&lt;a href="policy.html" aria-label="정책"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/&gt;&lt;/svg&gt;&lt;span&gt;정책&lt;/span&gt;&lt;/a&gt;&lt;span class="tooltip right" role="tooltip"&gt;정책&lt;/span&gt;&lt;/span&gt;&lt;a href="policy.html" class="sub"&gt;정책 설정&lt;/a&gt;&lt;a href="wizard.html" class="sub"&gt;정책 배포&lt;/a&gt;
+      &lt;div class="group"&gt;자산&lt;/div&gt;
+      &lt;span class="tooltip-wrap"&gt;&lt;a href="tabs-list.html" aria-label="에이전트"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10"/&gt;&lt;path d="M7 20h10"/&gt;&lt;path d="M9 16v4"/&gt;&lt;path d="M15 16v4"/&gt;&lt;/svg&gt;&lt;span&gt;에이전트&lt;/span&gt;&lt;/a&gt;&lt;span class="tooltip right" role="tooltip"&gt;에이전트&lt;/span&gt;&lt;/span&gt;
+      &lt;div class="group"&gt;조직&lt;/div&gt;
+      &lt;span class="tooltip-wrap"&gt;&lt;a href="org.html" aria-label="조직도"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"/&gt;&lt;path d="M15 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"/&gt;&lt;path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"/&gt;&lt;path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1"/&gt;&lt;path d="M12 9l0 3"/&gt;&lt;/svg&gt;&lt;span&gt;조직도&lt;/span&gt;&lt;/a&gt;&lt;span class="tooltip right" role="tooltip"&gt;조직도&lt;/span&gt;&lt;/span&gt;
+      &lt;div class="group"&gt;관리&lt;/div&gt;
+      &lt;span class="tooltip-wrap"&gt;&lt;a href="settings.html" aria-label="설정"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065"/&gt;&lt;path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/&gt;&lt;/svg&gt;&lt;span&gt;설정&lt;/span&gt;&lt;/a&gt;&lt;span class="tooltip right" role="tooltip"&gt;설정&lt;/span&gt;&lt;/span&gt;
+      &lt;div class="foot"&gt;v2.4.1 · 라이선스 정상&lt;/div&gt;
+    &lt;/nav&gt;
+    &lt;main id="main" class="tpl-main" tabindex="-1"&gt;
+      &lt;div class="tpl-content"&gt;
+        &lt;div class="stack"&gt;
+        &lt;div class="page-head"&gt;
+          &lt;nav aria-label="현재 위치"&gt;&lt;ol class="breadcrumb"&gt;&lt;li&gt;&lt;a href="#" class="icon" aria-label="홈"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M5 12l-2 0l9 -9l9 9l-2 0"/&gt;&lt;path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/&gt;&lt;path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="#"&gt;탐지&lt;/a&gt;&lt;/li&gt;&lt;li aria-current="page"&gt;&lt;span&gt;보안 이벤트&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;&lt;/nav&gt;
+          &lt;div&gt;&lt;h1 class="title"&gt;보안 이벤트&lt;/h1&gt;&lt;p class="sub"&gt;최근 7일 · 마지막 갱신 09:41&lt;/p&gt;&lt;/div&gt;&lt;div class="actions"&gt;&lt;button type="button" class="btn md outline assistive"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/&gt;&lt;path d="M7 11l5 5l5 -5"/&gt;&lt;path d="M12 4l0 12"/&gt;&lt;/svg&gt;CSV 내보내기&lt;/button&gt;&lt;/div&gt;
+        &lt;/div&gt;
+          &lt;div class="toolbar"&gt;
+            &lt;div class="searchbar" role="search"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/&gt;&lt;path d="M21 21l-6 -6"/&gt;&lt;/svg&gt;&lt;input type="search" id="ev-q" placeholder="이벤트, 단말, IP 검색" aria-label="이벤트 검색"&gt;&lt;/div&gt;
+            &lt;div class="combobox" data-multiple&gt;&lt;div class="control"&gt;&lt;div class="control-track"&gt;&lt;span class="chip sm" data-value="Critical"&gt;&lt;span class="lbl"&gt;Critical&lt;/span&gt;&lt;button type="button" class="x" aria-label="Critical 제거"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M18 6l-12 12"/&gt;&lt;path d="M6 6l12 12"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/span&gt;&lt;span class="chip sm" data-value="High"&gt;&lt;span class="lbl"&gt;High&lt;/span&gt;&lt;button type="button" class="x" aria-label="High 제거"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M18 6l-12 12"/&gt;&lt;path d="M6 6l12 12"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/span&gt;&lt;input type="text" id="ev-sev" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ev-sev-list" autocomplete="off" placeholder="심각도" aria-label="심각도"&gt;&lt;/div&gt;&lt;/div&gt;&lt;ul class="menu" role="listbox" id="ev-sev-list" aria-label="심각도" aria-multiselectable="true"&gt;&lt;li class="menu-item on" role="option" data-value="Critical" aria-selected="true"&gt;&lt;span class="menu-mark check" aria-hidden="true"&gt;&lt;/span&gt;Critical&lt;/li&gt;&lt;li class="menu-item on" role="option" data-value="High" aria-selected="true"&gt;&lt;span class="menu-mark check" aria-hidden="true"&gt;&lt;/span&gt;High&lt;/li&gt;&lt;li class="menu-item" role="option" data-value="Medium" aria-selected="false"&gt;&lt;span class="menu-mark check" aria-hidden="true"&gt;&lt;/span&gt;Medium&lt;/li&gt;&lt;li class="menu-item" role="option" data-value="Low" aria-selected="false"&gt;&lt;span class="menu-mark check" aria-hidden="true"&gt;&lt;/span&gt;Low&lt;/li&gt;&lt;li class="menu-item" role="option" data-value="Info" aria-selected="false"&gt;&lt;span class="menu-mark check" aria-hidden="true"&gt;&lt;/span&gt;Info&lt;/li&gt;&lt;/ul&gt;&lt;span class="sr-only" role="status"&gt;&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="datepicker field" data-range data-max="today" data-presets="7 30" data-default-preset="7"&gt;&lt;div class="affix"&gt;&lt;input id="ev-range" value="2026. 11. 12 ~ 2026. 11. 18" placeholder="YYYY. MM. DD ~ YYYY. MM. DD" inputmode="numeric" autocomplete="off" aria-label="조회 기간"&gt;&lt;button type="button" class="cal-btn" aria-label="달력 열기" aria-haspopup="dialog" aria-expanded="false"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12"/&gt;&lt;path d="M16 3v4"/&gt;&lt;path d="M8 3v4"/&gt;&lt;path d="M4 11h16"/&gt;&lt;path d="M11 15h1"/&gt;&lt;path d="M12 15v3"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class="toolbar sub"&gt;
+            &lt;span&gt;결과 &lt;b&gt;128&lt;/b&gt;건&lt;/span&gt;
+            &lt;div class="chip-group"&gt;&lt;span class="chip sm"&gt;&lt;span class="lbl"&gt;상태: 차단&lt;/span&gt;&lt;button type="button" class="x" aria-label="상태: 차단 제거"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M18 6l-12 12"/&gt;&lt;path d="M6 6l12 12"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/span&gt;&lt;/div&gt;
+            &lt;button type="button" class="btn sm text assistive"&gt;필터 초기화&lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div class="tbl-wrap"&gt;
+            &lt;div class="action-bar"&gt;&lt;b&gt;2개 선택&lt;/b&gt;&lt;span class="spacer"&gt;&lt;/span&gt;&lt;div class="btn-group"&gt;&lt;button type="button" class="btn sm outline assistive"&gt;처리 완료&lt;/button&gt;&lt;button type="button" class="btn sm outline assistive"&gt;담당자 지정&lt;/button&gt;&lt;button type="button" class="btn sm outline assistive"&gt;예외로 등록&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+            &lt;table class="tbl hover nowrap"&gt;
+              &lt;thead&gt;&lt;tr&gt;&lt;th class="check"&gt;&lt;label class="checkbox"&gt;&lt;input type="checkbox" class="mixed" aria-label="전체 선택"&gt;&lt;/label&gt;&lt;/th&gt;&lt;th class="sortable sorted desc" aria-sort="descending"&gt;&lt;button type="button" class="sort"&gt;시간&lt;/button&gt;&lt;/th&gt;&lt;th&gt;심각도&lt;/th&gt;&lt;th&gt;이벤트&lt;/th&gt;&lt;th&gt;대상&lt;/th&gt;&lt;th&gt;탐지 정책&lt;/th&gt;&lt;th&gt;상태&lt;/th&gt;&lt;th class="actions"&gt;&lt;span class="sr-only"&gt;동작&lt;/span&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+              &lt;tbody&gt;
+                &lt;tr class="on"&gt;&lt;td class="check"&gt;&lt;label class="checkbox"&gt;&lt;input type="checkbox" checked aria-label="09:41:12 랜섬웨어 행위 탐지 선택"&gt;&lt;/label&gt;&lt;/td&gt;&lt;td&gt;2026. 11. 18 09:41:12&lt;/td&gt;&lt;td&gt;&lt;span class="tag critical"&gt;Critical&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;a href="#" class="link"&gt;랜섬웨어 행위 탐지&lt;/a&gt;&lt;/td&gt;&lt;td&gt;PC-2041 · 김민준&lt;/td&gt;&lt;td&gt;랜섬웨어 행위 차단&lt;/td&gt;&lt;td&gt;&lt;span class="indicator danger"&gt;차단&lt;/span&gt;&lt;/td&gt;&lt;td class="actions"&gt;&lt;div class="dropdown"&gt;&lt;button type="button" class="btn sm assistive icon-only" aria-label="09:41:12 랜섬웨어 행위 탐지 더 보기" aria-haspopup="menu" aria-expanded="false"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;ul class="menu" role="menu"&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 3v4a1 1 0 0 0 1 1h4"/&gt;&lt;path d="M12 21h-5a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v4.5"/&gt;&lt;path d="M14 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/&gt;&lt;path d="M18.5 19.5l2.5 2.5"/&gt;&lt;/svg&gt;상세 보기&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/&gt;&lt;path d="M6 21v-2a4 4 0 0 1 4 -4h4"/&gt;&lt;path d="M15 19l2 2l4 -4"/&gt;&lt;/svg&gt;담당자 지정&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/&gt;&lt;path d="M5.7 5.7l12.6 12.6"/&gt;&lt;/svg&gt;예외로 등록&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td class="check"&gt;&lt;label class="checkbox"&gt;&lt;input type="checkbox" aria-label="09:36:47 알려진 악성코드 차단 선택"&gt;&lt;/label&gt;&lt;/td&gt;&lt;td&gt;2026. 11. 18 09:36:47&lt;/td&gt;&lt;td&gt;&lt;span class="tag high"&gt;High&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;a href="#" class="link"&gt;알려진 악성코드 차단&lt;/a&gt;&lt;/td&gt;&lt;td&gt;PC-1187 · 이서연&lt;/td&gt;&lt;td&gt;알려진 악성코드 차단&lt;/td&gt;&lt;td&gt;&lt;span class="indicator danger"&gt;차단&lt;/span&gt;&lt;/td&gt;&lt;td class="actions"&gt;&lt;div class="dropdown"&gt;&lt;button type="button" class="btn sm assistive icon-only" aria-label="09:36:47 알려진 악성코드 차단 더 보기" aria-haspopup="menu" aria-expanded="false"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;ul class="menu" role="menu"&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 3v4a1 1 0 0 0 1 1h4"/&gt;&lt;path d="M12 21h-5a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v4.5"/&gt;&lt;path d="M14 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/&gt;&lt;path d="M18.5 19.5l2.5 2.5"/&gt;&lt;/svg&gt;상세 보기&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/&gt;&lt;path d="M6 21v-2a4 4 0 0 1 4 -4h4"/&gt;&lt;path d="M15 19l2 2l4 -4"/&gt;&lt;/svg&gt;담당자 지정&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/&gt;&lt;path d="M5.7 5.7l12.6 12.6"/&gt;&lt;/svg&gt;예외로 등록&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr class="on"&gt;&lt;td class="check"&gt;&lt;label class="checkbox"&gt;&lt;input type="checkbox" checked aria-label="09:12:03 의심 스크립트 실행 선택"&gt;&lt;/label&gt;&lt;/td&gt;&lt;td&gt;2026. 11. 18 09:12:03&lt;/td&gt;&lt;td&gt;&lt;span class="tag high"&gt;High&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;a href="#" class="link"&gt;의심 스크립트 실행&lt;/a&gt;&lt;/td&gt;&lt;td&gt;PC-2041 · 김민준&lt;/td&gt;&lt;td&gt;스크립트 실행 제한&lt;/td&gt;&lt;td&gt;&lt;span class="indicator warn"&gt;검토 필요&lt;/span&gt;&lt;/td&gt;&lt;td class="actions"&gt;&lt;div class="dropdown"&gt;&lt;button type="button" class="btn sm assistive icon-only" aria-label="09:12:03 의심 스크립트 실행 더 보기" aria-haspopup="menu" aria-expanded="false"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;ul class="menu" role="menu"&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 3v4a1 1 0 0 0 1 1h4"/&gt;&lt;path d="M12 21h-5a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v4.5"/&gt;&lt;path d="M14 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/&gt;&lt;path d="M18.5 19.5l2.5 2.5"/&gt;&lt;/svg&gt;상세 보기&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/&gt;&lt;path d="M6 21v-2a4 4 0 0 1 4 -4h4"/&gt;&lt;path d="M15 19l2 2l4 -4"/&gt;&lt;/svg&gt;담당자 지정&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/&gt;&lt;path d="M5.7 5.7l12.6 12.6"/&gt;&lt;/svg&gt;예외로 등록&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td class="check"&gt;&lt;label class="checkbox"&gt;&lt;input type="checkbox" aria-label="08:58:21 승인되지 않은 USB 연결 선택"&gt;&lt;/label&gt;&lt;/td&gt;&lt;td&gt;2026. 11. 18 08:58:21&lt;/td&gt;&lt;td&gt;&lt;span class="tag medium"&gt;Medium&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;a href="#" class="link"&gt;승인되지 않은 USB 연결&lt;/a&gt;&lt;/td&gt;&lt;td&gt;PC-0932 · 박지훈&lt;/td&gt;&lt;td&gt;외부 USB 차단&lt;/td&gt;&lt;td&gt;&lt;span class="indicator danger"&gt;차단&lt;/span&gt;&lt;/td&gt;&lt;td class="actions"&gt;&lt;div class="dropdown"&gt;&lt;button type="button" class="btn sm assistive icon-only" aria-label="08:58:21 승인되지 않은 USB 연결 더 보기" aria-haspopup="menu" aria-expanded="false"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;ul class="menu" role="menu"&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 3v4a1 1 0 0 0 1 1h4"/&gt;&lt;path d="M12 21h-5a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v4.5"/&gt;&lt;path d="M14 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/&gt;&lt;path d="M18.5 19.5l2.5 2.5"/&gt;&lt;/svg&gt;상세 보기&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/&gt;&lt;path d="M6 21v-2a4 4 0 0 1 4 -4h4"/&gt;&lt;path d="M15 19l2 2l4 -4"/&gt;&lt;/svg&gt;담당자 지정&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/&gt;&lt;path d="M5.7 5.7l12.6 12.6"/&gt;&lt;/svg&gt;예외로 등록&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td class="check"&gt;&lt;label class="checkbox"&gt;&lt;input type="checkbox" aria-label="08:40:09 권한 상승 시도 선택"&gt;&lt;/label&gt;&lt;/td&gt;&lt;td&gt;2026. 11. 18 08:40:09&lt;/td&gt;&lt;td&gt;&lt;span class="tag critical"&gt;Critical&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;a href="#" class="link"&gt;권한 상승 시도&lt;/a&gt;&lt;/td&gt;&lt;td&gt;SRV-DB-01&lt;/td&gt;&lt;td&gt;랜섬웨어 행위 차단&lt;/td&gt;&lt;td&gt;&lt;span class="indicator warn"&gt;검토 필요&lt;/span&gt;&lt;/td&gt;&lt;td class="actions"&gt;&lt;div class="dropdown"&gt;&lt;button type="button" class="btn sm assistive icon-only" aria-label="08:40:09 권한 상승 시도 더 보기" aria-haspopup="menu" aria-expanded="false"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;ul class="menu" role="menu"&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 3v4a1 1 0 0 0 1 1h4"/&gt;&lt;path d="M12 21h-5a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v4.5"/&gt;&lt;path d="M14 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/&gt;&lt;path d="M18.5 19.5l2.5 2.5"/&gt;&lt;/svg&gt;상세 보기&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/&gt;&lt;path d="M6 21v-2a4 4 0 0 1 4 -4h4"/&gt;&lt;path d="M15 19l2 2l4 -4"/&gt;&lt;/svg&gt;담당자 지정&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/&gt;&lt;path d="M5.7 5.7l12.6 12.6"/&gt;&lt;/svg&gt;예외로 등록&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td class="check"&gt;&lt;label class="checkbox"&gt;&lt;input type="checkbox" aria-label="08:21:55 허용 목록 밖 원격 접속 선택"&gt;&lt;/label&gt;&lt;/td&gt;&lt;td&gt;2026. 11. 18 08:21:55&lt;/td&gt;&lt;td&gt;&lt;span class="tag low"&gt;Low&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;a href="#" class="link"&gt;허용 목록 밖 원격 접속&lt;/a&gt;&lt;/td&gt;&lt;td&gt;SRV-WEB-02&lt;/td&gt;&lt;td&gt;원격 접속 허용 목록&lt;/td&gt;&lt;td&gt;&lt;span class="indicator ok"&gt;허용&lt;/span&gt;&lt;/td&gt;&lt;td class="actions"&gt;&lt;div class="dropdown"&gt;&lt;button type="button" class="btn sm assistive icon-only" aria-label="08:21:55 허용 목록 밖 원격 접속 더 보기" aria-haspopup="menu" aria-expanded="false"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;ul class="menu" role="menu"&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 3v4a1 1 0 0 0 1 1h4"/&gt;&lt;path d="M12 21h-5a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v4.5"/&gt;&lt;path d="M14 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/&gt;&lt;path d="M18.5 19.5l2.5 2.5"/&gt;&lt;/svg&gt;상세 보기&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/&gt;&lt;path d="M6 21v-2a4 4 0 0 1 4 -4h4"/&gt;&lt;path d="M15 19l2 2l4 -4"/&gt;&lt;/svg&gt;담당자 지정&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/&gt;&lt;path d="M5.7 5.7l12.6 12.6"/&gt;&lt;/svg&gt;예외로 등록&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td class="check"&gt;&lt;label class="checkbox"&gt;&lt;input type="checkbox" aria-label="08:03:40 대량 파일 암호화 시도 선택"&gt;&lt;/label&gt;&lt;/td&gt;&lt;td&gt;2026. 11. 18 08:03:40&lt;/td&gt;&lt;td&gt;&lt;span class="tag medium"&gt;Medium&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;a href="#" class="link"&gt;대량 파일 암호화 시도&lt;/a&gt;&lt;/td&gt;&lt;td&gt;PC-1544 · 최유진&lt;/td&gt;&lt;td&gt;랜섬웨어 행위 차단&lt;/td&gt;&lt;td&gt;&lt;span class="indicator danger"&gt;차단&lt;/span&gt;&lt;/td&gt;&lt;td class="actions"&gt;&lt;div class="dropdown"&gt;&lt;button type="button" class="btn sm assistive icon-only" aria-label="08:03:40 대량 파일 암호화 시도 더 보기" aria-haspopup="menu" aria-expanded="false"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;ul class="menu" role="menu"&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 3v4a1 1 0 0 0 1 1h4"/&gt;&lt;path d="M12 21h-5a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v4.5"/&gt;&lt;path d="M14 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/&gt;&lt;path d="M18.5 19.5l2.5 2.5"/&gt;&lt;/svg&gt;상세 보기&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/&gt;&lt;path d="M6 21v-2a4 4 0 0 1 4 -4h4"/&gt;&lt;path d="M15 19l2 2l4 -4"/&gt;&lt;/svg&gt;담당자 지정&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/&gt;&lt;path d="M5.7 5.7l12.6 12.6"/&gt;&lt;/svg&gt;예외로 등록&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td class="check"&gt;&lt;label class="checkbox"&gt;&lt;input type="checkbox" aria-label="07:47:18 정책 동기화 지연 선택"&gt;&lt;/label&gt;&lt;/td&gt;&lt;td&gt;2026. 11. 18 07:47:18&lt;/td&gt;&lt;td&gt;&lt;span class="tag info"&gt;Info&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;a href="#" class="link"&gt;정책 동기화 지연&lt;/a&gt;&lt;/td&gt;&lt;td&gt;PC-0711 · 정다은&lt;/td&gt;&lt;td&gt;정책 동기화&lt;/td&gt;&lt;td&gt;&lt;span class="indicator info"&gt;알림&lt;/span&gt;&lt;/td&gt;&lt;td class="actions"&gt;&lt;div class="dropdown"&gt;&lt;button type="button" class="btn sm assistive icon-only" aria-label="07:47:18 정책 동기화 지연 더 보기" aria-haspopup="menu" aria-expanded="false"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;ul class="menu" role="menu"&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M14 3v4a1 1 0 0 0 1 1h4"/&gt;&lt;path d="M12 21h-5a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v4.5"/&gt;&lt;path d="M14 17.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0"/&gt;&lt;path d="M18.5 19.5l2.5 2.5"/&gt;&lt;/svg&gt;상세 보기&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/&gt;&lt;path d="M6 21v-2a4 4 0 0 1 4 -4h4"/&gt;&lt;path d="M15 19l2 2l4 -4"/&gt;&lt;/svg&gt;담당자 지정&lt;/li&gt;&lt;li class="menu-item" role="menuitem"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/&gt;&lt;path d="M5.7 5.7l12.6 12.6"/&gt;&lt;/svg&gt;예외로 등록&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;
+              &lt;/tbody&gt;
+            &lt;/table&gt;
+          &lt;/div&gt;
+          &lt;div class="pagination-bar"&gt;&lt;span&gt;총 &lt;b&gt;128&lt;/b&gt;건 · 1–20&lt;/span&gt;&lt;nav class="pagination compact" aria-label="페이지"&gt;&lt;button type="button" aria-label="이전" disabled&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M15 6l-6 6l6 6"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button type="button" class="on" aria-current="page"&gt;1&lt;/button&gt;&lt;button type="button"&gt;2&lt;/button&gt;&lt;button type="button"&gt;3&lt;/button&gt;&lt;button type="button" aria-label="다음"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M9 6l6 6l-6 6"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/nav&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react — 화면 전체</span></div><pre><code id="tpl-list-react" data-hl="tsx">import { useState } from "react";
+import { ActionBar, Avatar, Breadcrumb, BreadcrumbHome, BreadcrumbItem, Button, ButtonGroup, Chip, ChipGroup, Combobox, DataTable, DateRangePicker, Divider, Dropdown, DropdownTrigger, Icon, Indicator, Link, Menu, MenuItem, MenuSep, NotificationCenter, PageHead, Pagination, PaginationBar, SearchBar, SideNav, SideNavGroup, SideNavItem, Stack, Tag, Toolbar, Tooltip, TopBar, TopBarLogo, TopBarNavToggle, TopBarRight, TopBarStart, TopBarThemeToggle, useSideNavCollapse, type DataTableColumn, type NotificationItem } from "@jiran/ds-react";
+
+/* 리스트 템플릿 — 앱 틀(상단 바 · 사이드 내비 · 본문 스크롤) 안에 보안 이벤트 목록(templates.build.js list)을 담는다.
+   검색 툴바(patterns/search/toolbar) · 결과 줄 · 선택 Action Bar(components/data-table/select-all) · 행 메뉴 · Pagination Bar.
+   &lt;body className="tpl"&gt; · 배치는 assets/templates.css. 화면 하나에 h1 하나 — Page Header 가 h1 */
+const NOTIFY: NotificationItem[] = [
+  { id: "n1", group: "오늘", severity: "critical", title: "랜섬웨어 의심 행위를 차단했습니다", sub: "PC-2041 · 김보안", time: "10분 전", datetime: "2026-11-14T09:40", href: "#ev-2041", unread: true },
+  { id: "n2", group: "오늘", severity: "high", title: "승인되지 않은 원격 접속을 막았습니다", sub: "SRV-DB-01 · 198.51.100.7", time: "32분 전", datetime: "2026-11-14T09:18", href: "#ev-2040", unread: true },
+  { id: "n3", group: "오늘", title: "보안 정책 '외부 저장장치 차단'이 배포되었습니다", sub: "영업팀 외 3개 그룹", time: "1시간 전", datetime: "2026-11-14T08:50", href: "#policy-12", unread: true },
+  { id: "n4", group: "어제", severity: "medium", title: "에이전트 12대가 24시간 동안 응답하지 않습니다", sub: "부산 지사", time: "어제 18:20", datetime: "2026-11-13T18:20", href: "#agents-offline" },
+  { id: "n5", group: "어제", title: "라이선스가 30일 뒤 만료됩니다", time: "어제 09:00", datetime: "2026-11-13T09:00", unread: true },
+];
+
+type Tone = "critical" | "high" | "medium" | "low" | "info";
+type Status = "danger" | "warn" | "ok" | "info";
+type Row = { id: string; time: string; tone: Tone; sev: string; event: string; target: string; policy: string; st: Status; stl: string };
+/* 사이트 templates.build.js 의 EVENTS 와 같다 — 첫째 · 셋째 행이 골라진 채 */
+const EVENTS: Row[] = [
+  { id: "e1", time: "09:41:12", tone: "critical", sev: "Critical", event: "랜섬웨어 행위 탐지", target: "PC-2041 · 김민준", policy: "랜섬웨어 행위 차단", st: "danger", stl: "차단" },
+  { id: "e2", time: "09:36:47", tone: "high", sev: "High", event: "알려진 악성코드 차단", target: "PC-1187 · 이서연", policy: "알려진 악성코드 차단", st: "danger", stl: "차단" },
+  { id: "e3", time: "09:12:03", tone: "high", sev: "High", event: "의심 스크립트 실행", target: "PC-2041 · 김민준", policy: "스크립트 실행 제한", st: "warn", stl: "검토 필요" },
+  { id: "e4", time: "08:58:21", tone: "medium", sev: "Medium", event: "승인되지 않은 USB 연결", target: "PC-0932 · 박지훈", policy: "외부 USB 차단", st: "danger", stl: "차단" },
+  { id: "e5", time: "08:40:09", tone: "critical", sev: "Critical", event: "권한 상승 시도", target: "SRV-DB-01", policy: "랜섬웨어 행위 차단", st: "warn", stl: "검토 필요" },
+  { id: "e6", time: "08:21:55", tone: "low", sev: "Low", event: "허용 목록 밖 원격 접속", target: "SRV-WEB-02", policy: "원격 접속 허용 목록", st: "ok", stl: "허용" },
+  { id: "e7", time: "08:03:40", tone: "medium", sev: "Medium", event: "대량 파일 암호화 시도", target: "PC-1544 · 최유진", policy: "랜섬웨어 행위 차단", st: "danger", stl: "차단" },
+  { id: "e8", time: "07:47:18", tone: "info", sev: "Info", event: "정책 동기화 지연", target: "PC-0711 · 정다은", policy: "정책 동기화", st: "info", stl: "알림" },
+];
+const COLUMNS: DataTableColumn&lt;Row&gt;[] = [
+  { key: "time", header: "시간", sortable: true, render: (r) =&gt; `2026. 11. 18 ${r.time}` },
+  { key: "sev", header: "심각도", render: (r) =&gt; &lt;Tag tone={r.tone}&gt;{r.sev}&lt;/Tag&gt; },
+  { key: "event", header: "이벤트", render: (r) =&gt; &lt;Link href="#"&gt;{r.event}&lt;/Link&gt; },
+  { key: "target", header: "대상" },
+  { key: "policy", header: "탐지 정책" },
+  { key: "status", header: "상태", render: (r) =&gt; &lt;Indicator tone={r.st}&gt;{r.stl}&lt;/Indicator&gt; },
+];
+const SEVS = ["Critical", "High", "Medium", "Low", "Info"].map((label) =&gt; ({ value: label, label }));
+const today = new Date();
+const daysAgo = (n: number) =&gt; new Date(today.getFullYear(), today.getMonth(), today.getDate() - n);
+const PRESETS = [7, 30].map((n) =&gt; ({ label: `최근 ${n}일`, range: (): [Date, Date] =&gt; [daysAgo(n - 1), today] }));
+
+/* 행 메뉴 — 상세 보기 · 담당자 지정 · 예외로 등록 */
+function RowMenu({ name }: { name: string }) {
+  return (
+    &lt;Dropdown kind="menu" align="end" keepMounted&gt;
+      &lt;DropdownTrigger asChild&gt;
+        &lt;Button size="sm" color="assistive" iconOnly aria-label={`${name} 더 보기`}&gt;&lt;Icon name="dots" /&gt;&lt;/Button&gt;
+      &lt;/DropdownTrigger&gt;
+      &lt;Menu&gt;
+        &lt;MenuItem icon="file-search" onSelect={() =&gt; {}}&gt;상세 보기&lt;/MenuItem&gt;
+        &lt;MenuItem icon="user-check" onSelect={() =&gt; {}}&gt;담당자 지정&lt;/MenuItem&gt;
+        &lt;MenuItem icon="ban" onSelect={() =&gt; {}}&gt;예외로 등록&lt;/MenuItem&gt;
+      &lt;/Menu&gt;
+    &lt;/Dropdown&gt;
+  );
+}
+
+export default function ListScreen() {
+  const [collapsed, setCollapsed] = useSideNavCollapse();
+  const [theme, setTheme] = useState&lt;"light" | "dark"&gt;("light");
+  const [notify, setNotify] = useState(NOTIFY);
+  const [sev, setSev] = useState&lt;string[]&gt;(["Critical", "High"]);
+  const [conds, setConds] = useState(["상태: 차단"]);
+  const [selected, setSelected] = useState&lt;ReadonlySet&lt;string&gt;&gt;(new Set(["e1", "e3"]));
+  const [page, setPage] = useState(1);
+  return (
+    &lt;div className="tpl-app"&gt;
+      &lt;a className="skip-link" href="#main"&gt;본문 바로가기&lt;/a&gt;
+      &lt;TopBar className="tpl-top"&gt;
+        &lt;TopBarStart&gt;
+          &lt;TopBarLogo href="dashboard.html" name="Security Console" /&gt;
+          &lt;TopBarNavToggle collapsed={collapsed} onCollapsedChange={setCollapsed} controls="tpl-nav" /&gt;
+        &lt;/TopBarStart&gt;
+        &lt;SearchBar placeholder="이벤트, 대상, IP 검색" label="전역 검색" shortcut="/" hotkey /&gt;
+        &lt;TopBarRight&gt;
+          &lt;ButtonGroup&gt;
+            &lt;NotificationCenter items={notify} hasMore onRead={(ids) =&gt; setNotify((xs) =&gt; xs.map((x) =&gt; (ids.includes(x.id) ? { ...x, unread: false } : x)))} /&gt;
+            &lt;Tooltip content="설정" position="bottom"&gt;&lt;Button color="assistive" iconOnly aria-label="설정"&gt;&lt;Icon name="settings" /&gt;&lt;/Button&gt;&lt;/Tooltip&gt;
+            &lt;TopBarThemeToggle theme={theme} onThemeChange={setTheme} /&gt;
+          &lt;/ButtonGroup&gt;
+          &lt;Divider orientation="vertical" /&gt;
+          &lt;Dropdown kind="menu" align="end" keepMounted&gt;
+            &lt;DropdownTrigger asChild&gt;
+              &lt;button type="button" className="topbar-user" aria-label="사용자 메뉴"&gt;&lt;Avatar initials="김" /&gt;&lt;/button&gt;
+            &lt;/DropdownTrigger&gt;
+            &lt;Menu&gt;
+              &lt;MenuItem href="settings.html"&gt;내 정보&lt;/MenuItem&gt;
+              &lt;MenuItem onSelect={() =&gt; {}}&gt;비밀번호 변경&lt;/MenuItem&gt;
+              &lt;MenuSep /&gt;
+              &lt;MenuItem href="login.html"&gt;로그아웃&lt;/MenuItem&gt;
+            &lt;/Menu&gt;
+          &lt;/Dropdown&gt;
+        &lt;/TopBarRight&gt;
+      &lt;/TopBar&gt;
+      &lt;div className="tpl-body"&gt;
+        &lt;SideNav id="tpl-nav" className="tpl-nav" collapsible collapsed={collapsed} footer="v2.4.1 · 라이선스 정상"&gt;
+          &lt;SideNavItem href="dashboard.html" icon="layout-board"&gt;대시보드&lt;/SideNavItem&gt;
+          &lt;SideNavItem href="analytics.html" icon="chart-bar"&gt;탐지 분석&lt;/SideNavItem&gt;
+          &lt;SideNavGroup&gt;탐지&lt;/SideNavGroup&gt;
+          &lt;SideNavItem href="list.html" icon="alert-triangle" count={12} active&gt;보안 이벤트&lt;/SideNavItem&gt;
+          &lt;SideNavGroup&gt;정책&lt;/SideNavGroup&gt;
+          &lt;SideNavItem href="policy.html" icon="shield"&gt;정책&lt;/SideNavItem&gt;
+          &lt;SideNavItem href="policy.html" sub&gt;정책 설정&lt;/SideNavItem&gt;
+          &lt;SideNavItem href="wizard.html" sub&gt;정책 배포&lt;/SideNavItem&gt;
+          &lt;SideNavGroup&gt;자산&lt;/SideNavGroup&gt;
+          &lt;SideNavItem href="tabs-list.html" icon="device-desktop"&gt;에이전트&lt;/SideNavItem&gt;
+          &lt;SideNavGroup&gt;조직&lt;/SideNavGroup&gt;
+          &lt;SideNavItem href="org.html" icon="sitemap"&gt;조직도&lt;/SideNavItem&gt;
+          &lt;SideNavGroup&gt;관리&lt;/SideNavGroup&gt;
+          &lt;SideNavItem href="settings.html" icon="settings"&gt;설정&lt;/SideNavItem&gt;
+        &lt;/SideNav&gt;
+        &lt;main id="main" className="tpl-main" tabIndex={-1}&gt;
+          &lt;div className="tpl-content"&gt;
+          &lt;Stack&gt;
+            &lt;PageHead
+              breadcrumb={&lt;Breadcrumb&gt;&lt;BreadcrumbHome href="#" /&gt;&lt;BreadcrumbItem href="#"&gt;탐지&lt;/BreadcrumbItem&gt;&lt;BreadcrumbItem current&gt;보안 이벤트&lt;/BreadcrumbItem&gt;&lt;/Breadcrumb&gt;}
+              title="보안 이벤트" sub="최근 7일 · 마지막 갱신 09:41"
+              actions={&lt;Button variant="outline" color="assistive" iconLeft={&lt;Icon name="download" /&gt;}&gt;CSV 내보내기&lt;/Button&gt;}
+            /&gt;
+            &lt;Toolbar&gt;
+              &lt;SearchBar placeholder="이벤트, 단말, IP 검색" label="이벤트 검색" /&gt;
+              &lt;Combobox multiple options={SEVS} value={sev} onChange={(v) =&gt; setSev(v as string[])} placeholder="심각도" label="심각도" /&gt;
+              &lt;DateRangePicker aria-label="조회 기간" max={today} presets={PRESETS} defaultValue={{ start: daysAgo(6), end: today }} /&gt;
+            &lt;/Toolbar&gt;
+            &lt;Toolbar className="sub"&gt;
+              &lt;span&gt;결과 &lt;b&gt;128&lt;/b&gt;건&lt;/span&gt;
+              &lt;ChipGroup&gt;
+                {conds.map((c) =&gt; &lt;Chip key={c} size="sm" onRemove={() =&gt; setConds((s) =&gt; s.filter((x) =&gt; x !== c))}&gt;{c}&lt;/Chip&gt;)}
+              &lt;/ChipGroup&gt;
+              &lt;Button variant="text" color="assistive" size="sm" onClick={() =&gt; { setConds([]); setSev([]); }}&gt;필터 초기화&lt;/Button&gt;
+            &lt;/Toolbar&gt;
+            &lt;DataTable
+              hover
+              nowrap
+              columns={COLUMNS}
+              rows={EVENTS}
+              rowKey={(r) =&gt; r.id}
+              rowLabel={(r) =&gt; `${r.time} ${r.event}`}
+              defaultSort={{ key: "time", dir: "desc" }}
+              selectable
+              selected={selected}
+              onSelectedChange={setSelected}
+              actionBar={(_, { count }) =&gt; (
+                &lt;ActionBar count={count}&gt;
+                  &lt;ButtonGroup&gt;
+                    &lt;Button variant="outline" color="assistive" size="sm"&gt;처리 완료&lt;/Button&gt;
+                    &lt;Button variant="outline" color="assistive" size="sm"&gt;담당자 지정&lt;/Button&gt;
+                    &lt;Button variant="outline" color="assistive" size="sm"&gt;예외로 등록&lt;/Button&gt;
+                  &lt;/ButtonGroup&gt;
+                &lt;/ActionBar&gt;
+              )}
+              actions={(r) =&gt; &lt;RowMenu name={`${r.time} ${r.event}`} /&gt;}
+              actionsHeader={&lt;span className="sr-only"&gt;동작&lt;/span&gt;}
+            /&gt;
+            &lt;PaginationBar summary={&lt;&gt;총 &lt;b&gt;128&lt;/b&gt;건 · 1–20&lt;/&gt;}&gt;
+              &lt;Pagination compact page={page} total={3} onChange={setPage} /&gt;
+            &lt;/PaginationBar&gt;
+          &lt;/Stack&gt;
+          &lt;/div&gt;
+        &lt;/main&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+<div data-pane="css" hidden=""><div class="code-head"><span>CSS · assets/templates.css — 앱 틀 배치</span></div><pre><code id="tpl-list-css" data-hl="css">/* =========================================================
+   templates.src.css — Templates 화면의 앱 틀 배치만(→ assets/templates.css, 화면 HTML 만 링크한다)
+   새 컴포넌트 모양은 만들지 않는다. 모양은 assets/style.css 의 컴포넌트 클래스가 맡고,
+   여기에는 그리드 · 스크롤만 둔다. 색 · 크기는 토큰과 rem. 패키지 CSS 에 섞이지 않게 style.src.css 와 나눠 둔다.
+   ========================================================= */
+
+/* ---------- 앱 틀 — 위 Top Navigation, 왼쪽 Navigation, 오른쪽 본문(본문만 스크롤) ---------- */
+.tpl-app{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;min-width:64rem}   /* 데스크톱 콘솔 — 1024 보다 좁으면 가로 스크롤 */
+.tpl-top{position:relative;z-index:20}   /* 알림 패널 · 사용자 메뉴가 본문 위로 */
+.tpl-top .dropdown .menu,.tpl-main td.actions .menu{left:auto;right:0}   /* 오른쪽 끝에 붙은 메뉴 — 컴포넌트 예제의 인라인 left:auto;right:0 을 클래스로 */
+.tpl-body{display:grid;grid-template-columns:auto minmax(0,1fr);min-height:0}
+.tpl-nav{min-height:0;overflow-y:auto}   /* 접기는 상단 바 버튼, 1280 미만에서 접는 일도 ds.js 가 한다(2026-11-19) */
+.tpl-main{min-width:0;overflow:auto}
+.tpl-main:focus{outline:none}   /* 본문 바로가기의 도착점(tabindex -1) — 키보드 링은 다음 칸부터 */
+.tpl-content{max-width:72.5rem;margin:0 auto;padding:1.5rem}   /* Foundations › Grid — 본문 최대 1160 · 여백 24 */
+
+/* ---------- 화면별 배치 ---------- */
+.tpl-split{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:1rem;align-items:stretch}   /* 조직도 — 왼쪽 부서 트리, 오른쪽 부서 정보. 두 칸 높이를 맞춘다(트리 카드가 196 짧아 아래가 비어 보였다) */
+.tpl-org-tree .tree-view{width:100%}
+.tpl-person{display:inline-flex;align-items:center;gap:0.5rem}   /* 표 칸의 Avatar + 이름 */
+.tpl-move-tree{max-height:16rem;overflow-y:auto;min-height:0}
+.tpl-settings{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:1.5rem;align-items:start}   /* 설정 — 왼쪽 설정 메뉴, 오른쪽 카드 */
+.tpl-subnav{min-height:0;border:1px solid var(--line-neutral-secondary);border-radius:var(--radius-lg)}   /* 본문 안 설정 메뉴 — 앱 내비와 겹치지 않게 틀로 둘러 높이는 항목만큼 */
+.tpl-panel-form{display:flex;flex-direction:column;gap:1.25rem}   /* 편집 패널 안 필드 — 카드 틀(.form) 없이 간격만 */
+.tpl-profile{flex-direction:row;align-items:center;gap:1.25rem;text-align:left}   /* 프로필 카드 — Avatar lg · 이름과 직함 · 편집이 한 줄 */
+.tpl-profile &gt; .avatar{flex:none}
+.tpl-profile &gt; div{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:0.125rem}
+.tpl-profile h2,.tpl-profile p{margin:0}
+.tpl-profile p{color:var(--foreground-neutral-secondary)}
+
+/* ---------- 로그인 — 내비 없이 가운데 카드. 바탕 · 가운데 정렬 · 아래 저작권 줄은 패턴의 .auth-screen, 여기서는 화면 높이만 ---------- */
+.tpl-auth-main{min-height:100vh;min-height:100dvh}</code></pre></div>
+</div>
+</section>
+<h2 id="composition">Composition</h2><p>이 화면이 조합하는 컴포넌트와 패턴입니다. 세부 옵션은 각 페이지에 있습니다.</p>
+<h3>Components</h3><div class="uses"><a href="../components/avatar.html">Avatar</a><a href="../components/breadcrumb.html">Breadcrumb</a><a href="../components/button.html">Button</a><a href="../components/checkbox.html">Checkbox</a><a href="../components/chip.html">Chip</a><a href="../components/combobox.html">Combobox</a><a href="../components/data-table.html">Data Table</a><a href="../components/date-picker.html">Date Picker</a><a href="../components/divider.html">Divider</a><a href="../components/dropdown.html">Dropdown</a><a href="../components/indicator.html">Indicator</a><a href="../components/link.html">Link</a><a href="../components/navigation.html">Navigation</a><a href="../components/notification-center.html">Notification Center</a><a href="../components/page-header.html">Page Header</a><a href="../components/pagination.html">Pagination</a><a href="../components/search.html">Search</a><a href="../components/tag.html">Tag</a><a href="../components/tooltip.html">Tooltip</a><a href="../components/top-navigation.html">Top Navigation</a></div>
+<h3>Patterns</h3><div class="uses"><a href="../patterns/search.html">검색</a><a href="../patterns/log-viewer.html">로그 뷰어</a><a href="../patterns/severity.html">심각도 표시</a></div>
+<h2 id="rules">Rules</h2><dl class="kv"><dt>툴바</dt><dd>검색칸이 남는 폭을 맞추고, 심각도와 기간을 같은 줄에 둡니다.</dd><dt>적용된 필터</dt><dd>결과 수와 적용된 필터 칩을 툴바 아래 한 줄에 두고, 필터 초기화를 함께 둡니다.</dd><dt>선택</dt><dd>액션 바는 표 위에 늘 있고, 고른 행이 없으면 버튼이 꺼집니다.</dd><dt>행 동작</dt><dd>행마다 더 보기 메뉴 하나에 동작을 모읍니다. 행 전체를 누르는 동작은 두지 않습니다.</dd><dt>정렬</dt><dd>기본은 최신 시간이 위입니다. 정렬한 머리글은 진한 글자와 화살표로 보입니다.</dd></dl>
+    </article></div>
+  </main>
+  <aside class="toc" id="toc" aria-label="이 페이지 목차" hidden></aside>
+</div>
+</body>
+</html>

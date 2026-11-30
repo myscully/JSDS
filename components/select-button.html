@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Select Button · 지란지교시큐리티 Design System</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/font-jp.css">
+<script>try{var t=localStorage.getItem("jsds-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/ds.js" defer></script>
+</head>
+<body data-section="components" data-page="select-button" data-root="../">
+<a class="skip-link" href="#content">본문 바로가기</a>
+<header class="header">
+  <a class="brand" href="../index.html" aria-label="JS Design System 홈"><span class="logo" aria-hidden="true">JSDS<i></i></span></a>
+  <span class="ver">v1.0</span>
+  <nav class="topnav" aria-label="섹션"><a href="../home/getting-started.html" class="">Home</a><a href="../foundations/overview.html" class="">Foundations</a><a href="../components/overview.html" class="active">Components</a><a href="../patterns/overview.html" class="">Patterns</a><a href="../templates/overview.html" class="">Templates</a><a href="../resources/ui-dictionary.html" class="">Resources</a></nav>
+  <div class="header-right">
+    <div class="hmenu">
+      <button class="hbtn" id="accentBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="제품 색 선택" title="제품 색"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg><span class="dot"></span></button>
+      <div class="pop accent-pop" id="accentPop" role="menu" aria-label="제품 색" hidden></div>
+    </div>
+    <div class="hmenu">
+      <button class="hbtn" id="searchBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="검색 (/)" title="검색 (/)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg></button>
+      <div class="pop search-pop" id="searchPop" hidden>
+        <label class="search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg><input id="q" type="search" placeholder="컴포넌트 · 패턴 검색" aria-label="사이트 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list"></label>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="검색 결과" hidden></div>
+        <div class="sr-only" id="searchStatus" role="status"></div>
+      </div>
+    </div>
+    <div class="hmenu">
+      <button class="hbtn" id="themeBtn" type="button" aria-label="테마 전환" title="테마 전환"><span class="i-sun"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656"/><path d="M6.343 17.657l-1.414 1.414"/><path d="M6.343 6.343l-1.414 -1.414"/><path d="M17.657 6.343l1.414 -1.414"/><path d="M17.657 17.657l1.414 1.414"/><path d="M4 12h-2"/><path d="M12 4v-2"/><path d="M20 12h2"/><path d="M12 20v2"/></svg></span><span class="i-moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/></svg></span></button>
+    </div>
+    <div class="hmenu hmenu-nav">
+      <button class="hbtn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="메뉴" title="메뉴"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l16 0"/><path d="M4 12l16 0"/><path d="M4 18l16 0"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer-dim" id="menuDim" hidden></div>
+<div class="drawer" id="menuPop" role="dialog" aria-label="메뉴" hidden></div>
+<div class="shell">
+  <aside class="sidebar"><nav class="nav" aria-label="서브메뉴"><a href="../components/overview.html">Overview</a><a href="../components/accordion.html">Accordion</a><a href="../components/avatar.html">Avatar</a><a href="../components/breadcrumb.html">Breadcrumb</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/code.html">Code</a><a href="../components/command-palette.html">Command Palette</a><a href="../components/copy-field.html">Copy Field</a><a href="../components/data-visual.html">Data Visual</a><a href="../components/date-picker.html">Date Picker</a><a href="../components/divider.html">Divider</a><a href="../components/dropdown.html">Dropdown</a><a href="../components/empty-state.html">Empty State</a><a href="../components/file-upload.html">File Upload</a><a href="../components/form.html">Form</a><a href="../components/indicator.html">Indicator</a><a href="../components/item-tile.html">Item Tile</a><a href="../components/kbd.html">Kbd</a><a href="../components/link.html">Link</a><a href="../components/list.html">List</a><a href="../components/loading.html">Loading</a><a href="../components/navigation.html">Navigation</a><a href="../components/notification.html">Notification</a><a href="../components/notification-center.html">Notification Center</a><a href="../components/number-input.html">Number Input</a><a href="../components/page-header.html">Page Header</a><a href="../components/pagination.html">Pagination</a><a href="../components/popup.html">Popup</a><h5>Selection Controls</h5><a href="../components/checkbox.html">Checkbox</a><a href="../components/chip.html">Chip</a><a href="../components/combobox.html">Combobox</a><a href="../components/radio-button.html">Radio Button</a><a href="../components/select-button.html" class="active">Select Button</a><a href="../components/search.html">Search</a><a href="../components/select.html">Select</a><a href="../components/side-panel.html">Side Panel</a><a href="../components/slider.html">Slider</a><a href="../components/steps.html">Steps</a><a href="../components/switch.html">Switch</a><a href="../components/tab.html">Tab</a><h5>Table</h5><a href="../components/data-table.html">Data Table</a><a href="../components/table.html">Table</a><a href="../components/tag.html">Tag</a><a href="../components/text-field.html">Text Field</a><a href="../components/time-picker.html">Time Picker</a><a href="../components/tooltip.html">Tooltip</a><a href="../components/top-navigation.html">Top Navigation</a><a href="../components/tree.html">Tree</a></nav><div class="sidebar-foot">v1.0 · 지란지교시큐리티 기획실 디자인팀</div></aside>
+  <main class="main">
+    <div class="page"><article id="content">
+<h1>Select Button</h1><p class="lead">2~5개 옵션 가운데 하나를 고르는 세그먼트 컨트롤입니다. 목록과 카드 사이의 보기 전환이나 24시간 · 7일 · 30일 같은 기간처럼 바로 반영되는 선택에 씁니다.</p><dl class="kv"><dt>언제 쓰는가</dt><dd>2~5개 중 하나를 고르고, 같은 내용에서 보기나 기간만 바뀔 때 씁니다. 내용이 달라지면 <a href="../components/tab.html">Tab</a> 을, 저장해야 반영되면 <a href="../components/radio-button.html">Radio Button</a> 을, 6개 이상이면 <a href="../components/select.html">Select</a> 를 씁니다.</dd><dt>Placement</dt><dd>카드 헤더 우측, 툴바</dd></dl>
+<h2 id="default">Default</h2><p>고른 항목이 강조됩니다. 묶음 전체가 라디오 묶음으로 읽히고, Tab 은 묶음에 한 번만 멈추며 화살표로 옮깁니다.</p><section class="example" id="ex-select-button-basic">
+<div class="example-preview panel"><div class="select-btn" role="radiogroup" aria-label="기간">
+  <button type="button" class="on" role="radio" aria-checked="true">24시간</button>
+  <button type="button" role="radio" aria-checked="false">7일</button>
+  <button type="button" role="radio" aria-checked="false">30일</button>
+</div></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-select-button-basic-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-select-button-basic-html" data-hl="html">&lt;div class="select-btn" role="radiogroup" aria-label="기간"&gt;
+  &lt;button type="button" class="on" role="radio" aria-checked="true"&gt;24시간&lt;/button&gt;
+  &lt;button type="button" role="radio" aria-checked="false"&gt;7일&lt;/button&gt;
+  &lt;button type="button" role="radio" aria-checked="false"&gt;30일&lt;/button&gt;
+&lt;/div&gt;</code></pre><div class="code-head"><span>CSS · .select-btn</span><button type="button" data-copy="ex-select-button-basic-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-select-button-basic-css" data-hl="css">/* JS Design System v1.0 · .select-btn · 토큰(var(--*))은 assets/style.css :root 참고 */
+.select-btn{display:inline-flex;padding:0.1875rem;gap:2px;background:var(--surface-neutral-secondary);border-radius:var(--radius-md);line-height:1.6}
+.select-btn button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);height:2.125rem;padding:0 var(--space-3-5);border:0;border-radius:var(--radius-sm);background:transparent;font:inherit;font-size:var(--font-size-14);font-weight:500;color:var(--foreground-neutral-secondary);cursor:pointer;white-space:nowrap;line-height:1.375rem;letter-spacing:0.0145em}
+.select-btn button svg{width:1rem;height:1rem;flex:none}
+.select-btn button:hover{color:var(--foreground-neutral-primary)}
+.select-btn button.on{background:var(--surface-elevated-primary);color:var(--foreground-neutral-primary);font-weight:600;box-shadow:var(--shadow-1)}
+.select-btn button[disabled]{color:var(--foreground-disable-primary);cursor:not-allowed}
+.select-btn.outline{background:transparent;padding:0;gap:0}
+.select-btn.outline button{position:relative;border:1px solid var(--line-neutral-primary);border-radius:0}
+.select-btn.outline button+button{margin-left:-1px;border-left-color:transparent}
+.select-btn.outline button:first-child{border-radius:var(--radius-md) 0 0 var(--radius-md)}
+.select-btn.outline button:last-child{border-radius:0 var(--radius-md) var(--radius-md) 0}
+.select-btn.outline button.on{z-index:1;background:var(--surface-brand-subtle);border-color:var(--surface-brand-primary);color:var(--foreground-brand-primary);box-shadow:none}
+.select-btn.outline.solid button.on{background:var(--surface-brand-primary);border-color:var(--surface-brand-primary);color:var(--brand-label)}
+.select-btn.outline button:focus-visible{z-index:2}
+.select-btn.sm{border-radius:var(--radius-sm)}
+.select-btn.sm button{height:1.625rem;padding:0 var(--space-2-5);font-size:var(--font-size-12);border-radius:var(--radius-xs);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.select-btn.lg button{height:2.625rem;padding:0 1.125rem;font-size:var(--font-size-16);line-height:1.625rem;letter-spacing:0.0057em}
+.select-btn.outline button{height:2.5rem}
+.select-btn.outline.sm button{height:2rem}
+.select-btn.outline.sm button:first-child{border-radius:var(--radius-sm) 0 0 var(--radius-sm)}
+.select-btn.outline.sm button:last-child{border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.select-btn.outline.lg button{height:3rem}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-select-button-basic-react" data-hl="tsx">import { SelectButton } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;SelectButton
+      label="기간"
+      defaultValue="24h"
+      options={[
+        { value: "24h", label: "24시간" },
+        { value: "7d", label: "7일" },
+        { value: "30d", label: "30일" },
+      ]}
+    /&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h2 id="variant">Variant</h2><h3 id="ex-outline">Outline</h3><p>툴바에서 다른 버튼과 나란히 둘 때는 테두리형을 씁니다. 고른 버튼은 네 변이 제품 색 선이고 면은 옅은 제품 색입니다.</p><section class="example" id="ex-select-button-outline">
+<div class="example-preview panel"><div class="select-btn outline" role="radiogroup" aria-label="보기">
+  <button type="button" class="on" role="radio" aria-checked="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l11 0"></path><path d="M9 12l11 0"></path><path d="M9 18l11 0"></path><path d="M5 6l0 .01"></path><path d="M5 12l0 .01"></path><path d="M5 18l0 .01"></path></svg>목록</button>
+  <button type="button" role="radio" aria-checked="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6"></path><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10"></path><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14"></path><path d="M4 20h14"></path></svg>차트</button>
+</div></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-select-button-outline-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-select-button-outline-html" data-hl="html">&lt;div class="select-btn outline" role="radiogroup" aria-label="보기"&gt;
+  &lt;button type="button" class="on" role="radio" aria-checked="true"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M9 6l11 0"/&gt;&lt;path d="M9 12l11 0"/&gt;&lt;path d="M9 18l11 0"/&gt;&lt;path d="M5 6l0 .01"/&gt;&lt;path d="M5 12l0 .01"/&gt;&lt;path d="M5 18l0 .01"/&gt;&lt;/svg&gt;목록&lt;/button&gt;
+  &lt;button type="button" role="radio" aria-checked="false"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6"/&gt;&lt;path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10"/&gt;&lt;path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14"/&gt;&lt;path d="M4 20h14"/&gt;&lt;/svg&gt;차트&lt;/button&gt;
+&lt;/div&gt;</code></pre><div class="code-head"><span>CSS · .select-btn</span><button type="button" data-copy="ex-select-button-outline-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-select-button-outline-css" data-hl="css">/* JS Design System v1.0 · .select-btn · 토큰(var(--*))은 assets/style.css :root 참고 */
+.select-btn{display:inline-flex;padding:0.1875rem;gap:2px;background:var(--surface-neutral-secondary);border-radius:var(--radius-md);line-height:1.6}
+.select-btn button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);height:2.125rem;padding:0 var(--space-3-5);border:0;border-radius:var(--radius-sm);background:transparent;font:inherit;font-size:var(--font-size-14);font-weight:500;color:var(--foreground-neutral-secondary);cursor:pointer;white-space:nowrap;line-height:1.375rem;letter-spacing:0.0145em}
+.select-btn button svg{width:1rem;height:1rem;flex:none}
+.select-btn button:hover{color:var(--foreground-neutral-primary)}
+.select-btn button.on{background:var(--surface-elevated-primary);color:var(--foreground-neutral-primary);font-weight:600;box-shadow:var(--shadow-1)}
+.select-btn button[disabled]{color:var(--foreground-disable-primary);cursor:not-allowed}
+.select-btn.outline{background:transparent;padding:0;gap:0}
+.select-btn.outline button{position:relative;border:1px solid var(--line-neutral-primary);border-radius:0}
+.select-btn.outline button+button{margin-left:-1px;border-left-color:transparent}
+.select-btn.outline button:first-child{border-radius:var(--radius-md) 0 0 var(--radius-md)}
+.select-btn.outline button:last-child{border-radius:0 var(--radius-md) var(--radius-md) 0}
+.select-btn.outline button.on{z-index:1;background:var(--surface-brand-subtle);border-color:var(--surface-brand-primary);color:var(--foreground-brand-primary);box-shadow:none}
+.select-btn.outline.solid button.on{background:var(--surface-brand-primary);border-color:var(--surface-brand-primary);color:var(--brand-label)}
+.select-btn.outline button:focus-visible{z-index:2}
+.select-btn.sm{border-radius:var(--radius-sm)}
+.select-btn.sm button{height:1.625rem;padding:0 var(--space-2-5);font-size:var(--font-size-12);border-radius:var(--radius-xs);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.select-btn.lg button{height:2.625rem;padding:0 1.125rem;font-size:var(--font-size-16);line-height:1.625rem;letter-spacing:0.0057em}
+.select-btn.outline button{height:2.5rem}
+.select-btn.outline.sm button{height:2rem}
+.select-btn.outline.sm button:first-child{border-radius:var(--radius-sm) 0 0 var(--radius-sm)}
+.select-btn.outline.sm button:last-child{border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.select-btn.outline.lg button{height:3rem}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-select-button-outline-react" data-hl="tsx">import { SelectButton } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;SelectButton
+      outline
+      label="보기"
+      options={[
+        { value: "list", label: "목록", icon: "list" },
+        { value: "chart", label: "차트", icon: "chart-bar" },
+      ]}
+    /&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h3 id="ex-solid">Outline Solid</h3><p>테두리형에서 고른 버튼을 제품 색 면과 흰 글자로 칠합니다. 툴바에서 고른 값을 더 또렷하게 보여야 할 때 씁니다. 테두리형에만 씁니다.</p><section class="example" id="ex-select-button-solid">
+<div class="example-preview panel"><div class="select-btn outline solid" role="radiogroup" aria-label="판정">
+  <button type="button" class="on" role="radio" aria-checked="true">전체</button>
+  <button type="button" role="radio" aria-checked="false">차단</button>
+  <button type="button" role="radio" aria-checked="false">허용</button>
+</div></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-select-button-solid-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-select-button-solid-html" data-hl="html">&lt;div class="select-btn outline solid" role="radiogroup" aria-label="판정"&gt;
+  &lt;button type="button" class="on" role="radio" aria-checked="true"&gt;전체&lt;/button&gt;
+  &lt;button type="button" role="radio" aria-checked="false"&gt;차단&lt;/button&gt;
+  &lt;button type="button" role="radio" aria-checked="false"&gt;허용&lt;/button&gt;
+&lt;/div&gt;</code></pre><div class="code-head"><span>CSS · .select-btn</span><button type="button" data-copy="ex-select-button-solid-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-select-button-solid-css" data-hl="css">/* JS Design System v1.0 · .select-btn · 토큰(var(--*))은 assets/style.css :root 참고 */
+.select-btn{display:inline-flex;padding:0.1875rem;gap:2px;background:var(--surface-neutral-secondary);border-radius:var(--radius-md);line-height:1.6}
+.select-btn button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);height:2.125rem;padding:0 var(--space-3-5);border:0;border-radius:var(--radius-sm);background:transparent;font:inherit;font-size:var(--font-size-14);font-weight:500;color:var(--foreground-neutral-secondary);cursor:pointer;white-space:nowrap;line-height:1.375rem;letter-spacing:0.0145em}
+.select-btn button svg{width:1rem;height:1rem;flex:none}
+.select-btn button:hover{color:var(--foreground-neutral-primary)}
+.select-btn button.on{background:var(--surface-elevated-primary);color:var(--foreground-neutral-primary);font-weight:600;box-shadow:var(--shadow-1)}
+.select-btn button[disabled]{color:var(--foreground-disable-primary);cursor:not-allowed}
+.select-btn.outline{background:transparent;padding:0;gap:0}
+.select-btn.outline button{position:relative;border:1px solid var(--line-neutral-primary);border-radius:0}
+.select-btn.outline button+button{margin-left:-1px;border-left-color:transparent}
+.select-btn.outline button:first-child{border-radius:var(--radius-md) 0 0 var(--radius-md)}
+.select-btn.outline button:last-child{border-radius:0 var(--radius-md) var(--radius-md) 0}
+.select-btn.outline button.on{z-index:1;background:var(--surface-brand-subtle);border-color:var(--surface-brand-primary);color:var(--foreground-brand-primary);box-shadow:none}
+.select-btn.outline.solid button.on{background:var(--surface-brand-primary);border-color:var(--surface-brand-primary);color:var(--brand-label)}
+.select-btn.outline button:focus-visible{z-index:2}
+.select-btn.sm{border-radius:var(--radius-sm)}
+.select-btn.sm button{height:1.625rem;padding:0 var(--space-2-5);font-size:var(--font-size-12);border-radius:var(--radius-xs);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.select-btn.lg button{height:2.625rem;padding:0 1.125rem;font-size:var(--font-size-16);line-height:1.625rem;letter-spacing:0.0057em}
+.select-btn.outline button{height:2.5rem}
+.select-btn.outline.sm button{height:2rem}
+.select-btn.outline.sm button:first-child{border-radius:var(--radius-sm) 0 0 var(--radius-sm)}
+.select-btn.outline.sm button:last-child{border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.select-btn.outline.lg button{height:3rem}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-select-button-solid-react" data-hl="tsx">import { SelectButton } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;SelectButton
+      outline
+      solid
+      label="판정"
+      options={[
+        { value: "all", label: "전체" },
+        { value: "block", label: "차단" },
+        { value: "allow", label: "허용" },
+      ]}
+    /&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h2 id="size">Size</h2><p>작은 크기 32px · 기본 40px · 큰 크기 48px 로 Button · 필드와 같은 높이라 툴바에 나란히 둡니다. 면형은 안쪽 버튼이 3px 씩 들어가 있습니다.</p><section class="example" id="ex-select-button-size">
+<div class="example-preview panel"><div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+  <div class="select-btn sm" role="radiogroup" aria-label="판정 sm"><button type="button" class="on" role="radio" aria-checked="true">전체</button><button type="button" role="radio" aria-checked="false">차단</button><button type="button" role="radio" aria-checked="false">허용</button></div>
+  <div class="select-btn" role="radiogroup" aria-label="판정 md"><button type="button" class="on" role="radio" aria-checked="true">전체</button><button type="button" role="radio" aria-checked="false">차단</button><button type="button" role="radio" aria-checked="false">허용</button></div>
+  <div class="select-btn lg" role="radiogroup" aria-label="판정 lg"><button type="button" class="on" role="radio" aria-checked="true">전체</button><button type="button" role="radio" aria-checked="false">차단</button><button type="button" role="radio" aria-checked="false">허용</button></div>
+  <div class="select-btn outline sm" role="radiogroup" aria-label="판정 outline sm"><button type="button" class="on" role="radio" aria-checked="true">전체</button><button type="button" role="radio" aria-checked="false">차단</button><button type="button" role="radio" aria-checked="false">허용</button></div>
+  <div class="select-btn outline" role="radiogroup" aria-label="판정 outline md"><button type="button" class="on" role="radio" aria-checked="true">전체</button><button type="button" role="radio" aria-checked="false">차단</button><button type="button" role="radio" aria-checked="false">허용</button></div>
+  <div class="select-btn outline lg" role="radiogroup" aria-label="판정 outline lg"><button type="button" class="on" role="radio" aria-checked="true">전체</button><button type="button" role="radio" aria-checked="false">차단</button><button type="button" role="radio" aria-checked="false">허용</button></div>
+</div></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-select-button-size-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-select-button-size-html" data-hl="html">&lt;div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"&gt;
+  &lt;div class="select-btn sm" role="radiogroup" aria-label="판정 sm"&gt;&lt;button type="button" class="on" role="radio" aria-checked="true"&gt;전체&lt;/button&gt;&lt;button type="button" role="radio" aria-checked="false"&gt;차단&lt;/button&gt;&lt;button type="button" role="radio" aria-checked="false"&gt;허용&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="select-btn" role="radiogroup" aria-label="판정 md"&gt;&lt;button type="button" class="on" role="radio" aria-checked="true"&gt;전체&lt;/button&gt;&lt;button type="button" role="radio" aria-checked="false"&gt;차단&lt;/button&gt;&lt;button type="button" role="radio" aria-checked="false"&gt;허용&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="select-btn lg" role="radiogroup" aria-label="판정 lg"&gt;&lt;button type="button" class="on" role="radio" aria-checked="true"&gt;전체&lt;/button&gt;&lt;button type="button" role="radio" aria-checked="false"&gt;차단&lt;/button&gt;&lt;button type="button" role="radio" aria-checked="false"&gt;허용&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="select-btn outline sm" role="radiogroup" aria-label="판정 outline sm"&gt;&lt;button type="button" class="on" role="radio" aria-checked="true"&gt;전체&lt;/button&gt;&lt;button type="button" role="radio" aria-checked="false"&gt;차단&lt;/button&gt;&lt;button type="button" role="radio" aria-checked="false"&gt;허용&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="select-btn outline" role="radiogroup" aria-label="판정 outline md"&gt;&lt;button type="button" class="on" role="radio" aria-checked="true"&gt;전체&lt;/button&gt;&lt;button type="button" role="radio" aria-checked="false"&gt;차단&lt;/button&gt;&lt;button type="button" role="radio" aria-checked="false"&gt;허용&lt;/button&gt;&lt;/div&gt;
+  &lt;div class="select-btn outline lg" role="radiogroup" aria-label="판정 outline lg"&gt;&lt;button type="button" class="on" role="radio" aria-checked="true"&gt;전체&lt;/button&gt;&lt;button type="button" role="radio" aria-checked="false"&gt;차단&lt;/button&gt;&lt;button type="button" role="radio" aria-checked="false"&gt;허용&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre><div class="code-head"><span>CSS · .select-btn</span><button type="button" data-copy="ex-select-button-size-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-select-button-size-css" data-hl="css">/* JS Design System v1.0 · .select-btn · 토큰(var(--*))은 assets/style.css :root 참고 */
+.select-btn{display:inline-flex;padding:0.1875rem;gap:2px;background:var(--surface-neutral-secondary);border-radius:var(--radius-md);line-height:1.6}
+.select-btn button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);height:2.125rem;padding:0 var(--space-3-5);border:0;border-radius:var(--radius-sm);background:transparent;font:inherit;font-size:var(--font-size-14);font-weight:500;color:var(--foreground-neutral-secondary);cursor:pointer;white-space:nowrap;line-height:1.375rem;letter-spacing:0.0145em}
+.select-btn button svg{width:1rem;height:1rem;flex:none}
+.select-btn button:hover{color:var(--foreground-neutral-primary)}
+.select-btn button.on{background:var(--surface-elevated-primary);color:var(--foreground-neutral-primary);font-weight:600;box-shadow:var(--shadow-1)}
+.select-btn button[disabled]{color:var(--foreground-disable-primary);cursor:not-allowed}
+.select-btn.outline{background:transparent;padding:0;gap:0}
+.select-btn.outline button{position:relative;border:1px solid var(--line-neutral-primary);border-radius:0}
+.select-btn.outline button+button{margin-left:-1px;border-left-color:transparent}
+.select-btn.outline button:first-child{border-radius:var(--radius-md) 0 0 var(--radius-md)}
+.select-btn.outline button:last-child{border-radius:0 var(--radius-md) var(--radius-md) 0}
+.select-btn.outline button.on{z-index:1;background:var(--surface-brand-subtle);border-color:var(--surface-brand-primary);color:var(--foreground-brand-primary);box-shadow:none}
+.select-btn.outline.solid button.on{background:var(--surface-brand-primary);border-color:var(--surface-brand-primary);color:var(--brand-label)}
+.select-btn.outline button:focus-visible{z-index:2}
+.select-btn.sm{border-radius:var(--radius-sm)}
+.select-btn.sm button{height:1.625rem;padding:0 var(--space-2-5);font-size:var(--font-size-12);border-radius:var(--radius-xs);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.select-btn.lg button{height:2.625rem;padding:0 1.125rem;font-size:var(--font-size-16);line-height:1.625rem;letter-spacing:0.0057em}
+.select-btn.outline button{height:2.5rem}
+.select-btn.outline.sm button{height:2rem}
+.select-btn.outline.sm button:first-child{border-radius:var(--radius-sm) 0 0 var(--radius-sm)}
+.select-btn.outline.sm button:last-child{border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.select-btn.outline.lg button{height:3rem}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-select-button-size-react" data-hl="tsx">import { SelectButton } from "@jiran/ds-react";
+
+const OPTIONS = [
+  { value: "all", label: "전체" },
+  { value: "block", label: "차단" },
+  { value: "allow", label: "허용" },
+];
+
+export default function Example() {
+  return (
+    &lt;div style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "flex-start" }}&gt;
+      &lt;SelectButton size="sm" label="판정 sm" options={OPTIONS} /&gt;
+      &lt;SelectButton label="판정 md" options={OPTIONS} /&gt;
+      &lt;SelectButton size="lg" label="판정 lg" options={OPTIONS} /&gt;
+      &lt;SelectButton outline size="sm" label="판정 outline sm" options={OPTIONS} /&gt;
+      &lt;SelectButton outline label="판정 outline md" options={OPTIONS} /&gt;
+      &lt;SelectButton outline size="lg" label="판정 outline lg" options={OPTIONS} /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h2 id="state">State</h2><h3 id="ex-disabled">Disabled</h3><p>옵션을 하나씩 끌 수 있습니다.</p><section class="example" id="ex-select-button-disabled">
+<div class="example-preview panel"><div class="select-btn" role="radiogroup" aria-label="판정">
+  <button type="button" class="on" role="radio" aria-checked="true">전체</button>
+  <button type="button" role="radio" aria-checked="false">차단</button>
+  <button type="button" role="radio" aria-checked="false" disabled="">허용</button>
+</div></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-select-button-disabled-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-select-button-disabled-html" data-hl="html">&lt;div class="select-btn" role="radiogroup" aria-label="판정"&gt;
+  &lt;button type="button" class="on" role="radio" aria-checked="true"&gt;전체&lt;/button&gt;
+  &lt;button type="button" role="radio" aria-checked="false"&gt;차단&lt;/button&gt;
+  &lt;button type="button" role="radio" aria-checked="false" disabled&gt;허용&lt;/button&gt;
+&lt;/div&gt;</code></pre><div class="code-head"><span>CSS · .select-btn</span><button type="button" data-copy="ex-select-button-disabled-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-select-button-disabled-css" data-hl="css">/* JS Design System v1.0 · .select-btn · 토큰(var(--*))은 assets/style.css :root 참고 */
+.select-btn{display:inline-flex;padding:0.1875rem;gap:2px;background:var(--surface-neutral-secondary);border-radius:var(--radius-md);line-height:1.6}
+.select-btn button{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);height:2.125rem;padding:0 var(--space-3-5);border:0;border-radius:var(--radius-sm);background:transparent;font:inherit;font-size:var(--font-size-14);font-weight:500;color:var(--foreground-neutral-secondary);cursor:pointer;white-space:nowrap;line-height:1.375rem;letter-spacing:0.0145em}
+.select-btn button svg{width:1rem;height:1rem;flex:none}
+.select-btn button:hover{color:var(--foreground-neutral-primary)}
+.select-btn button.on{background:var(--surface-elevated-primary);color:var(--foreground-neutral-primary);font-weight:600;box-shadow:var(--shadow-1)}
+.select-btn button[disabled]{color:var(--foreground-disable-primary);cursor:not-allowed}
+.select-btn.outline{background:transparent;padding:0;gap:0}
+.select-btn.outline button{position:relative;border:1px solid var(--line-neutral-primary);border-radius:0}
+.select-btn.outline button+button{margin-left:-1px;border-left-color:transparent}
+.select-btn.outline button:first-child{border-radius:var(--radius-md) 0 0 var(--radius-md)}
+.select-btn.outline button:last-child{border-radius:0 var(--radius-md) var(--radius-md) 0}
+.select-btn.outline button.on{z-index:1;background:var(--surface-brand-subtle);border-color:var(--surface-brand-primary);color:var(--foreground-brand-primary);box-shadow:none}
+.select-btn.outline.solid button.on{background:var(--surface-brand-primary);border-color:var(--surface-brand-primary);color:var(--brand-label)}
+.select-btn.outline button:focus-visible{z-index:2}
+.select-btn.sm{border-radius:var(--radius-sm)}
+.select-btn.sm button{height:1.625rem;padding:0 var(--space-2-5);font-size:var(--font-size-12);border-radius:var(--radius-xs);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.select-btn.lg button{height:2.625rem;padding:0 1.125rem;font-size:var(--font-size-16);line-height:1.625rem;letter-spacing:0.0057em}
+.select-btn.outline button{height:2.5rem}
+.select-btn.outline.sm button{height:2rem}
+.select-btn.outline.sm button:first-child{border-radius:var(--radius-sm) 0 0 var(--radius-sm)}
+.select-btn.outline.sm button:last-child{border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.select-btn.outline.lg button{height:3rem}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-select-button-disabled-react" data-hl="tsx">import { SelectButton } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;SelectButton
+      label="판정"
+      options={[
+        { value: "all", label: "전체" },
+        { value: "block", label: "차단" },
+        { value: "allow", label: "허용", disabled: true },
+      ]}
+    /&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h2 id="rules">Rules</h2><dl class="kv"><dt>항상 하나</dt><dd>언제나 하나가 선택되어 있습니다. 선택을 푸는 동작은 없습니다</dd><dt>라벨</dt><dd>1~2단어로 쓰고 항목끼리 길이를 비슷하게 맞춥니다</dd><dt>키보드</dt><dd>Tab 은 묶음에 한 번만 멈춥니다. 좌우 · 상하 화살표로 옮기면 바로 고르고, 비활성은 건너뛰며 끝에서 처음으로 돌아옵니다</dd></dl><h2 id="spec">Spec</h2><div class="tablewrap"><table class=""><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Size</td><td>높이 sm 32 · md 40 · lg 48 = Button · 필드(면형은 안쪽 버튼 26 · 34 · 42 + 패딩 3 · outline 은 버튼마다 테두리 1 포함 · 이웃과 1px 겹침)</td></tr><tr><td>Container</td><td>radius/md 6 · 안쪽 버튼 radius/sm 4 · surface/neutral/secondary · outline 은 버튼마다 line/neutral/primary</td></tr><tr><td>Selected</td><td>기본 elevated + shadow-1 · outline brand 선(surface/brand/primary) + brand subtle 면 · outline solid surface/brand/primary 면 + 흰 글자</td></tr><tr><td>Label</td><td>Label 1/Normal 14 · 선택 14 SemiBold</td></tr></tbody></table></div>
+<h2 id="props">Props</h2><p>HTML 에서는 클래스와 속성으로, React 에서는 같은 이름의 prop 으로 변형과 상태를 정합니다.</p><div class="tablewrap"><table class="props"><thead><tr><th>Prop / Class</th><th>Type · Values</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><div class="prop-tags"><span class="tag ok sm">.select-btn</span></div></td><td>container</td><td>—</td><td>role=radiogroup + aria-label. 버튼 2~5개, 버튼마다 role=radio</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">.outline</span></div></td><td>boolean</td><td><div class="prop-tags"><span class="tag sm">false</span></div></td><td>아웃라인형(툴바용). 고른 버튼은 brand 선 + 옅은 brand 면</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">.solid</span></div></td><td>boolean</td><td><div class="prop-tags"><span class="tag sm">false</span></div></td><td>고른 버튼을 제품 색 면 + 흰 글자로. <code>.outline</code> 과 함께만 — React <code>solid</code></td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">.on</span></div></td><td>boolean</td><td>—</td><td>선택 항목. aria-checked=true 와 함께</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">size</span></div></td><td>sm | (md) | lg</td><td><div class="prop-tags"><span class="tag sm">md</span></div></td><td>높이 32 / 40 / 48 — Button · 필드와 같다</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">disabled</span></div></td><td>attribute</td><td>—</td><td>옵션 비활성</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">data-value</span></div></td><td>attribute</td><td>—</td><td>버튼의 값. 없으면 글자</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">ds:select</span></div></td><td>event</td><td>—</td><td>고르면 {value} — 클릭과 화살표 키 모두</td></tr></tbody></table></div>
+<h2 id="usage">Usage</h2><p><b>React</b> 제품은 디자인 시스템 패키지를 설치하고 스타일 파일을 한 번 불러오면 위 React 탭 코드를 그대로 쓸 수 있습니다. 설치 방법은 <a href="../resources/react.html">React Package</a> 에 있습니다. <b>HTML</b> 제품은 공통 스타일 파일을 연결하고, 일부만 필요하면 아래 컴포넌트 CSS 를 복사합니다. 동작이 필요하면 동작 스크립트를 함께 넣습니다. 이 페이지의 미리보기도 그 스크립트로 움직입니다. 색은 모두 <a href="../resources/design-token.html">토큰</a>을 따르므로 제품 색 하나를 고르면 나머지가 따라옵니다.</p>
+<h3>React <small style="font-weight:400;color:var(--foreground-neutral-tertiary);font-size:12px">@jiran/ds-react</small></h3><div class="code-block"><button type="button" class="copy-btn" data-copy="react-select-button" data-label="복사">복사</button><pre><code id="react-select-button">npm i @jiran/ds-react
+
+<span class="tk-cmt">// main.tsx — 앱 진입점에서 한 번</span>
+<span class="tk-kw">import</span> <span class="tk-str">"@jiran/ds-react/style.css"</span>;
+
+<span class="tk-cmt">// 컴포넌트</span>
+<span class="tk-kw">import</span> { SelectButton } <span class="tk-kw">from</span> <span class="tk-str">"@jiran/ds-react"</span>;</code></pre></div>
+<h3>HTML</h3><div class="code-block"><button type="button" class="copy-btn" data-copy="usage-select-button" data-label="복사">복사</button><pre><code id="usage-select-button"><span class="tk-cmt">&lt;!-- 1) 토큰 + 전체 컴포넌트 스타일 한 번에 연결(제품용 — 문서 레이아웃 제외). 앱 루트에 class="ds-root" --&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">link</span> <span class="tk-attr">rel</span><span class="tk-punc">=</span><span class="tk-str">"stylesheet"</span> <span class="tk-attr">href</span><span class="tk-punc">=</span><span class="tk-str">"assets/ds.css"</span><span class="tk-punc">&gt;</span>
+<span class="tk-cmt">&lt;!-- 동작(드롭다운·탭·달력·표 정렬/선택·토스트 등) — 순수 JS 한 파일. React 제품은 불필요 --&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">script</span> <span class="tk-attr">src</span><span class="tk-punc">=</span><span class="tk-str">"assets/ds.js"</span> <span class="tk-attr">defer</span><span class="tk-punc">&gt;</span><span class="tk-punc">&lt;/</span><span class="tk-tag">script</span><span class="tk-punc">&gt;</span>
+
+<span class="tk-cmt">&lt;!-- 2) 또는 아래 "Component CSS" 만 프로젝트 CSS 에 붙이고,
+        :root 토큰은 Foundations › Design Token 에서 복사 --&gt;</span></code></pre></div>
+<h3>복사본의 전제</h3><p>아래 "Component CSS" 만 붙일 때는 이 규칙들과 Pretendard(<code>assets/fonts</code>) · <code>:root</code> 토큰을 전제로 그려집니다 — <code>assets/style.css</code> 의 값 그대로입니다. 앱에 같은 규칙이 있으면 넣지 않아도 됩니다.</p><div class="code-block"><button type="button" class="copy-btn" data-copy="base-select-button" data-label="복사">복사</button><pre><code id="base-select-button"><span class="tk-tag">*</span><span class="tk-punc">{</span><span class="tk-attr">box-sizing</span><span class="tk-punc">:</span><span class="tk-str">border-box</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+body</span><span class="tk-punc">{</span><span class="tk-attr">margin</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--background-neutral-primary)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-primary)</span><span class="tk-punc">;</span><span class="tk-attr">font-family</span><span class="tk-punc">:</span><span class="tk-str">var(--font-sans)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-16)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.6</span><span class="tk-punc">;</span><span class="tk-attr">-webkit-font-smoothing</span><span class="tk-punc">:</span><span class="tk-str">antialiased</span><span class="tk-punc">;</span><span class="tk-attr">word-break</span><span class="tk-punc">:</span><span class="tk-str">keep-all</span><span class="tk-punc">;</span><span class="tk-attr">overflow-wrap</span><span class="tk-punc">:</span><span class="tk-str">break-word</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+code,kbd</span><span class="tk-punc">{</span><span class="tk-attr">font-family</span><span class="tk-punc">:</span><span class="tk-str">var(--font-sans)</span><span class="tk-punc">;</span><span class="tk-attr">font-variant-numeric</span><span class="tk-punc">:</span><span class="tk-str">tabular-nums</span><span class="tk-punc"></span><span class="tk-punc">}</span></code></pre></div>
+<h3>Component CSS <small style="font-weight:400;color:var(--foreground-neutral-tertiary);font-size:12px">.select-btn</small></h3><div class="code-block"><button type="button" class="copy-btn" data-copy="css-select-button" data-label="CSS 복사">CSS 복사</button><pre><code id="css-select-button"><span class="tk-cmt">/* JS Design System v1.0 · .select-btn · 토큰(var(--*))은 assets/style.css :root 참고 */</span><span class="tk-tag">
+.select-btn</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">inline-flex</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">0.1875rem</span><span class="tk-punc">;</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">2px</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-md)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.6</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn button</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">inline-flex</span><span class="tk-punc">;</span><span class="tk-attr">align-items</span><span class="tk-punc">:</span><span class="tk-str">center</span><span class="tk-punc">;</span><span class="tk-attr">justify-content</span><span class="tk-punc">:</span><span class="tk-str">center</span><span class="tk-punc">;</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1)</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">2.125rem</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">0 var(--space-3-5)</span><span class="tk-punc">;</span><span class="tk-attr">border</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-sm)</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">transparent</span><span class="tk-punc">;</span><span class="tk-attr">font</span><span class="tk-punc">:</span><span class="tk-str">inherit</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-14)</span><span class="tk-punc">;</span><span class="tk-attr">font-weight</span><span class="tk-punc">:</span><span class="tk-str">500</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">cursor</span><span class="tk-punc">:</span><span class="tk-str">pointer</span><span class="tk-punc">;</span><span class="tk-attr">white-space</span><span class="tk-punc">:</span><span class="tk-str">nowrap</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.375rem</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0145em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn button svg</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">1rem</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">1rem</span><span class="tk-punc">;</span><span class="tk-attr">flex</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn button:hover</span><span class="tk-punc">{</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn button.on</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-elevated-primary)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-primary)</span><span class="tk-punc">;</span><span class="tk-attr">font-weight</span><span class="tk-punc">:</span><span class="tk-str">600</span><span class="tk-punc">;</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">var(--shadow-1)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn button[disabled]</span><span class="tk-punc">{</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-disable-primary)</span><span class="tk-punc">;</span><span class="tk-attr">cursor</span><span class="tk-punc">:</span><span class="tk-str">not-allowed</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.outline</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">transparent</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.outline button</span><span class="tk-punc">{</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">relative</span><span class="tk-punc">;</span><span class="tk-attr">border</span><span class="tk-punc">:</span><span class="tk-str">1px solid var(--line-neutral-primary)</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.outline button+button</span><span class="tk-punc">{</span><span class="tk-attr">margin-left</span><span class="tk-punc">:</span><span class="tk-str">-1px</span><span class="tk-punc">;</span><span class="tk-attr">border-left-color</span><span class="tk-punc">:</span><span class="tk-str">transparent</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.outline button:first-child</span><span class="tk-punc">{</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-md) 0 0 var(--radius-md)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.outline button:last-child</span><span class="tk-punc">{</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">0 var(--radius-md) var(--radius-md) 0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.outline button.on</span><span class="tk-punc">{</span><span class="tk-attr">z-index</span><span class="tk-punc">:</span><span class="tk-str">1</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-brand-subtle)</span><span class="tk-punc">;</span><span class="tk-attr">border-color</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-brand-primary)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-brand-primary)</span><span class="tk-punc">;</span><span class="tk-attr">box-shadow</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.outline.solid button.on</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-brand-primary)</span><span class="tk-punc">;</span><span class="tk-attr">border-color</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-brand-primary)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--brand-label)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.outline button:focus-visible</span><span class="tk-punc">{</span><span class="tk-attr">z-index</span><span class="tk-punc">:</span><span class="tk-str">2</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.sm</span><span class="tk-punc">{</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-sm)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.sm button</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">1.625rem</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">0 var(--space-2-5)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-12)</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-xs)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">max(1rem,16px)</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0252em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.lg button</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">2.625rem</span><span class="tk-punc">;</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">0 1.125rem</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-16)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.625rem</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0057em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.outline button</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">2.5rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.outline.sm button</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">2rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.outline.sm button:first-child</span><span class="tk-punc">{</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-sm) 0 0 var(--radius-sm)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.outline.sm button:last-child</span><span class="tk-punc">{</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">0 var(--radius-sm) var(--radius-sm) 0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.select-btn.outline.lg button</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">3rem</span><span class="tk-punc"></span><span class="tk-punc">}</span></code></pre></div>
+    </article></div>
+  </main>
+  <aside class="toc" id="toc" aria-label="이 페이지 목차" hidden></aside>
+</div>
+</body>
+</html>

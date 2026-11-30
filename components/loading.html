@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loading · 지란지교시큐리티 Design System</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/font-jp.css">
+<script>try{var t=localStorage.getItem("jsds-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="../assets/app.js" defer></script>
+<script src="../assets/ds.js" defer></script>
+</head>
+<body data-section="components" data-page="loading" data-root="../">
+<a class="skip-link" href="#content">본문 바로가기</a>
+<header class="header">
+  <a class="brand" href="../index.html" aria-label="JS Design System 홈"><span class="logo" aria-hidden="true">JSDS<i></i></span></a>
+  <span class="ver">v1.0</span>
+  <nav class="topnav" aria-label="섹션"><a href="../home/getting-started.html" class="">Home</a><a href="../foundations/overview.html" class="">Foundations</a><a href="../components/overview.html" class="active">Components</a><a href="../patterns/overview.html" class="">Patterns</a><a href="../templates/overview.html" class="">Templates</a><a href="../resources/ui-dictionary.html" class="">Resources</a></nav>
+  <div class="header-right">
+    <div class="hmenu">
+      <button class="hbtn" id="accentBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="제품 색 선택" title="제품 색"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg><span class="dot"></span></button>
+      <div class="pop accent-pop" id="accentPop" role="menu" aria-label="제품 색" hidden></div>
+    </div>
+    <div class="hmenu">
+      <button class="hbtn" id="searchBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="검색 (/)" title="검색 (/)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg></button>
+      <div class="pop search-pop" id="searchPop" hidden>
+        <label class="search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"/><path d="M21 21l-6 -6"/></svg><input id="q" type="search" placeholder="컴포넌트 · 패턴 검색" aria-label="사이트 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list"></label>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="검색 결과" hidden></div>
+        <div class="sr-only" id="searchStatus" role="status"></div>
+      </div>
+    </div>
+    <div class="hmenu">
+      <button class="hbtn" id="themeBtn" type="button" aria-label="테마 전환" title="테마 전환"><span class="i-sun"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656"/><path d="M6.343 17.657l-1.414 1.414"/><path d="M6.343 6.343l-1.414 -1.414"/><path d="M17.657 6.343l1.414 -1.414"/><path d="M17.657 17.657l1.414 1.414"/><path d="M4 12h-2"/><path d="M12 4v-2"/><path d="M20 12h2"/><path d="M12 20v2"/></svg></span><span class="i-moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"/></svg></span></button>
+    </div>
+    <div class="hmenu hmenu-nav">
+      <button class="hbtn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="메뉴" title="메뉴"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l16 0"/><path d="M4 12l16 0"/><path d="M4 18l16 0"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer-dim" id="menuDim" hidden></div>
+<div class="drawer" id="menuPop" role="dialog" aria-label="메뉴" hidden></div>
+<div class="shell">
+  <aside class="sidebar"><nav class="nav" aria-label="서브메뉴"><a href="../components/overview.html">Overview</a><a href="../components/accordion.html">Accordion</a><a href="../components/avatar.html">Avatar</a><a href="../components/breadcrumb.html">Breadcrumb</a><a href="../components/button.html">Button</a><a href="../components/card.html">Card</a><a href="../components/code.html">Code</a><a href="../components/command-palette.html">Command Palette</a><a href="../components/copy-field.html">Copy Field</a><a href="../components/data-visual.html">Data Visual</a><a href="../components/date-picker.html">Date Picker</a><a href="../components/divider.html">Divider</a><a href="../components/dropdown.html">Dropdown</a><a href="../components/empty-state.html">Empty State</a><a href="../components/file-upload.html">File Upload</a><a href="../components/form.html">Form</a><a href="../components/indicator.html">Indicator</a><a href="../components/item-tile.html">Item Tile</a><a href="../components/kbd.html">Kbd</a><a href="../components/link.html">Link</a><a href="../components/list.html">List</a><a href="../components/loading.html" class="active">Loading</a><a href="../components/navigation.html">Navigation</a><a href="../components/notification.html">Notification</a><a href="../components/notification-center.html">Notification Center</a><a href="../components/number-input.html">Number Input</a><a href="../components/page-header.html">Page Header</a><a href="../components/pagination.html">Pagination</a><a href="../components/popup.html">Popup</a><h5>Selection Controls</h5><a href="../components/checkbox.html">Checkbox</a><a href="../components/chip.html">Chip</a><a href="../components/combobox.html">Combobox</a><a href="../components/radio-button.html">Radio Button</a><a href="../components/select-button.html">Select Button</a><a href="../components/search.html">Search</a><a href="../components/select.html">Select</a><a href="../components/side-panel.html">Side Panel</a><a href="../components/slider.html">Slider</a><a href="../components/steps.html">Steps</a><a href="../components/switch.html">Switch</a><a href="../components/tab.html">Tab</a><h5>Table</h5><a href="../components/data-table.html">Data Table</a><a href="../components/table.html">Table</a><a href="../components/tag.html">Tag</a><a href="../components/text-field.html">Text Field</a><a href="../components/time-picker.html">Time Picker</a><a href="../components/tooltip.html">Tooltip</a><a href="../components/top-navigation.html">Top Navigation</a><a href="../components/tree.html">Tree</a></nav><div class="sidebar-foot">v1.0 · 지란지교시큐리티 기획실 디자인팀</div></aside>
+  <main class="main">
+    <div class="page"><article id="content">
+<h1>Loading</h1><p class="lead">기다리는 동안의 상태를 알립니다. 영역의 첫 로딩은 Skeleton, 짧은 동작은 Spinner, 진행률을 알면 Progress 를 씁니다.</p><dl class="kv"><dt>언제 쓰는가</dt><dd>어떤 표시를 쓸지는 기다리는 시간으로 고르고, 그 기준은 <a href="../foundations/interaction.html">Interaction</a> 의 Loading 표를 따릅니다.</dd><dt>Placement</dt><dd>Skeleton 은 콘텐츠 자리 그대로, Spinner 는 영역 중앙</dd></dl>
+<h2 id="default">Default</h2><p>기본 크기 24px 의 스피너입니다.</p><section class="example" id="ex-loading-default">
+<div class="example-preview panel"><span class="spinner" role="status" aria-label="이벤트 불러오는 중"></span></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-loading-default-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-loading-default-html" data-hl="html">&lt;span class="spinner" role="status" aria-label="이벤트 불러오는 중"&gt;&lt;/span&gt;</code></pre><div class="code-head"><span>CSS · .spinner, .spinner-wrap, .skeleton, .skeleton-row, .progress, .progress-row</span><button type="button" data-copy="ex-loading-default-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-loading-default-css" data-hl="css">/* JS Design System v1.0 · .spinner, .spinner-wrap, .skeleton, .skeleton-row, .progress, .progress-row · 토큰(var(--*))은 assets/style.css :root 참고 */
+.tree-toggle .spinner{width:0.75rem;height:0.75rem;border-width:2px}
+.spinner{display:inline-block;width:1.5rem;height:1.5rem;border:3px solid var(--line-neutral-secondary);border-top-color:var(--surface-brand-primary);border-radius:50%;animation:spin .8s linear infinite;line-height:1.6}
+.spinner.sm{width:1rem;height:1rem;border-width:2px}
+.spinner.lg{width:2.5rem;height:2.5rem;border-width:4px}
+.spinner-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:var(--space-3);font-size:var(--font-size-12);color:var(--foreground-neutral-tertiary);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.skeleton{display:block;height:0.875rem;border-radius:var(--radius-md);background:var(--surface-neutral-strong);position:relative;overflow:hidden;line-height:1.6}
+.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--background-neutral-secondary),transparent);transform:translateX(-100%);animation:shimmer 1.4s infinite}
+.skeleton.title{height:1.25rem;width:40%}
+.skeleton.text{width:100%}
+.skeleton.text.short{width:70%}
+.skeleton.circle{width:2.5rem;height:2.5rem;border-radius:50%;flex:none}
+.skeleton.rect{height:7.5rem;border-radius:var(--radius-md)}
+.skeleton-row{display:flex;align-items:center;gap:var(--space-3);width:100%;line-height:1.6}
+.skeleton-row .lines{flex:1;display:flex;flex-direction:column;gap:var(--space-2)}
+.spinner[data-delay]{animation:spin .8s linear infinite,ds-delay 0s var(--ds-delay,1s) both}
+.skeleton[data-delay]{animation:ds-delay 0s var(--ds-delay,1s) both}
+.spinner-wrap[data-delay],.skeleton-row[data-delay]{animation:ds-delay 0s var(--ds-delay,1s) both}
+.progress{width:100%;height:0.5rem;border-radius:var(--radius-full);background:var(--surface-neutral-strong);overflow:hidden;line-height:1.6}
+.progress i{display:block;width:100%;height:100%;translate:calc(var(--p,100%) - 100%) 0;background:var(--foreground-brand-primary);border-radius:var(--radius-full);transition:translate var(--motion-base)}
+.progress.sm{height:0.25rem}
+.progress.success i{background:var(--foreground-positive-primary)}
+.progress.danger i{background:var(--foreground-negative-primary)}
+.progress-row{display:flex;flex-direction:column;gap:var(--space-1-5);width:100%;font-size:var(--font-size-12);color:var(--foreground-neutral-secondary);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.progress-row .row{display:flex;justify-content:space-between}
+.tbl .row-detail .spinner-wrap{flex-direction:row;font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.progress-list .progress-row{gap:var(--space-2)}
+.progress-list .progress-row .row b{font-weight:600;color:var(--foreground-neutral-primary)}
+.progress-list .progress-row .row .target{color:var(--foreground-neutral-tertiary);margin-left:var(--space-1)}
+.progress-list .progress{border-radius:0;background:var(--chart-mono-track)}
+.progress-list .progress i{background:var(--chart-mono-1);border-radius:0}
+.progress-list .progress-row .row{font-variant-numeric:tabular-nums}
+.chart-state &gt; .skeleton.rect{height:100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ds-delay{from{visibility:hidden}to{visibility:visible}}
+@keyframes shimmer{to{transform:translateX(100%)}}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-loading-default-react" data-hl="tsx">import { Spinner } from "@jiran/ds-react";
+
+export default function Example() {
+  return &lt;Spinner label="이벤트 불러오는 중" /&gt;;
+}</code></pre></div>
+</div>
+</section><h2 id="variant">Variant</h2><h3 id="ex-spinner">Spinner</h3><p>크기는 작게 16px · 기본 24px · 크게 40px 입니다. 버튼 안에서는 Spinner 대신 Button 의 로딩 상태를 씁니다.</p><section class="example" id="ex-loading-spinner">
+<div class="example-preview panel"><span class="spinner sm" role="status" aria-label="목록 불러오는 중"></span>
+<span class="spinner" role="status" aria-label="정책 불러오는 중"></span>
+<span class="spinner lg" role="status" aria-label="보고서 만드는 중"></span>
+<div class="spinner-wrap" role="status"><span class="spinner"></span>이벤트를 불러오는 중…</div></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-loading-spinner-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-loading-spinner-html" data-hl="html">&lt;span class="spinner sm" role="status" aria-label="목록 불러오는 중"&gt;&lt;/span&gt;
+&lt;span class="spinner" role="status" aria-label="정책 불러오는 중"&gt;&lt;/span&gt;
+&lt;span class="spinner lg" role="status" aria-label="보고서 만드는 중"&gt;&lt;/span&gt;
+&lt;div class="spinner-wrap" role="status"&gt;&lt;span class="spinner"&gt;&lt;/span&gt;이벤트를 불러오는 중…&lt;/div&gt;</code></pre><div class="code-head"><span>CSS · .spinner, .spinner-wrap, .skeleton, .skeleton-row, .progress, .progress-row</span><button type="button" data-copy="ex-loading-spinner-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-loading-spinner-css" data-hl="css">/* JS Design System v1.0 · .spinner, .spinner-wrap, .skeleton, .skeleton-row, .progress, .progress-row · 토큰(var(--*))은 assets/style.css :root 참고 */
+.tree-toggle .spinner{width:0.75rem;height:0.75rem;border-width:2px}
+.spinner{display:inline-block;width:1.5rem;height:1.5rem;border:3px solid var(--line-neutral-secondary);border-top-color:var(--surface-brand-primary);border-radius:50%;animation:spin .8s linear infinite;line-height:1.6}
+.spinner.sm{width:1rem;height:1rem;border-width:2px}
+.spinner.lg{width:2.5rem;height:2.5rem;border-width:4px}
+.spinner-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:var(--space-3);font-size:var(--font-size-12);color:var(--foreground-neutral-tertiary);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.skeleton{display:block;height:0.875rem;border-radius:var(--radius-md);background:var(--surface-neutral-strong);position:relative;overflow:hidden;line-height:1.6}
+.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--background-neutral-secondary),transparent);transform:translateX(-100%);animation:shimmer 1.4s infinite}
+.skeleton.title{height:1.25rem;width:40%}
+.skeleton.text{width:100%}
+.skeleton.text.short{width:70%}
+.skeleton.circle{width:2.5rem;height:2.5rem;border-radius:50%;flex:none}
+.skeleton.rect{height:7.5rem;border-radius:var(--radius-md)}
+.skeleton-row{display:flex;align-items:center;gap:var(--space-3);width:100%;line-height:1.6}
+.skeleton-row .lines{flex:1;display:flex;flex-direction:column;gap:var(--space-2)}
+.spinner[data-delay]{animation:spin .8s linear infinite,ds-delay 0s var(--ds-delay,1s) both}
+.skeleton[data-delay]{animation:ds-delay 0s var(--ds-delay,1s) both}
+.spinner-wrap[data-delay],.skeleton-row[data-delay]{animation:ds-delay 0s var(--ds-delay,1s) both}
+.progress{width:100%;height:0.5rem;border-radius:var(--radius-full);background:var(--surface-neutral-strong);overflow:hidden;line-height:1.6}
+.progress i{display:block;width:100%;height:100%;translate:calc(var(--p,100%) - 100%) 0;background:var(--foreground-brand-primary);border-radius:var(--radius-full);transition:translate var(--motion-base)}
+.progress.sm{height:0.25rem}
+.progress.success i{background:var(--foreground-positive-primary)}
+.progress.danger i{background:var(--foreground-negative-primary)}
+.progress-row{display:flex;flex-direction:column;gap:var(--space-1-5);width:100%;font-size:var(--font-size-12);color:var(--foreground-neutral-secondary);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.progress-row .row{display:flex;justify-content:space-between}
+.tbl .row-detail .spinner-wrap{flex-direction:row;font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.progress-list .progress-row{gap:var(--space-2)}
+.progress-list .progress-row .row b{font-weight:600;color:var(--foreground-neutral-primary)}
+.progress-list .progress-row .row .target{color:var(--foreground-neutral-tertiary);margin-left:var(--space-1)}
+.progress-list .progress{border-radius:0;background:var(--chart-mono-track)}
+.progress-list .progress i{background:var(--chart-mono-1);border-radius:0}
+.progress-list .progress-row .row{font-variant-numeric:tabular-nums}
+.chart-state &gt; .skeleton.rect{height:100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ds-delay{from{visibility:hidden}to{visibility:visible}}
+@keyframes shimmer{to{transform:translateX(100%)}}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-loading-spinner-react" data-hl="tsx">import { Spinner } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;&gt;
+      &lt;Spinner size="sm" label="목록 불러오는 중" /&gt;
+      &lt;Spinner label="정책 불러오는 중" /&gt;
+      &lt;Spinner size="lg" label="보고서 만드는 중" /&gt;
+      &lt;Spinner&gt;이벤트를 불러오는 중…&lt;/Spinner&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h3 id="ex-skeleton">Skeleton</h3><p>완성될 콘텐츠의 형태를 미리 보여 줍니다. 목록과 카드를 처음 불러올 때 씁니다.</p><section class="example" id="ex-loading-skeleton">
+<div class="example-preview panel"><div style="width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px" aria-busy="true">
+  <div class="skeleton-row"><span class="skeleton circle"></span><div class="lines"><span class="skeleton title"></span><span class="skeleton text"></span></div></div>
+  <div class="skeleton-row"><span class="skeleton circle"></span><div class="lines"><span class="skeleton title"></span><span class="skeleton text short"></span></div></div>
+  <span class="skeleton rect"></span>
+</div></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-loading-skeleton-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-loading-skeleton-html" data-hl="html">&lt;div style="width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px" aria-busy="true"&gt;
+  &lt;div class="skeleton-row"&gt;&lt;span class="skeleton circle"&gt;&lt;/span&gt;&lt;div class="lines"&gt;&lt;span class="skeleton title"&gt;&lt;/span&gt;&lt;span class="skeleton text"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="skeleton-row"&gt;&lt;span class="skeleton circle"&gt;&lt;/span&gt;&lt;div class="lines"&gt;&lt;span class="skeleton title"&gt;&lt;/span&gt;&lt;span class="skeleton text short"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;span class="skeleton rect"&gt;&lt;/span&gt;
+&lt;/div&gt;</code></pre><div class="code-head"><span>CSS · .spinner, .spinner-wrap, .skeleton, .skeleton-row, .progress, .progress-row</span><button type="button" data-copy="ex-loading-skeleton-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-loading-skeleton-css" data-hl="css">/* JS Design System v1.0 · .spinner, .spinner-wrap, .skeleton, .skeleton-row, .progress, .progress-row · 토큰(var(--*))은 assets/style.css :root 참고 */
+.tree-toggle .spinner{width:0.75rem;height:0.75rem;border-width:2px}
+.spinner{display:inline-block;width:1.5rem;height:1.5rem;border:3px solid var(--line-neutral-secondary);border-top-color:var(--surface-brand-primary);border-radius:50%;animation:spin .8s linear infinite;line-height:1.6}
+.spinner.sm{width:1rem;height:1rem;border-width:2px}
+.spinner.lg{width:2.5rem;height:2.5rem;border-width:4px}
+.spinner-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:var(--space-3);font-size:var(--font-size-12);color:var(--foreground-neutral-tertiary);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.skeleton{display:block;height:0.875rem;border-radius:var(--radius-md);background:var(--surface-neutral-strong);position:relative;overflow:hidden;line-height:1.6}
+.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--background-neutral-secondary),transparent);transform:translateX(-100%);animation:shimmer 1.4s infinite}
+.skeleton.title{height:1.25rem;width:40%}
+.skeleton.text{width:100%}
+.skeleton.text.short{width:70%}
+.skeleton.circle{width:2.5rem;height:2.5rem;border-radius:50%;flex:none}
+.skeleton.rect{height:7.5rem;border-radius:var(--radius-md)}
+.skeleton-row{display:flex;align-items:center;gap:var(--space-3);width:100%;line-height:1.6}
+.skeleton-row .lines{flex:1;display:flex;flex-direction:column;gap:var(--space-2)}
+.spinner[data-delay]{animation:spin .8s linear infinite,ds-delay 0s var(--ds-delay,1s) both}
+.skeleton[data-delay]{animation:ds-delay 0s var(--ds-delay,1s) both}
+.spinner-wrap[data-delay],.skeleton-row[data-delay]{animation:ds-delay 0s var(--ds-delay,1s) both}
+.progress{width:100%;height:0.5rem;border-radius:var(--radius-full);background:var(--surface-neutral-strong);overflow:hidden;line-height:1.6}
+.progress i{display:block;width:100%;height:100%;translate:calc(var(--p,100%) - 100%) 0;background:var(--foreground-brand-primary);border-radius:var(--radius-full);transition:translate var(--motion-base)}
+.progress.sm{height:0.25rem}
+.progress.success i{background:var(--foreground-positive-primary)}
+.progress.danger i{background:var(--foreground-negative-primary)}
+.progress-row{display:flex;flex-direction:column;gap:var(--space-1-5);width:100%;font-size:var(--font-size-12);color:var(--foreground-neutral-secondary);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.progress-row .row{display:flex;justify-content:space-between}
+.tbl .row-detail .spinner-wrap{flex-direction:row;font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.progress-list .progress-row{gap:var(--space-2)}
+.progress-list .progress-row .row b{font-weight:600;color:var(--foreground-neutral-primary)}
+.progress-list .progress-row .row .target{color:var(--foreground-neutral-tertiary);margin-left:var(--space-1)}
+.progress-list .progress{border-radius:0;background:var(--chart-mono-track)}
+.progress-list .progress i{background:var(--chart-mono-1);border-radius:0}
+.progress-list .progress-row .row{font-variant-numeric:tabular-nums}
+.chart-state &gt; .skeleton.rect{height:100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ds-delay{from{visibility:hidden}to{visibility:visible}}
+@keyframes shimmer{to{transform:translateX(100%)}}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-loading-skeleton-react" data-hl="tsx">import { Skeleton, SkeletonRow } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;div style={{ width: "100%", maxWidth: 520, display: "flex", flexDirection: "column", gap: 14 }} aria-busy="true"&gt;
+      &lt;SkeletonRow avatar lines={["title", "text"]} /&gt;
+      &lt;SkeletonRow avatar lines={["title", "short"]} /&gt;
+      &lt;Skeleton variant="rect" /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h3 id="ex-delay">Delay</h3><p>지연 옵션을 켜면 1초 동안 자리만 지키고 보이지 않습니다. 그 안에 끝나면 아무것도 깜빡이지 않습니다. 기다리는 시간은 바꿀 수 있고, 아래 줄은 0.3초로 줄인 모습입니다.</p><section class="example" id="ex-loading-delay">
+<div class="example-preview panel"><span class="spinner" data-delay="" role="status" aria-label="정책 불러오는 중"></span>
+<div style="width:100%;max-width:520px" aria-busy="true"><div class="skeleton-row" data-delay="" style="--ds-delay:300ms"><span class="skeleton circle"></span><div class="lines"><span class="skeleton title"></span><span class="skeleton text"></span></div></div></div></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-loading-delay-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-loading-delay-html" data-hl="html">&lt;span class="spinner" data-delay role="status" aria-label="정책 불러오는 중"&gt;&lt;/span&gt;
+&lt;div style="width:100%;max-width:520px" aria-busy="true"&gt;&lt;div class="skeleton-row" data-delay style="--ds-delay:300ms"&gt;&lt;span class="skeleton circle"&gt;&lt;/span&gt;&lt;div class="lines"&gt;&lt;span class="skeleton title"&gt;&lt;/span&gt;&lt;span class="skeleton text"&gt;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</code></pre><div class="code-head"><span>CSS · .spinner, .spinner-wrap, .skeleton, .skeleton-row, .progress, .progress-row</span><button type="button" data-copy="ex-loading-delay-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-loading-delay-css" data-hl="css">/* JS Design System v1.0 · .spinner, .spinner-wrap, .skeleton, .skeleton-row, .progress, .progress-row · 토큰(var(--*))은 assets/style.css :root 참고 */
+.tree-toggle .spinner{width:0.75rem;height:0.75rem;border-width:2px}
+.spinner{display:inline-block;width:1.5rem;height:1.5rem;border:3px solid var(--line-neutral-secondary);border-top-color:var(--surface-brand-primary);border-radius:50%;animation:spin .8s linear infinite;line-height:1.6}
+.spinner.sm{width:1rem;height:1rem;border-width:2px}
+.spinner.lg{width:2.5rem;height:2.5rem;border-width:4px}
+.spinner-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:var(--space-3);font-size:var(--font-size-12);color:var(--foreground-neutral-tertiary);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.skeleton{display:block;height:0.875rem;border-radius:var(--radius-md);background:var(--surface-neutral-strong);position:relative;overflow:hidden;line-height:1.6}
+.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--background-neutral-secondary),transparent);transform:translateX(-100%);animation:shimmer 1.4s infinite}
+.skeleton.title{height:1.25rem;width:40%}
+.skeleton.text{width:100%}
+.skeleton.text.short{width:70%}
+.skeleton.circle{width:2.5rem;height:2.5rem;border-radius:50%;flex:none}
+.skeleton.rect{height:7.5rem;border-radius:var(--radius-md)}
+.skeleton-row{display:flex;align-items:center;gap:var(--space-3);width:100%;line-height:1.6}
+.skeleton-row .lines{flex:1;display:flex;flex-direction:column;gap:var(--space-2)}
+.spinner[data-delay]{animation:spin .8s linear infinite,ds-delay 0s var(--ds-delay,1s) both}
+.skeleton[data-delay]{animation:ds-delay 0s var(--ds-delay,1s) both}
+.spinner-wrap[data-delay],.skeleton-row[data-delay]{animation:ds-delay 0s var(--ds-delay,1s) both}
+.progress{width:100%;height:0.5rem;border-radius:var(--radius-full);background:var(--surface-neutral-strong);overflow:hidden;line-height:1.6}
+.progress i{display:block;width:100%;height:100%;translate:calc(var(--p,100%) - 100%) 0;background:var(--foreground-brand-primary);border-radius:var(--radius-full);transition:translate var(--motion-base)}
+.progress.sm{height:0.25rem}
+.progress.success i{background:var(--foreground-positive-primary)}
+.progress.danger i{background:var(--foreground-negative-primary)}
+.progress-row{display:flex;flex-direction:column;gap:var(--space-1-5);width:100%;font-size:var(--font-size-12);color:var(--foreground-neutral-secondary);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.progress-row .row{display:flex;justify-content:space-between}
+.tbl .row-detail .spinner-wrap{flex-direction:row;font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.progress-list .progress-row{gap:var(--space-2)}
+.progress-list .progress-row .row b{font-weight:600;color:var(--foreground-neutral-primary)}
+.progress-list .progress-row .row .target{color:var(--foreground-neutral-tertiary);margin-left:var(--space-1)}
+.progress-list .progress{border-radius:0;background:var(--chart-mono-track)}
+.progress-list .progress i{background:var(--chart-mono-1);border-radius:0}
+.progress-list .progress-row .row{font-variant-numeric:tabular-nums}
+.chart-state &gt; .skeleton.rect{height:100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ds-delay{from{visibility:hidden}to{visibility:visible}}
+@keyframes shimmer{to{transform:translateX(100%)}}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-loading-delay-react" data-hl="tsx">import { SkeletonRow, Spinner } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;&gt;
+      &lt;Spinner delay label="정책 불러오는 중" /&gt;
+      &lt;div style={{ width: "100%", maxWidth: 520 }} aria-busy="true"&gt;
+        &lt;SkeletonRow delay={300} avatar lines={["title", "text"]} /&gt;
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h3 id="ex-progress">Progress</h3><p>배포나 검사처럼 진행률을 아는 작업에 씁니다. 끝나면 성공 색, 실패하면 위험 색으로 칠합니다.</p><section class="example" id="ex-loading-progress">
+<div class="example-preview panel"><div style="width:100%;max-width:480px;display:flex;flex-direction:column;gap:20px">
+  <div class="progress-row"><div class="row"><span>정책 배포 중</span><span>842 / 1,284</span></div><div class="progress" role="progressbar" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100" aria-label="정책 배포 중"><i style="--p:66%"></i></div></div>
+  <div class="progress-row"><div class="row"><span>전체 검사 완료</span><span>100%</span></div><div class="progress success" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="전체 검사 완료"><i style="--p:100%"></i></div></div>
+  <div class="progress-row"><div class="row"><span>업데이트 실패</span><span>38%</span></div><div class="progress danger" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" aria-label="업데이트 실패"><i style="--p:38%"></i></div></div>
+</div></div>
+<div class="example-bar"><div class="code-tabs" role="tablist"><button type="button" class="on" data-tab="html" role="tab" aria-selected="true">HTML+CSS</button><button type="button" data-tab="react" role="tab" aria-selected="false">React</button></div><div class="example-actions"><button type="button" data-copy="ex-loading-progress-html" data-label="복사">복사</button><button type="button" data-toggle="" aria-expanded="false">코드 보기</button></div></div>
+<div class="example-code" hidden="">
+<div data-pane="html"><div class="code-head"><span>HTML</span></div><pre><code id="ex-loading-progress-html" data-hl="html">&lt;div style="width:100%;max-width:480px;display:flex;flex-direction:column;gap:20px"&gt;
+  &lt;div class="progress-row"&gt;&lt;div class="row"&gt;&lt;span&gt;정책 배포 중&lt;/span&gt;&lt;span&gt;842 / 1,284&lt;/span&gt;&lt;/div&gt;&lt;div class="progress" role="progressbar" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100" aria-label="정책 배포 중"&gt;&lt;i style="--p:66%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="progress-row"&gt;&lt;div class="row"&gt;&lt;span&gt;전체 검사 완료&lt;/span&gt;&lt;span&gt;100%&lt;/span&gt;&lt;/div&gt;&lt;div class="progress success" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="전체 검사 완료"&gt;&lt;i style="--p:100%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="progress-row"&gt;&lt;div class="row"&gt;&lt;span&gt;업데이트 실패&lt;/span&gt;&lt;span&gt;38%&lt;/span&gt;&lt;/div&gt;&lt;div class="progress danger" role="progressbar" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100" aria-label="업데이트 실패"&gt;&lt;i style="--p:38%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre><div class="code-head"><span>CSS · .spinner, .spinner-wrap, .skeleton, .skeleton-row, .progress, .progress-row</span><button type="button" data-copy="ex-loading-progress-css" data-label="CSS 복사">CSS 복사</button></div><pre><code id="ex-loading-progress-css" data-hl="css">/* JS Design System v1.0 · .spinner, .spinner-wrap, .skeleton, .skeleton-row, .progress, .progress-row · 토큰(var(--*))은 assets/style.css :root 참고 */
+.tree-toggle .spinner{width:0.75rem;height:0.75rem;border-width:2px}
+.spinner{display:inline-block;width:1.5rem;height:1.5rem;border:3px solid var(--line-neutral-secondary);border-top-color:var(--surface-brand-primary);border-radius:50%;animation:spin .8s linear infinite;line-height:1.6}
+.spinner.sm{width:1rem;height:1rem;border-width:2px}
+.spinner.lg{width:2.5rem;height:2.5rem;border-width:4px}
+.spinner-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:var(--space-3);font-size:var(--font-size-12);color:var(--foreground-neutral-tertiary);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.skeleton{display:block;height:0.875rem;border-radius:var(--radius-md);background:var(--surface-neutral-strong);position:relative;overflow:hidden;line-height:1.6}
+.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--background-neutral-secondary),transparent);transform:translateX(-100%);animation:shimmer 1.4s infinite}
+.skeleton.title{height:1.25rem;width:40%}
+.skeleton.text{width:100%}
+.skeleton.text.short{width:70%}
+.skeleton.circle{width:2.5rem;height:2.5rem;border-radius:50%;flex:none}
+.skeleton.rect{height:7.5rem;border-radius:var(--radius-md)}
+.skeleton-row{display:flex;align-items:center;gap:var(--space-3);width:100%;line-height:1.6}
+.skeleton-row .lines{flex:1;display:flex;flex-direction:column;gap:var(--space-2)}
+.spinner[data-delay]{animation:spin .8s linear infinite,ds-delay 0s var(--ds-delay,1s) both}
+.skeleton[data-delay]{animation:ds-delay 0s var(--ds-delay,1s) both}
+.spinner-wrap[data-delay],.skeleton-row[data-delay]{animation:ds-delay 0s var(--ds-delay,1s) both}
+.progress{width:100%;height:0.5rem;border-radius:var(--radius-full);background:var(--surface-neutral-strong);overflow:hidden;line-height:1.6}
+.progress i{display:block;width:100%;height:100%;translate:calc(var(--p,100%) - 100%) 0;background:var(--foreground-brand-primary);border-radius:var(--radius-full);transition:translate var(--motion-base)}
+.progress.sm{height:0.25rem}
+.progress.success i{background:var(--foreground-positive-primary)}
+.progress.danger i{background:var(--foreground-negative-primary)}
+.progress-row{display:flex;flex-direction:column;gap:var(--space-1-5);width:100%;font-size:var(--font-size-12);color:var(--foreground-neutral-secondary);line-height:max(1rem,16px);letter-spacing:0.0252em}
+.progress-row .row{display:flex;justify-content:space-between}
+.tbl .row-detail .spinner-wrap{flex-direction:row;font-size:var(--font-size-14);line-height:1.375rem;letter-spacing:0.0145em}
+.progress-list .progress-row{gap:var(--space-2)}
+.progress-list .progress-row .row b{font-weight:600;color:var(--foreground-neutral-primary)}
+.progress-list .progress-row .row .target{color:var(--foreground-neutral-tertiary);margin-left:var(--space-1)}
+.progress-list .progress{border-radius:0;background:var(--chart-mono-track)}
+.progress-list .progress i{background:var(--chart-mono-1);border-radius:0}
+.progress-list .progress-row .row{font-variant-numeric:tabular-nums}
+.chart-state &gt; .skeleton.rect{height:100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ds-delay{from{visibility:hidden}to{visibility:visible}}
+@keyframes shimmer{to{transform:translateX(100%)}}</code></pre></div>
+<div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react</span></div><pre><code id="ex-loading-progress-react" data-hl="tsx">import { Progress } from "@jiran/ds-react";
+
+export default function Example() {
+  return (
+    &lt;div style={{ width: "100%", maxWidth: 480, display: "flex", flexDirection: "column", gap: 20 }}&gt;
+      &lt;Progress label="정책 배포 중" value={842} max={1284} valueText="842 / 1,284" /&gt;
+      &lt;Progress label="전체 검사 완료" value={100} tone="success" /&gt;
+      &lt;Progress label="업데이트 실패" value={38} tone="danger" /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre></div>
+</div>
+</section><h2 id="rules">Rules</h2><dl class="kv"><dt>1초 미만</dt><dd>금방 끝날 수도 있는 기다림에는 지연 옵션을 켭니다. 1초 안에 끝나면 표시가 나타나지 않아 깜빡이지 않습니다. 한 번 보이면 0.5초는 유지합니다.</dd><dt>누른 반응</dt><dd>버튼의 로딩 표시와 Switch 의 처리 중 표시는 지연 없이 바로 보입니다. 누른 반응이 바로 보여야 두 번 누르지 않습니다.</dd><dt>Spinner 이름</dt><dd>Spinner 의 이름에는 '불러오는 중' 만 쓰지 않고 실제 작업을 적습니다.</dd><dt>Skeleton</dt><dd>완성될 콘텐츠의 크기와 모양에 맞춥니다.</dd><dt>Progress</dt><dd>진행률을 알 때만 씁니다. 진행 값은 꼭 넣습니다. 끝을 알 수 없는 진행 막대는 제공하지 않으므로 그때는 Spinner 를 씁니다.</dd><dt>오래 걸리는 작업</dt><dd>10초 넘게 걸릴 것 같으면 진행 막대나 진행 문구로 얼마나 남았는지 알리고, 취소하거나 백그라운드로 돌릴 길을 제공합니다. Spinner 만 오래 돌면 멈춘 것인지 알 수 없습니다.</dd><dt>줄인 모션</dt><dd>모션을 줄이는 설정에서도 Spinner, 버튼의 로딩 표시, Switch 의 처리 중 표시는 계속 돕니다. 멈춘 스피너는 고장으로 보이기 때문입니다. Skeleton 과 맥박 표시는 멈춥니다.</dd></dl><h2 id="spec">Spec</h2><div class="tablewrap"><table class=""><thead><tr><th>Property</th><th>Value</th></tr></thead><tbody><tr><td>Size</td><td>Spinner 16/24/40 · Skeleton 행 14 · Progress 8 (sm 4)</td></tr><tr><td>Container</td><td>Skeleton radius 6 · Progress radius/full</td></tr><tr><td>Label</td><td>문구 12 Regular — 스피너 tertiary · 진행 secondary</td></tr></tbody></table></div>
+<h2 id="props">Props</h2><p>HTML 에서는 클래스와 속성으로, React 에서는 같은 이름의 prop 으로 변형과 상태를 정합니다.</p><div class="tablewrap"><table class="props"><thead><tr><th>Prop / Class</th><th>Type · Values</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><div class="prop-tags"><span class="tag ok sm">.spinner</span></div></td><td>span</td><td>—</td><td>role=status · aria-label 은 실제 작업. sm | (md) | lg</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">.skeleton</span></div></td><td>span</td><td>—</td><td>.title | .text(.short) | .circle | .rect. 컨테이너에 aria-busy</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">.progress</span></div></td><td>div</td><td>—</td><td>role=progressbar aria-valuenow. i 의 width 가 진행률</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">tone</span></div></td><td>.success | .danger</td><td><div class="prop-tags"><span class="tag sm">accent</span></div></td><td>완료 / 실패</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">.sm</span></div></td><td>boolean</td><td><div class="prop-tags"><span class="tag sm">false</span></div></td><td>높이 4</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">data-delay</span></div></td><td>attr</td><td>—</td><td>.spinner · .spinner-wrap · .skeleton · .skeleton-row 에. <code>--ds-delay</code>(기본 1s) 동안 자리를 지킨 채 보이지 않는다 — 줄인 모션에서도. React <code>delay</code>(true | ms)</td></tr><tr><td><div class="prop-tags"><span class="tag ok sm">DS.loading.start(el, {delay, min})</span><span class="tag ok sm">stop(el)</span></div></td><td>function</td><td><div class="prop-tags"><span class="tag sm">1000 · 500 ms</span></div></td><td>보일지를 정한다 — delay 안에 stop 하면 끝내 안 보이고, 보였으면 min 을 채운 뒤 숨긴다(el.hidden). stop 은 숨긴 뒤 풀리는 Promise. 이 요소에는 data-delay 를 달지 않는다. React <code>useLoadingDelay(loading, {delay, minDuration})</code></td></tr></tbody></table></div>
+<h2 id="usage">Usage</h2><p><b>React</b> 제품은 디자인 시스템 패키지를 설치하고 스타일 파일을 한 번 불러오면 위 React 탭 코드를 그대로 쓸 수 있습니다. 설치 방법은 <a href="../resources/react.html">React Package</a> 에 있습니다. <b>HTML</b> 제품은 공통 스타일 파일을 연결하고, 일부만 필요하면 아래 컴포넌트 CSS 를 복사합니다. 동작이 필요하면 동작 스크립트를 함께 넣습니다. 이 페이지의 미리보기도 그 스크립트로 움직입니다. 색은 모두 <a href="../resources/design-token.html">토큰</a>을 따르므로 제품 색 하나를 고르면 나머지가 따라옵니다.</p>
+<h3>React <small style="font-weight:400;color:var(--foreground-neutral-tertiary);font-size:12px">@jiran/ds-react</small></h3><div class="code-block"><button type="button" class="copy-btn" data-copy="react-loading" data-label="복사">복사</button><pre><code id="react-loading">npm i @jiran/ds-react
+
+<span class="tk-cmt">// main.tsx — 앱 진입점에서 한 번</span>
+<span class="tk-kw">import</span> <span class="tk-str">"@jiran/ds-react/style.css"</span>;
+
+<span class="tk-cmt">// 컴포넌트</span>
+<span class="tk-kw">import</span> { Spinner, Skeleton, SkeletonRow, Progress } <span class="tk-kw">from</span> <span class="tk-str">"@jiran/ds-react"</span>;</code></pre></div>
+<h3>HTML</h3><div class="code-block"><button type="button" class="copy-btn" data-copy="usage-loading" data-label="복사">복사</button><pre><code id="usage-loading"><span class="tk-cmt">&lt;!-- 1) 토큰 + 전체 컴포넌트 스타일 한 번에 연결(제품용 — 문서 레이아웃 제외). 앱 루트에 class="ds-root" --&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">link</span> <span class="tk-attr">rel</span><span class="tk-punc">=</span><span class="tk-str">"stylesheet"</span> <span class="tk-attr">href</span><span class="tk-punc">=</span><span class="tk-str">"assets/ds.css"</span><span class="tk-punc">&gt;</span>
+<span class="tk-cmt">&lt;!-- 동작(드롭다운·탭·달력·표 정렬/선택·토스트 등) — 순수 JS 한 파일. React 제품은 불필요 --&gt;</span>
+<span class="tk-punc">&lt;</span><span class="tk-tag">script</span> <span class="tk-attr">src</span><span class="tk-punc">=</span><span class="tk-str">"assets/ds.js"</span> <span class="tk-attr">defer</span><span class="tk-punc">&gt;</span><span class="tk-punc">&lt;/</span><span class="tk-tag">script</span><span class="tk-punc">&gt;</span>
+
+<span class="tk-cmt">&lt;!-- 2) 또는 아래 "Component CSS" 만 프로젝트 CSS 에 붙이고,
+        :root 토큰은 Foundations › Design Token 에서 복사 --&gt;</span></code></pre></div>
+<h3>복사본의 전제</h3><p>아래 "Component CSS" 만 붙일 때는 이 규칙들과 Pretendard(<code>assets/fonts</code>) · <code>:root</code> 토큰을 전제로 그려집니다 — <code>assets/style.css</code> 의 값 그대로입니다. 앱에 같은 규칙이 있으면 넣지 않아도 됩니다.</p><div class="code-block"><button type="button" class="copy-btn" data-copy="base-loading" data-label="복사">복사</button><pre><code id="base-loading"><span class="tk-tag">*</span><span class="tk-punc">{</span><span class="tk-attr">box-sizing</span><span class="tk-punc">:</span><span class="tk-str">border-box</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+body</span><span class="tk-punc">{</span><span class="tk-attr">margin</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--background-neutral-primary)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-primary)</span><span class="tk-punc">;</span><span class="tk-attr">font-family</span><span class="tk-punc">:</span><span class="tk-str">var(--font-sans)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-16)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.6</span><span class="tk-punc">;</span><span class="tk-attr">-webkit-font-smoothing</span><span class="tk-punc">:</span><span class="tk-str">antialiased</span><span class="tk-punc">;</span><span class="tk-attr">word-break</span><span class="tk-punc">:</span><span class="tk-str">keep-all</span><span class="tk-punc">;</span><span class="tk-attr">overflow-wrap</span><span class="tk-punc">:</span><span class="tk-str">break-word</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+code,kbd</span><span class="tk-punc">{</span><span class="tk-attr">font-family</span><span class="tk-punc">:</span><span class="tk-str">var(--font-sans)</span><span class="tk-punc">;</span><span class="tk-attr">font-variant-numeric</span><span class="tk-punc">:</span><span class="tk-str">tabular-nums</span><span class="tk-punc"></span><span class="tk-punc">}</span></code></pre></div>
+<h3>Component CSS <small style="font-weight:400;color:var(--foreground-neutral-tertiary);font-size:12px">.spinner, .spinner-wrap, .skeleton, .skeleton-row, .progress, .progress-row</small></h3><div class="code-block"><button type="button" class="copy-btn" data-copy="css-loading" data-label="CSS 복사">CSS 복사</button><pre><code id="css-loading"><span class="tk-cmt">/* JS Design System v1.0 · .spinner, .spinner-wrap, .skeleton, .skeleton-row, .progress, .progress-row · 토큰(var(--*))은 assets/style.css :root 참고 */</span><span class="tk-tag">
+.tree-toggle .spinner</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">0.75rem</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">0.75rem</span><span class="tk-punc">;</span><span class="tk-attr">border-width</span><span class="tk-punc">:</span><span class="tk-str">2px</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.spinner</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">inline-block</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">1.5rem</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">1.5rem</span><span class="tk-punc">;</span><span class="tk-attr">border</span><span class="tk-punc">:</span><span class="tk-str">3px solid var(--line-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">border-top-color</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-brand-primary)</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">50%</span><span class="tk-punc">;</span><span class="tk-attr">animation</span><span class="tk-punc">:</span><span class="tk-str">spin .8s linear infinite</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.6</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.spinner.sm</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">1rem</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">1rem</span><span class="tk-punc">;</span><span class="tk-attr">border-width</span><span class="tk-punc">:</span><span class="tk-str">2px</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.spinner.lg</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">2.5rem</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">2.5rem</span><span class="tk-punc">;</span><span class="tk-attr">border-width</span><span class="tk-punc">:</span><span class="tk-str">4px</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.spinner-wrap</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">inline-flex</span><span class="tk-punc">;</span><span class="tk-attr">flex-direction</span><span class="tk-punc">:</span><span class="tk-str">column</span><span class="tk-punc">;</span><span class="tk-attr">align-items</span><span class="tk-punc">:</span><span class="tk-str">center</span><span class="tk-punc">;</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">var(--space-3)</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-12)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-tertiary)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">max(1rem,16px)</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0252em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.skeleton</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">block</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">0.875rem</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-md)</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-neutral-strong)</span><span class="tk-punc">;</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">relative</span><span class="tk-punc">;</span><span class="tk-attr">overflow</span><span class="tk-punc">:</span><span class="tk-str">hidden</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.6</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.skeleton::after</span><span class="tk-punc">{</span><span class="tk-attr">content</span><span class="tk-punc">:</span><span class="tk-str">""</span><span class="tk-punc">;</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">absolute</span><span class="tk-punc">;</span><span class="tk-attr">inset</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">linear-gradient(90deg,transparent,var(--background-neutral-secondary),transparent)</span><span class="tk-punc">;</span><span class="tk-attr">transform</span><span class="tk-punc">:</span><span class="tk-str">translateX(-100%)</span><span class="tk-punc">;</span><span class="tk-attr">animation</span><span class="tk-punc">:</span><span class="tk-str">shimmer 1.4s infinite</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.skeleton.title</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">1.25rem</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">40%</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.skeleton.text</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.skeleton.text.short</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">70%</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.skeleton.circle</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">2.5rem</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">2.5rem</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">50%</span><span class="tk-punc">;</span><span class="tk-attr">flex</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.skeleton.rect</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">7.5rem</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-md)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.skeleton-row</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">flex</span><span class="tk-punc">;</span><span class="tk-attr">align-items</span><span class="tk-punc">:</span><span class="tk-str">center</span><span class="tk-punc">;</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">var(--space-3)</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.6</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.skeleton-row .lines</span><span class="tk-punc">{</span><span class="tk-attr">flex</span><span class="tk-punc">:</span><span class="tk-str">1</span><span class="tk-punc">;</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">flex</span><span class="tk-punc">;</span><span class="tk-attr">flex-direction</span><span class="tk-punc">:</span><span class="tk-str">column</span><span class="tk-punc">;</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">var(--space-2)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.spinner[data-delay]</span><span class="tk-punc">{</span><span class="tk-attr">animation</span><span class="tk-punc">:</span><span class="tk-str">spin .8s linear infinite,ds-delay 0s var(--ds-delay,1s) both</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.skeleton[data-delay]</span><span class="tk-punc">{</span><span class="tk-attr">animation</span><span class="tk-punc">:</span><span class="tk-str">ds-delay 0s var(--ds-delay,1s) both</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.spinner-wrap[data-delay],.skeleton-row[data-delay]</span><span class="tk-punc">{</span><span class="tk-attr">animation</span><span class="tk-punc">:</span><span class="tk-str">ds-delay 0s var(--ds-delay,1s) both</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.progress</span><span class="tk-punc">{</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">0.5rem</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-full)</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-neutral-strong)</span><span class="tk-punc">;</span><span class="tk-attr">overflow</span><span class="tk-punc">:</span><span class="tk-str">hidden</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.6</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.progress i</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">block</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc">;</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc">;</span><span class="tk-attr">translate</span><span class="tk-punc">:</span><span class="tk-str">calc(var(--p,100%) - 100%) 0</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-brand-primary)</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-full)</span><span class="tk-punc">;</span><span class="tk-attr">transition</span><span class="tk-punc">:</span><span class="tk-str">translate var(--motion-base)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.progress.sm</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">0.25rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.progress.success i</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-positive-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.progress.danger i</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-negative-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.progress-row</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">flex</span><span class="tk-punc">;</span><span class="tk-attr">flex-direction</span><span class="tk-punc">:</span><span class="tk-str">column</span><span class="tk-punc">;</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1-5)</span><span class="tk-punc">;</span><span class="tk-attr">width</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-12)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">max(1rem,16px)</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0252em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.progress-row .row</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">flex</span><span class="tk-punc">;</span><span class="tk-attr">justify-content</span><span class="tk-punc">:</span><span class="tk-str">space-between</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.tbl .row-detail .spinner-wrap</span><span class="tk-punc">{</span><span class="tk-attr">flex-direction</span><span class="tk-punc">:</span><span class="tk-str">row</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-14)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.375rem</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0145em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.progress-list .progress-row</span><span class="tk-punc">{</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">var(--space-2)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.progress-list .progress-row .row b</span><span class="tk-punc">{</span><span class="tk-attr">font-weight</span><span class="tk-punc">:</span><span class="tk-str">600</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.progress-list .progress-row .row .target</span><span class="tk-punc">{</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-tertiary)</span><span class="tk-punc">;</span><span class="tk-attr">margin-left</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.progress-list .progress</span><span class="tk-punc">{</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc">;</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--chart-mono-track)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.progress-list .progress i</span><span class="tk-punc">{</span><span class="tk-attr">background</span><span class="tk-punc">:</span><span class="tk-str">var(--chart-mono-1)</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.progress-list .progress-row .row</span><span class="tk-punc">{</span><span class="tk-attr">font-variant-numeric</span><span class="tk-punc">:</span><span class="tk-str">tabular-nums</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.chart-state &gt; .skeleton.rect</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">100%</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+@keyframes spin</span><span class="tk-punc">{</span><span class="tk-tag">to</span><span class="tk-punc">{</span><span class="tk-attr">transform</span><span class="tk-punc">:</span><span class="tk-str">rotate(360deg)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-punc">}</span><span class="tk-tag">
+@keyframes ds-delay</span><span class="tk-punc">{</span><span class="tk-tag">from</span><span class="tk-punc">{</span><span class="tk-attr">visibility</span><span class="tk-punc">:</span><span class="tk-str">hidden</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">to</span><span class="tk-punc">{</span><span class="tk-attr">visibility</span><span class="tk-punc">:</span><span class="tk-str">visible</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-punc">}</span><span class="tk-tag">
+@keyframes shimmer</span><span class="tk-punc">{</span><span class="tk-tag">to</span><span class="tk-punc">{</span><span class="tk-attr">transform</span><span class="tk-punc">:</span><span class="tk-str">translateX(100%)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-punc">}</span></code></pre></div>
+    </article></div>
+  </main>
+  <aside class="toc" id="toc" aria-label="이 페이지 목차" hidden></aside>
+</div>
+</body>
+</html>
