@@ -112,7 +112,7 @@
 .calendar .cal-foot &gt; :is(.btn.text,.btn-group:has(&gt; .btn.text)) + :is(.btn:not(.text),.btn-group:has(&gt; .btn:not(.text))){margin-left:auto}
 .menu-state .btn{margin-left:auto;flex:none}
 .breadcrumb li&gt;a:not(.icon),.breadcrumb li&gt;span:not(.tooltip-wrap),.breadcrumb .tooltip-wrap&gt;a,.breadcrumb .tooltip-wrap&gt;span:not(.tooltip){max-width:13.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sidenav .tooltip-wrap &gt; a{flex:1;min-width:0}
+.sidenav .tooltip-wrap &gt; a,.sidenav .tooltip-wrap &gt; .menu-toggle{flex:1;min-width:0}
 .sidenav:not(.collapsed) .tooltip{display:none}
 .avatar-group &gt; .btn.avatar-group-more{margin-left:var(--space-1)}
 .tooltip-wrap{position:relative;display:inline-flex;line-height:inherit}
@@ -233,7 +233,7 @@ export default function Example() {
 .calendar .cal-foot &gt; :is(.btn.text,.btn-group:has(&gt; .btn.text)) + :is(.btn:not(.text),.btn-group:has(&gt; .btn:not(.text))){margin-left:auto}
 .menu-state .btn{margin-left:auto;flex:none}
 .breadcrumb li&gt;a:not(.icon),.breadcrumb li&gt;span:not(.tooltip-wrap),.breadcrumb .tooltip-wrap&gt;a,.breadcrumb .tooltip-wrap&gt;span:not(.tooltip){max-width:13.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sidenav .tooltip-wrap &gt; a{flex:1;min-width:0}
+.sidenav .tooltip-wrap &gt; a,.sidenav .tooltip-wrap &gt; .menu-toggle{flex:1;min-width:0}
 .sidenav:not(.collapsed) .tooltip{display:none}
 .avatar-group &gt; .btn.avatar-group-more{margin-left:var(--space-1)}
 .tooltip-wrap{position:relative;display:inline-flex;line-height:inherit}
@@ -355,7 +355,7 @@ export default function Example() {
 .calendar .cal-foot &gt; :is(.btn.text,.btn-group:has(&gt; .btn.text)) + :is(.btn:not(.text),.btn-group:has(&gt; .btn:not(.text))){margin-left:auto}
 .menu-state .btn{margin-left:auto;flex:none}
 .breadcrumb li&gt;a:not(.icon),.breadcrumb li&gt;span:not(.tooltip-wrap),.breadcrumb .tooltip-wrap&gt;a,.breadcrumb .tooltip-wrap&gt;span:not(.tooltip){max-width:13.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sidenav .tooltip-wrap &gt; a{flex:1;min-width:0}
+.sidenav .tooltip-wrap &gt; a,.sidenav .tooltip-wrap &gt; .menu-toggle{flex:1;min-width:0}
 .sidenav:not(.collapsed) .tooltip{display:none}
 .avatar-group &gt; .btn.avatar-group-more{margin-left:var(--space-1)}
 .tooltip-wrap{position:relative;display:inline-flex;line-height:inherit}
@@ -474,7 +474,7 @@ export default function Example() {
 .calendar .cal-foot &gt; :is(.btn.text,.btn-group:has(&gt; .btn.text)) + :is(.btn:not(.text),.btn-group:has(&gt; .btn:not(.text))){margin-left:auto}
 .menu-state .btn{margin-left:auto;flex:none}
 .breadcrumb li&gt;a:not(.icon),.breadcrumb li&gt;span:not(.tooltip-wrap),.breadcrumb .tooltip-wrap&gt;a,.breadcrumb .tooltip-wrap&gt;span:not(.tooltip){max-width:13.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sidenav .tooltip-wrap &gt; a{flex:1;min-width:0}
+.sidenav .tooltip-wrap &gt; a,.sidenav .tooltip-wrap &gt; .menu-toggle{flex:1;min-width:0}
 .sidenav:not(.collapsed) .tooltip{display:none}
 .avatar-group &gt; .btn.avatar-group-more{margin-left:var(--space-1)}
 .tooltip-wrap{position:relative;display:inline-flex;line-height:inherit}
@@ -627,7 +627,7 @@ code,kbd</span><span class="tk-punc">{</span><span class="tk-attr">font-family</
 .calendar .cal-foot &gt; :is(.btn.text,.btn-group:has(&gt; .btn.text)) + :is(.btn:not(.text),.btn-group:has(&gt; .btn:not(.text)))</span><span class="tk-punc">{</span><span class="tk-attr">margin-left</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .menu-state .btn</span><span class="tk-punc">{</span><span class="tk-attr">margin-left</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc">;</span><span class="tk-attr">flex</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .breadcrumb li&gt;a:not(.icon),.breadcrumb li&gt;span:not(.tooltip-wrap),.breadcrumb .tooltip-wrap&gt;a,.breadcrumb .tooltip-wrap&gt;span:not(.tooltip)</span><span class="tk-punc">{</span><span class="tk-attr">max-width</span><span class="tk-punc">:</span><span class="tk-str">13.75rem</span><span class="tk-punc">;</span><span class="tk-attr">overflow</span><span class="tk-punc">:</span><span class="tk-str">hidden</span><span class="tk-punc">;</span><span class="tk-attr">text-overflow</span><span class="tk-punc">:</span><span class="tk-str">ellipsis</span><span class="tk-punc">;</span><span class="tk-attr">white-space</span><span class="tk-punc">:</span><span class="tk-str">nowrap</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
-.sidenav .tooltip-wrap &gt; a</span><span class="tk-punc">{</span><span class="tk-attr">flex</span><span class="tk-punc">:</span><span class="tk-str">1</span><span class="tk-punc">;</span><span class="tk-attr">min-width</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.sidenav .tooltip-wrap &gt; a,.sidenav .tooltip-wrap &gt; .menu-toggle</span><span class="tk-punc">{</span><span class="tk-attr">flex</span><span class="tk-punc">:</span><span class="tk-str">1</span><span class="tk-punc">;</span><span class="tk-attr">min-width</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .sidenav:not(.collapsed) .tooltip</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .avatar-group &gt; .btn.avatar-group-more</span><span class="tk-punc">{</span><span class="tk-attr">margin-left</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .tooltip-wrap</span><span class="tk-punc">{</span><span class="tk-attr">position</span><span class="tk-punc">:</span><span class="tk-str">relative</span><span class="tk-punc">;</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">inline-flex</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">inherit</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">

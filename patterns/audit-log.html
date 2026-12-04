@@ -441,8 +441,8 @@ td .tag-group{flex-wrap:nowrap}
 .pagination-bar &gt; div{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
 .pagination-bar .dropdown .trigger{height:2rem;min-width:7.5rem;font-size:var(--font-size-12);border-radius:var(--radius-sm);line-height:max(1rem,16px);letter-spacing:0.0252em}
 .sidenav a .count{margin-left:auto}
-.sidenav.collapsed a span,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot{display:none}
-.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count{animation:ds-fade var(--motion-base)}
+.sidenav.collapsed a span,.sidenav.collapsed .menu-toggle span,.sidenav.collapsed .menu-toggle::after,.sidenav.collapsed .sub-list,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot{display:none}
+.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .menu-toggle span,.sidenav.ds-nav-opening .menu-toggle::after,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count{animation:ds-fade var(--motion-base)}
 .topbar .searchbar{min-width:13.75rem}
 .card .avatar-group,.side-panel .avatar-group,.popup .avatar-group{--avatar-ring:var(--surface-elevated-primary)}
 .avatar-group &gt; .btn.avatar-group-more{margin-left:var(--space-1)}
@@ -1109,8 +1109,8 @@ td .tag-group{flex-wrap:nowrap}
 .pagination-bar &gt; div{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
 .pagination-bar .dropdown .trigger{height:2rem;min-width:7.5rem;font-size:var(--font-size-12);border-radius:var(--radius-sm);line-height:max(1rem,16px);letter-spacing:0.0252em}
 .sidenav a .count{margin-left:auto}
-.sidenav.collapsed a span,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot{display:none}
-.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count{animation:ds-fade var(--motion-base)}
+.sidenav.collapsed a span,.sidenav.collapsed .menu-toggle span,.sidenav.collapsed .menu-toggle::after,.sidenav.collapsed .sub-list,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot{display:none}
+.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .menu-toggle span,.sidenav.ds-nav-opening .menu-toggle::after,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count{animation:ds-fade var(--motion-base)}
 .topbar .searchbar{min-width:13.75rem}
 .card .avatar-group,.side-panel .avatar-group,.popup .avatar-group{--avatar-ring:var(--surface-elevated-primary)}
 .avatar-group &gt; .btn.avatar-group-more{margin-left:var(--space-1)}
@@ -1736,8 +1736,8 @@ td .tag-group{flex-wrap:nowrap}
 .pagination-bar &gt; div{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
 .pagination-bar .dropdown .trigger{height:2rem;min-width:7.5rem;font-size:var(--font-size-12);border-radius:var(--radius-sm);line-height:max(1rem,16px);letter-spacing:0.0252em}
 .sidenav a .count{margin-left:auto}
-.sidenav.collapsed a span,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot{display:none}
-.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count{animation:ds-fade var(--motion-base)}
+.sidenav.collapsed a span,.sidenav.collapsed .menu-toggle span,.sidenav.collapsed .menu-toggle::after,.sidenav.collapsed .sub-list,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot{display:none}
+.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .menu-toggle span,.sidenav.ds-nav-opening .menu-toggle::after,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count{animation:ds-fade var(--motion-base)}
 .topbar .searchbar{min-width:13.75rem}
 .card .avatar-group,.side-panel .avatar-group,.popup .avatar-group{--avatar-ring:var(--surface-elevated-primary)}
 .avatar-group &gt; .btn.avatar-group-more{margin-left:var(--space-1)}
@@ -2401,8 +2401,8 @@ td .tag-group</span><span class="tk-punc">{</span><span class="tk-attr">flex-wra
 .pagination-bar &gt; div</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">flex</span><span class="tk-punc">;</span><span class="tk-attr">flex-wrap</span><span class="tk-punc">:</span><span class="tk-str">wrap</span><span class="tk-punc">;</span><span class="tk-attr">align-items</span><span class="tk-punc">:</span><span class="tk-str">center</span><span class="tk-punc">;</span><span class="tk-attr">gap</span><span class="tk-punc">:</span><span class="tk-str">var(--space-3)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .pagination-bar .dropdown .trigger</span><span class="tk-punc">{</span><span class="tk-attr">height</span><span class="tk-punc">:</span><span class="tk-str">2rem</span><span class="tk-punc">;</span><span class="tk-attr">min-width</span><span class="tk-punc">:</span><span class="tk-str">7.5rem</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-12)</span><span class="tk-punc">;</span><span class="tk-attr">border-radius</span><span class="tk-punc">:</span><span class="tk-str">var(--radius-sm)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">max(1rem,16px)</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0252em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .sidenav a .count</span><span class="tk-punc">{</span><span class="tk-attr">margin-left</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
-.sidenav.collapsed a span,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
-.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count</span><span class="tk-punc">{</span><span class="tk-attr">animation</span><span class="tk-punc">:</span><span class="tk-str">ds-fade var(--motion-base)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.sidenav.collapsed a span,.sidenav.collapsed .menu-toggle span,.sidenav.collapsed .menu-toggle::after,.sidenav.collapsed .sub-list,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .menu-toggle span,.sidenav.ds-nav-opening .menu-toggle::after,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count</span><span class="tk-punc">{</span><span class="tk-attr">animation</span><span class="tk-punc">:</span><span class="tk-str">ds-fade var(--motion-base)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .topbar .searchbar</span><span class="tk-punc">{</span><span class="tk-attr">min-width</span><span class="tk-punc">:</span><span class="tk-str">13.75rem</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .card .avatar-group,.side-panel .avatar-group,.popup .avatar-group</span><span class="tk-punc">{</span><span class="tk-attr">--avatar-ring</span><span class="tk-punc">:</span><span class="tk-str">var(--surface-elevated-primary)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .avatar-group &gt; .btn.avatar-group-more</span><span class="tk-punc">{</span><span class="tk-attr">margin-left</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">

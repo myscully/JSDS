@@ -221,10 +221,10 @@
 .tab-panel{padding:var(--space-5) 0;font-size:var(--font-size-14);color:var(--foreground-neutral-secondary);line-height:1.375rem;letter-spacing:0.0145em}
 .breadcrumb li&gt;a:not(.icon),.breadcrumb li&gt;span:not(.tooltip-wrap),.breadcrumb .tooltip-wrap&gt;a,.breadcrumb .tooltip-wrap&gt;span:not(.tooltip){max-width:13.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sidenav a .count{margin-left:auto}
-.sidenav .tooltip-wrap &gt; a{flex:1;min-width:0}
+.sidenav .tooltip-wrap &gt; a,.sidenav .tooltip-wrap &gt; .menu-toggle{flex:1;min-width:0}
 .sidenav:not(.collapsed) .tooltip{display:none}
-.sidenav.collapsed a span,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot{display:none}
-.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count{animation:ds-fade var(--motion-base)}
+.sidenav.collapsed a span,.sidenav.collapsed .menu-toggle span,.sidenav.collapsed .menu-toggle::after,.sidenav.collapsed .sub-list,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot{display:none}
+.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .menu-toggle span,.sidenav.ds-nav-opening .menu-toggle::after,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count{animation:ds-fade var(--motion-base)}
 .avatar-group &gt; .btn.avatar-group-more{margin-left:var(--space-1)}
 .dropdown.open .menu,.combobox.open .menu,.datepicker.open .calendar,.timepicker.open .time-panel,.notify-panel:not([hidden]){animation:ds-pop var(--motion-enter)}
 .notify-panel{transform-origin:top right}
@@ -487,10 +487,10 @@ export default function Example() {
 .tab-panel{padding:var(--space-5) 0;font-size:var(--font-size-14);color:var(--foreground-neutral-secondary);line-height:1.375rem;letter-spacing:0.0145em}
 .breadcrumb li&gt;a:not(.icon),.breadcrumb li&gt;span:not(.tooltip-wrap),.breadcrumb .tooltip-wrap&gt;a,.breadcrumb .tooltip-wrap&gt;span:not(.tooltip){max-width:13.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sidenav a .count{margin-left:auto}
-.sidenav .tooltip-wrap &gt; a{flex:1;min-width:0}
+.sidenav .tooltip-wrap &gt; a,.sidenav .tooltip-wrap &gt; .menu-toggle{flex:1;min-width:0}
 .sidenav:not(.collapsed) .tooltip{display:none}
-.sidenav.collapsed a span,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot{display:none}
-.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count{animation:ds-fade var(--motion-base)}
+.sidenav.collapsed a span,.sidenav.collapsed .menu-toggle span,.sidenav.collapsed .menu-toggle::after,.sidenav.collapsed .sub-list,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot{display:none}
+.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .menu-toggle span,.sidenav.ds-nav-opening .menu-toggle::after,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count{animation:ds-fade var(--motion-base)}
 .avatar-group &gt; .btn.avatar-group-more{margin-left:var(--space-1)}
 .dropdown.open .menu,.combobox.open .menu,.datepicker.open .calendar,.timepicker.open .time-panel,.notify-panel:not([hidden]){animation:ds-pop var(--motion-enter)}
 .notify-panel{transform-origin:top right}
@@ -744,10 +744,10 @@ export default function Example() {
 .tab-panel{padding:var(--space-5) 0;font-size:var(--font-size-14);color:var(--foreground-neutral-secondary);line-height:1.375rem;letter-spacing:0.0145em}
 .breadcrumb li&gt;a:not(.icon),.breadcrumb li&gt;span:not(.tooltip-wrap),.breadcrumb .tooltip-wrap&gt;a,.breadcrumb .tooltip-wrap&gt;span:not(.tooltip){max-width:13.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sidenav a .count{margin-left:auto}
-.sidenav .tooltip-wrap &gt; a{flex:1;min-width:0}
+.sidenav .tooltip-wrap &gt; a,.sidenav .tooltip-wrap &gt; .menu-toggle{flex:1;min-width:0}
 .sidenav:not(.collapsed) .tooltip{display:none}
-.sidenav.collapsed a span,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot{display:none}
-.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count{animation:ds-fade var(--motion-base)}
+.sidenav.collapsed a span,.sidenav.collapsed .menu-toggle span,.sidenav.collapsed .menu-toggle::after,.sidenav.collapsed .sub-list,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot{display:none}
+.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .menu-toggle span,.sidenav.ds-nav-opening .menu-toggle::after,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count{animation:ds-fade var(--motion-base)}
 .avatar-group &gt; .btn.avatar-group-more{margin-left:var(--space-1)}
 .dropdown.open .menu,.combobox.open .menu,.datepicker.open .calendar,.timepicker.open .time-panel,.notify-panel:not([hidden]){animation:ds-pop var(--motion-enter)}
 .notify-panel{transform-origin:top right}
@@ -961,7 +961,7 @@ export default function Example() {
 .tabs.pill[data-ink-ready]::after{transition:translate var(--motion-base),width var(--motion-base)}
 .tab-panel{padding:var(--space-5) 0;font-size:var(--font-size-14);color:var(--foreground-neutral-secondary);line-height:1.375rem;letter-spacing:0.0145em}
 .breadcrumb li&gt;a:not(.icon),.breadcrumb li&gt;span:not(.tooltip-wrap),.breadcrumb .tooltip-wrap&gt;a,.breadcrumb .tooltip-wrap&gt;span:not(.tooltip){max-width:13.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sidenav .tooltip-wrap &gt; a{flex:1;min-width:0}
+.sidenav .tooltip-wrap &gt; a,.sidenav .tooltip-wrap &gt; .menu-toggle{flex:1;min-width:0}
 .sidenav:not(.collapsed) .tooltip{display:none}
 .avatar-group &gt; .btn.avatar-group-more{margin-left:var(--space-1)}
 .dropdown.open .menu,.combobox.open .menu,.datepicker.open .calendar,.timepicker.open .time-panel,.notify-panel:not([hidden]){animation:ds-pop var(--motion-enter)}
@@ -1192,10 +1192,10 @@ export default function Example() {
 .tab-panel{padding:var(--space-5) 0;font-size:var(--font-size-14);color:var(--foreground-neutral-secondary);line-height:1.375rem;letter-spacing:0.0145em}
 .breadcrumb li&gt;a:not(.icon),.breadcrumb li&gt;span:not(.tooltip-wrap),.breadcrumb .tooltip-wrap&gt;a,.breadcrumb .tooltip-wrap&gt;span:not(.tooltip){max-width:13.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sidenav a .count{margin-left:auto}
-.sidenav .tooltip-wrap &gt; a{flex:1;min-width:0}
+.sidenav .tooltip-wrap &gt; a,.sidenav .tooltip-wrap &gt; .menu-toggle{flex:1;min-width:0}
 .sidenav:not(.collapsed) .tooltip{display:none}
-.sidenav.collapsed a span,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot{display:none}
-.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count{animation:ds-fade var(--motion-base)}
+.sidenav.collapsed a span,.sidenav.collapsed .menu-toggle span,.sidenav.collapsed .menu-toggle::after,.sidenav.collapsed .sub-list,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot{display:none}
+.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .menu-toggle span,.sidenav.ds-nav-opening .menu-toggle::after,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count{animation:ds-fade var(--motion-base)}
 .avatar-group &gt; .btn.avatar-group-more{margin-left:var(--space-1)}
 .dropdown.open .menu,.combobox.open .menu,.datepicker.open .calendar,.timepicker.open .time-panel,.notify-panel:not([hidden]){animation:ds-pop var(--motion-enter)}
 .notify-panel{transform-origin:top right}
@@ -1454,10 +1454,10 @@ code,kbd</span><span class="tk-punc">{</span><span class="tk-attr">font-family</
 .tab-panel</span><span class="tk-punc">{</span><span class="tk-attr">padding</span><span class="tk-punc">:</span><span class="tk-str">var(--space-5) 0</span><span class="tk-punc">;</span><span class="tk-attr">font-size</span><span class="tk-punc">:</span><span class="tk-str">var(--font-size-14)</span><span class="tk-punc">;</span><span class="tk-attr">color</span><span class="tk-punc">:</span><span class="tk-str">var(--foreground-neutral-secondary)</span><span class="tk-punc">;</span><span class="tk-attr">line-height</span><span class="tk-punc">:</span><span class="tk-str">1.375rem</span><span class="tk-punc">;</span><span class="tk-attr">letter-spacing</span><span class="tk-punc">:</span><span class="tk-str">0.0145em</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .breadcrumb li&gt;a:not(.icon),.breadcrumb li&gt;span:not(.tooltip-wrap),.breadcrumb .tooltip-wrap&gt;a,.breadcrumb .tooltip-wrap&gt;span:not(.tooltip)</span><span class="tk-punc">{</span><span class="tk-attr">max-width</span><span class="tk-punc">:</span><span class="tk-str">13.75rem</span><span class="tk-punc">;</span><span class="tk-attr">overflow</span><span class="tk-punc">:</span><span class="tk-str">hidden</span><span class="tk-punc">;</span><span class="tk-attr">text-overflow</span><span class="tk-punc">:</span><span class="tk-str">ellipsis</span><span class="tk-punc">;</span><span class="tk-attr">white-space</span><span class="tk-punc">:</span><span class="tk-str">nowrap</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .sidenav a .count</span><span class="tk-punc">{</span><span class="tk-attr">margin-left</span><span class="tk-punc">:</span><span class="tk-str">auto</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
-.sidenav .tooltip-wrap &gt; a</span><span class="tk-punc">{</span><span class="tk-attr">flex</span><span class="tk-punc">:</span><span class="tk-str">1</span><span class="tk-punc">;</span><span class="tk-attr">min-width</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.sidenav .tooltip-wrap &gt; a,.sidenav .tooltip-wrap &gt; .menu-toggle</span><span class="tk-punc">{</span><span class="tk-attr">flex</span><span class="tk-punc">:</span><span class="tk-str">1</span><span class="tk-punc">;</span><span class="tk-attr">min-width</span><span class="tk-punc">:</span><span class="tk-str">0</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .sidenav:not(.collapsed) .tooltip</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
-.sidenav.collapsed a span,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
-.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count</span><span class="tk-punc">{</span><span class="tk-attr">animation</span><span class="tk-punc">:</span><span class="tk-str">ds-fade var(--motion-base)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.sidenav.collapsed a span,.sidenav.collapsed .menu-toggle span,.sidenav.collapsed .menu-toggle::after,.sidenav.collapsed .sub-list,.sidenav.collapsed .group,.sidenav.collapsed a .count,.sidenav.collapsed a.sub,.sidenav.collapsed .foot</span><span class="tk-punc">{</span><span class="tk-attr">display</span><span class="tk-punc">:</span><span class="tk-str">none</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
+.sidenav.ds-nav-opening a span,.sidenav.ds-nav-opening .menu-toggle span,.sidenav.ds-nav-opening .menu-toggle::after,.sidenav.ds-nav-opening .group,.sidenav.ds-nav-opening a .count</span><span class="tk-punc">{</span><span class="tk-attr">animation</span><span class="tk-punc">:</span><span class="tk-str">ds-fade var(--motion-base)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .avatar-group &gt; .btn.avatar-group-more</span><span class="tk-punc">{</span><span class="tk-attr">margin-left</span><span class="tk-punc">:</span><span class="tk-str">var(--space-1)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .dropdown.open .menu,.combobox.open .menu,.datepicker.open .calendar,.timepicker.open .time-panel,.notify-panel:not([hidden])</span><span class="tk-punc">{</span><span class="tk-attr">animation</span><span class="tk-punc">:</span><span class="tk-str">ds-pop var(--motion-enter)</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">
 .notify-panel</span><span class="tk-punc">{</span><span class="tk-attr">transform-origin</span><span class="tk-punc">:</span><span class="tk-str">top right</span><span class="tk-punc"></span><span class="tk-punc">}</span><span class="tk-tag">

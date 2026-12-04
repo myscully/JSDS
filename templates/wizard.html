@@ -97,7 +97,7 @@
       &lt;div class="group"&gt;탐지&lt;/div&gt;
       &lt;span class="tooltip-wrap"&gt;&lt;a href="list.html" aria-label="보안 이벤트"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M12 9v4"/&gt;&lt;path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"/&gt;&lt;path d="M12 16h.01"/&gt;&lt;/svg&gt;&lt;span&gt;보안 이벤트&lt;/span&gt;&lt;span class="count"&gt;12&lt;/span&gt;&lt;/a&gt;&lt;span class="tooltip right" role="tooltip"&gt;보안 이벤트&lt;/span&gt;&lt;/span&gt;
       &lt;div class="group"&gt;정책&lt;/div&gt;
-      &lt;span class="tooltip-wrap"&gt;&lt;a href="policy.html" class="has-on" aria-label="정책"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/&gt;&lt;/svg&gt;&lt;span&gt;정책&lt;/span&gt;&lt;/a&gt;&lt;span class="tooltip right" role="tooltip"&gt;정책&lt;/span&gt;&lt;/span&gt;&lt;a href="policy.html" class="sub"&gt;정책 설정&lt;/a&gt;&lt;a href="wizard.html" class="sub on" aria-current="page"&gt;정책 배포&lt;/a&gt;
+      &lt;span class="tooltip-wrap"&gt;&lt;button type="button" class="menu-toggle has-on" aria-expanded="true" aria-controls="tpl-menu-policy-list" aria-label="정책"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/&gt;&lt;/svg&gt;&lt;span&gt;정책&lt;/span&gt;&lt;/button&gt;&lt;span class="tooltip right" role="tooltip"&gt;정책&lt;/span&gt;&lt;/span&gt;&lt;div class="sub-list" id="tpl-menu-policy-list"&gt;&lt;a href="policy.html" class="sub"&gt;정책 설정&lt;/a&gt;&lt;a href="wizard.html" class="sub on" aria-current="page"&gt;정책 배포&lt;/a&gt;&lt;/div&gt;
       &lt;div class="group"&gt;자산&lt;/div&gt;
       &lt;span class="tooltip-wrap"&gt;&lt;a href="tabs-list.html" aria-label="에이전트"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10"/&gt;&lt;path d="M7 20h10"/&gt;&lt;path d="M9 16v4"/&gt;&lt;path d="M15 16v4"/&gt;&lt;/svg&gt;&lt;span&gt;에이전트&lt;/span&gt;&lt;/a&gt;&lt;span class="tooltip right" role="tooltip"&gt;에이전트&lt;/span&gt;&lt;/span&gt;
       &lt;div class="group"&gt;조직&lt;/div&gt;
@@ -141,7 +141,7 @@
 &lt;/body&gt;
 &lt;/html&gt;</code></pre></div>
 <div data-pane="react" hidden=""><div class="code-head"><span>React · @jiran/ds-react — 화면 전체</span></div><pre><code id="tpl-wizard-react" data-hl="tsx">import { useState } from "react";
-import { Avatar, Breadcrumb, BreadcrumbHome, BreadcrumbItem, Button, ButtonGroup, Card, CardHead, CardMeta, CardTitle, Combobox, DatePicker, Divider, Dropdown, DropdownTrigger, Field, Form, FormLegend, Icon, Menu, MenuItem, MenuSep, Notice, NotificationCenter, type NotificationItem, PageHead, Radio, RadioGroup, SearchBar, SideNav, SideNavGroup, SideNavItem, Stack, Stepper, Switch, Tooltip, TopBar, TopBarLogo, TopBarNavToggle, TopBarRight, TopBarStart, TopBarThemeToggle, useSideNavCollapse } from "@jiran/ds-react";
+import { Avatar, Breadcrumb, BreadcrumbHome, BreadcrumbItem, Button, ButtonGroup, Card, CardHead, CardMeta, CardTitle, Combobox, DatePicker, Divider, Dropdown, DropdownTrigger, Field, Form, FormLegend, Icon, Menu, MenuItem, MenuSep, Notice, NotificationCenter, type NotificationItem, PageHead, Radio, RadioGroup, SearchBar, SideNav, SideNavGroup, SideNavItem, SideNavMenu, Stack, Stepper, Switch, Tooltip, TopBar, TopBarLogo, TopBarNavToggle, TopBarRight, TopBarStart, TopBarThemeToggle, useSideNavCollapse } from "@jiran/ds-react";
 
 /* 정책 배포 템플릿 — 앱 틀 안에 Steps 마법사(Stepper async · 버튼 줄 sticky)로 대상 → 정책 → 일정 → 검토 네 단계를 담는다.
    단계마다 Form validate 를 '다음' 이 검사한다. &lt;body className="tpl"&gt; · 배치는 assets/templates.css. 화면 하나에 h1 하나 — Page Header 가 h1, 카드 제목은 h2 */
@@ -189,15 +189,16 @@ export default function WizardScreen() {
         &lt;/TopBarRight&gt;
       &lt;/TopBar&gt;
       &lt;div className="tpl-body"&gt;
-        &lt;SideNav id="tpl-nav" className="tpl-nav" collapsible collapsed={collapsed} footer="v2.4.1 · 라이선스 정상"&gt;
+        &lt;SideNav id="tpl-nav" className="tpl-nav" collapsible collapsed={collapsed} onCollapsedChange={setCollapsed} footer="v2.4.1 · 라이선스 정상"&gt;
           &lt;SideNavItem href="dashboard.html" icon="layout-board"&gt;대시보드&lt;/SideNavItem&gt;
           &lt;SideNavItem href="analytics.html" icon="chart-bar"&gt;탐지 분석&lt;/SideNavItem&gt;
           &lt;SideNavGroup&gt;탐지&lt;/SideNavGroup&gt;
           &lt;SideNavItem href="list.html" icon="alert-triangle" count={12}&gt;보안 이벤트&lt;/SideNavItem&gt;
           &lt;SideNavGroup&gt;정책&lt;/SideNavGroup&gt;
-          &lt;SideNavItem href="policy.html" icon="shield" hasActiveChild&gt;정책&lt;/SideNavItem&gt;
-          &lt;SideNavItem href="policy.html" sub&gt;정책 설정&lt;/SideNavItem&gt;
-          &lt;SideNavItem href="wizard.html" sub active&gt;정책 배포&lt;/SideNavItem&gt;
+          &lt;SideNavMenu id="tpl-menu-policy-list" icon="shield" label="정책"&gt;
+            &lt;SideNavItem href="policy.html"&gt;정책 설정&lt;/SideNavItem&gt;
+            &lt;SideNavItem href="wizard.html" active&gt;정책 배포&lt;/SideNavItem&gt;
+          &lt;/SideNavMenu&gt;
           &lt;SideNavGroup&gt;자산&lt;/SideNavGroup&gt;
           &lt;SideNavItem href="tabs-list.html" icon="device-desktop"&gt;에이전트&lt;/SideNavItem&gt;
           &lt;SideNavGroup&gt;조직&lt;/SideNavGroup&gt;
